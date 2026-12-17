@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# devthink 2.0.167 — THE ONE CONTAINER FILE (the saddle standard: a single
+# devthink 2.0.187 — THE ONE CONTAINER FILE (the saddle standard: a single
 # Dockerfile manages every container concern of the repository, compose is
 # absorbed, and Containerfile is the same format under the OCI name —
 # Dockerfile is the universally compatible spelling, so it is the one file
@@ -111,7 +111,7 @@
 # assets (SHA256SUMS), never written into the sources.
 #
 # build args (all overridable, workflow-friendly):
-#   DEVTHINK_VERSION   baked into the OCI version label, default 2.0.167
+#   DEVTHINK_VERSION   baked into the OCI version label, default 2.0.187
 #   DEVTHINK_REVISION  git sha baked into the OCI revision label
 #
 # runtime contract (the compose.yml stack is MERGED INTO this file: the
@@ -153,7 +153,7 @@
 #     --tmpfs /tmp:size=2g,mode=1777 \
 #     -e DEVTHINK_MEMORY_ENGINE=ram -e DEVTHINK_PLATFORM= -e DEVTHINK_CDN_URL= \
 #     -p 31080:8080 \
-#     ghcr.io/wenathlan/devthink:2.0.167
+#     ghcr.io/wenathlan/devthink:2.0.187
 #
 #   network isolation notes: `--network none` is the default posture — the
 #   site, the relay and the loopback mcp listener all answer inside the
@@ -187,7 +187,7 @@
 # carry: the digest rides the tag so every pull of the image family lands
 # the exact bytes the ladder audited (the scorecard pin rule the code
 # scanning alerts 1965-1967 asked for).
-ARG NODE_IMAGE="node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9"
+ARG NODE_IMAGE="node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c"
 
 # the runtime node version of the five-architecture surface (the 2.0.16
 # pass): the nodejs.org distribution answers official linux tarballs for
@@ -201,7 +201,7 @@ ARG NODE_IMAGE="node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271
 # Dockerfile always anticipated in its nodesource case arm. the version
 # pins to the .nvmrc/engines floor the toolchain stages carry: the
 # toolchain only builds, the runtime serves the same line.
-ARG NODE_RUNTIME_VERSION="26.13.0"
+ARG NODE_RUNTIME_VERSION="26.14.0"
 
 # ---------------------------------------------------------------------------
 # stage 1: deps (the pinned toolchain and the frozen dependency layer)
@@ -279,7 +279,9 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*; \
     bunversion="$(node -p "require('/package.json').engines.bun.match(/>=?\s*(\d+\.\d+\.\d+[^\s>]*)/)?.[1] ?? require('/package.json').engines.bun.replace(/^[~^]/,'')")"; \
     test "${bunversion}" != ""; \
-    npm install --global "bun@${bunversion}"; \
+    npmversion="$(node -p "require('/package.json').engines.npm.match(/>=?\s*(\d+\.\d+\.\d+[^\s>]*)/)?.[1] ?? require('/package.json').engines.npm.replace(/^[~^]/,'')")"; \
+    test "${npmversion}" != ""; \
+    npx --yes "npm@${npmversion}" install --global "bun@${bunversion}" --allow-scripts=bun; \
     test "$(bun --version)" = "${bunversion}"
 
 # the standalone container answers the sibling-family law: the manifest
@@ -348,7 +350,9 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*; \
     bunversion="$(node -p "require('/package.json').engines.bun.match(/>=?\s*(\d+\.\d+\.\d+[^\s>]*)/)?.[1] ?? require('/package.json').engines.bun.replace(/^[~^]/,'')")"; \
     test "${bunversion}" != ""; \
-    npm install --global "bun@${bunversion}"; \
+    npmversion="$(node -p "require('/package.json').engines.npm.match(/>=?\s*(\d+\.\d+\.\d+[^\s>]*)/)?.[1] ?? require('/package.json').engines.npm.replace(/^[~^]/,'')")"; \
+    test "${npmversion}" != ""; \
+    npx --yes "npm@${npmversion}" install --global "bun@${bunversion}" --allow-scripts=bun; \
     test "$(bun --version)" = "${bunversion}"
 
 # the sibling strip of the deps stage repeated verbatim: the builder
@@ -517,7 +521,7 @@ RUN set -eux; \
     test -x /out/devthink
 
 FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f AS binary-runtime
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_REVISION=unknown
 
 # OCI labels of the DevThink identity for the binary surface.
@@ -588,7 +592,7 @@ RUN set -eux; \
 # ════════════════════════════════════════════════════════════════════
 
 FROM scratch AS osgrapheneos
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="grapheneos"
 ENV DEVTHINK_OS_PROFILE=grapheneos
 LABEL org.opencontainers.image.title="devthink (the grapheneos os-distribution catalog lane)" \
@@ -599,7 +603,7 @@ LABEL org.opencontainers.image.title="devthink (the grapheneos os-distribution c
 COPY osprofiles/grapheneos.json /devthink/osprofile.json
 
 FROM scratch AS osmaruos
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="maruos"
 ENV DEVTHINK_OS_PROFILE=maruos
 LABEL org.opencontainers.image.title="devthink (the maru os os-distribution catalog lane)" \
@@ -610,7 +614,7 @@ LABEL org.opencontainers.image.title="devthink (the maru os os-distribution cata
 COPY osprofiles/maruos.json /devthink/osprofile.json
 
 FROM scratch AS osv
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="v"
 ENV DEVTHINK_OS_PROFILE=v
 LABEL org.opencontainers.image.title="devthink (the v os-distribution catalog lane)" \
@@ -621,7 +625,7 @@ LABEL org.opencontainers.image.title="devthink (the v os-distribution catalog la
 COPY osprofiles/v.json /devthink/osprofile.json
 
 FROM scratch AS oswindows
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="windows"
 ENV DEVTHINK_OS_PROFILE=windows
 LABEL org.opencontainers.image.title="devthink (the windows os-distribution catalog lane)" \
@@ -632,7 +636,7 @@ LABEL org.opencontainers.image.title="devthink (the windows os-distribution cata
 COPY osprofiles/windows.json /devthink/osprofile.json
 
 FROM scratch AS ospostmarketos
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="postmarketos"
 ENV DEVTHINK_OS_PROFILE=postmarketos
 LABEL org.opencontainers.image.title="devthink (the postmarketos os-distribution catalog lane)" \
@@ -643,7 +647,7 @@ LABEL org.opencontainers.image.title="devthink (the postmarketos os-distribution
 COPY osprofiles/postmarketos.json /devthink/osprofile.json
 
 FROM scratch AS oslineageos
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="lineageos"
 ENV DEVTHINK_OS_PROFILE=lineageos
 LABEL org.opencontainers.image.title="devthink (the lineageos os-distribution catalog lane)" \
@@ -654,7 +658,7 @@ LABEL org.opencontainers.image.title="devthink (the lineageos os-distribution ca
 COPY osprofiles/lineageos.json /devthink/osprofile.json
 
 FROM scratch AS oscalyxos
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="calyxos"
 ENV DEVTHINK_OS_PROFILE=calyxos
 LABEL org.opencontainers.image.title="devthink (the calyxos os-distribution catalog lane)" \
@@ -665,7 +669,7 @@ LABEL org.opencontainers.image.title="devthink (the calyxos os-distribution cata
 COPY osprofiles/calyxos.json /devthink/osprofile.json
 
 FROM scratch AS osarchlinux
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="archlinux"
 ENV DEVTHINK_OS_PROFILE=archlinux
 LABEL org.opencontainers.image.title="devthink (the archlinux os-distribution catalog lane)" \
@@ -676,7 +680,7 @@ LABEL org.opencontainers.image.title="devthink (the archlinux os-distribution ca
 COPY osprofiles/archlinux.json /devthink/osprofile.json
 
 FROM scratch AS osalpine
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="alpine"
 ENV DEVTHINK_OS_PROFILE=alpine
 LABEL org.opencontainers.image.title="devthink (the alpine os-distribution catalog lane)" \
@@ -687,7 +691,7 @@ LABEL org.opencontainers.image.title="devthink (the alpine os-distribution catal
 COPY osprofiles/alpine.json /devthink/osprofile.json
 
 FROM scratch AS osdebian
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="debian"
 ENV DEVTHINK_OS_PROFILE=debian
 LABEL org.opencontainers.image.title="devthink (the debian os-distribution catalog lane)" \
@@ -698,7 +702,7 @@ LABEL org.opencontainers.image.title="devthink (the debian os-distribution catal
 COPY osprofiles/debian.json /devthink/osprofile.json
 
 FROM scratch AS osfedora
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="fedora"
 ENV DEVTHINK_OS_PROFILE=fedora
 LABEL org.opencontainers.image.title="devthink (the fedora os-distribution catalog lane)" \
@@ -709,7 +713,7 @@ LABEL org.opencontainers.image.title="devthink (the fedora os-distribution catal
 COPY osprofiles/fedora.json /devthink/osprofile.json
 
 FROM scratch AS osnixos
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="nixos"
 ENV DEVTHINK_OS_PROFILE=nixos
 LABEL org.opencontainers.image.title="devthink (the nixos os-distribution catalog lane)" \
@@ -720,7 +724,7 @@ LABEL org.opencontainers.image.title="devthink (the nixos os-distribution catalo
 COPY osprofiles/nixos.json /devthink/osprofile.json
 
 FROM scratch AS osvoid
-ARG DEVTHINK_VERSION=2.0.167
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_OS_PROFILE="void"
 ENV DEVTHINK_OS_PROFILE=void
 LABEL org.opencontainers.image.title="devthink (the void os-distribution catalog lane)" \
@@ -730,13 +734,36 @@ LABEL org.opencontainers.image.title="devthink (the void os-distribution catalog
       org.opencontainers.image.source="https://github.com/wenathlan/devthink"
 COPY osprofiles/void.json /devthink/osprofile.json
 
+FROM scratch AS oslinux
+ARG DEVTHINK_VERSION=2.0.187
+ARG DEVTHINK_OS_PROFILE="linux"
+ENV DEVTHINK_OS_PROFILE=linux
+LABEL org.opencontainers.image.title="devthink (the linux os-distribution catalog lane)" \
+      org.opencontainers.image.description="the linux os-distribution seat as a catalog lane of the devthink container: the normal linux guest — the default host profile the sandbox lanes boot (the seventeen-seat standard carries the linux seats) — the lane publishes the profile config the engine reads beside the runnable linux legs the saddle engine's own flavor lanes carry." \
+      org.opencontainers.image.version="${DEVTHINK_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/linux.json /devthink/osprofile.json
+
+FROM scratch AS osomarchy
+ARG DEVTHINK_VERSION=2.0.187
+ARG DEVTHINK_OS_PROFILE="omarchy"
+ENV DEVTHINK_OS_PROFILE=omarchy
+LABEL org.opencontainers.image.title="devthink (the omarchy os-distribution catalog lane)" \
+      org.opencontainers.image.description="the omarchy os-distribution seat as a catalog lane of the devthink container: the arch linux-based distribution created by dhh — the desktop guest profile the sandbox may host with the pacman package grammar — the lane publishes the profile config the engine reads." \
+      org.opencontainers.image.version="${DEVTHINK_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/omarchy.json /devthink/osprofile.json
+
+
 # ---------------------------------------------------------------------------
 # stage 6: runtime (the multi-arch debian base with the fetched node tree,
 # the self hosting runner — the default build target, the last stage of
 # the file)
 # ---------------------------------------------------------------------------
-FROM debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4 AS runtime
-ARG DEVTHINK_VERSION=2.0.167
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS runtime
+ARG DEVTHINK_VERSION=2.0.187
 ARG DEVTHINK_REVISION=unknown
 # the node runtime of the five-architecture surface: the verified tarball
 # the nodefetch stage extracted lands under /usr/local (bin/node, the npm
@@ -759,11 +786,22 @@ COPY --from=nodefetch /out /usr/local
 # the install list now names them beside the shared runtimes so the
 # trixie-security candidates (zlib deb13u1 and apt 3.0.4) upgrade the
 # base seats inside the same retry loop — the image the security lane
-# scans never answers a fixed cve with the vulnerable build again.
+# scans never answers a fixed cve with the vulnerable build again. the
+# security closure widens the same seat to every base package the trivy
+# container lane charged (gzip, the libc pair, liblzma5, the sqlite
+# runtime and perl-base beside the pcre seat already named): naming each
+# one upgrades it to the trixie-security candidate the digest froze
+# behind, so no container cve answers the scanned image. the zstd seat
+# the 2026-11-26 closure adds: the libzstd1 1.5.7+dfsg-1 the frozen
+# digest carries answers CVE-2026-124851 (the code-scanning alert #5163
+# the security lane charged) and the trixie-security candidate
+# 1.5.7+dfsg-1+deb13u1 exists — naming it upgrades the base seat inside
+# the same retry loop, the cure without any suppression the alert law
+# demands.
 RUN set -eux; \
     apt_update_tries=5; \
     while [ "$apt_update_tries" -gt 0 ]; do \
-        if apt-get update && apt-get install -y --no-install-recommends apt libapt-pkg7.0 zlib1g libstdc++6 libatomic1 libssl3t64 openssl libpcre2-8-0; then break; fi; \
+        if apt-get update && apt-get install -y --no-install-recommends apt libapt-pkg7.0 zlib1g gzip libc-bin libc6 liblzma5 libpcre2-8-0 libsqlite3-0 perl-base libstdc++6 libatomic1 libssl3t64 openssl libzstd1; then break; fi; \
         apt_update_tries=$((apt_update_tries - 1)); \
         echo "apt-get update/install failed (mirror sync?), $apt_update_tries retries left"; \
         sleep 10; \
@@ -1142,3 +1180,48 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
     CMD ["node", "-e", "fetch('http://127.0.0.1:'+(process.env.DEVTHINK_HTTP_PORT||8080)+'/healthz').then(function(r){if(!r.ok)process.exit(1);return r.json()}).then(function(body){process.exit(body.ok===true?0:1)}).catch(function(){process.exit(1)})"]
 
 ENTRYPOINT ["node", "container.mjs"]
+
+# THE CONTAINER CONFIGURATION AND DEPLOY PAIR (the one-dockerfile
+# consolidation the owner standardization law seats): the standalone
+# docker-compose.yml and docker.config this project once carried ride
+# this dockerfile alone now — the OCI labels above answer the config
+# manifest (the title, the version the ARG stamps, the license and the
+# source), and the two-service deploy the compose wired walks from the
+# stanza below (the health gate the face answers, one distinct host door
+# per family member).
+#
+#   devthink-engine  this image (the registry lane publishes it at
+#           ghcr.io/wenathlan/devthink:${DEVTHINK_VERSION}): the built
+#           site behind the unprivileged nginx, EXPOSE 8080, the listen
+#           probe the image carries as its healthcheck
+#   devthink-face  the same image with the family conf (nginx.conf) mounted
+#           over the default conf — the resolver law, the security
+#           header law, the /api/* proxy lane to the engine, the spa
+#           rewrite as try_files
+#
+#   the health lane  the /healthz route the gateway answers
+#
+# the operator seats the pair with one compose stanza (or the equivalent
+# docker run pair) beside the pulled image:
+#
+#   services:
+#     devthink-engine:
+#       image: "ghcr.io/wenathlan/devthink:${DEVTHINK_VERSION:-2.0.176}"
+#       init: true
+#       restart: unless-stopped
+#     devthink-face:
+#       image: "ghcr.io/wenathlan/devthink:${DEVTHINK_VERSION:-2.0.176}"
+#       volumes:
+#         - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+#       depends_on:
+#         devthink-engine:
+#           condition: service_healthy
+#       ports:
+#         - "8085:8080"
+#       restart: unless-stopped
+LABEL wenathlan.config.title="devthink" \
+      wenathlan.config.version="${DEVTHINK_VERSION}" \
+      wenathlan.config.date="2026-11-06" \
+      wenathlan.config.language="en" \
+      wenathlan.deploy.hostdoor="8085" \
+      wenathlan.deploy.engineport="8080"

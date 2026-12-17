@@ -20,6 +20,16 @@ export default defineConfig({
        * storage lane. */
       "@wenathlan/vault/storage": path.resolve(import.meta.dirname, "../vault/storage.ts"),
 
+      /** the storagelane bridge of the ownership law: the app's sqlite
+       * factory rides the vault factory owner through the published library
+       * specifier ("@wenathlan/vault/storagelane" — the keyed file the
+       * wave/db-vault-subpath seat owns), and this bridge resolves the
+       * specifier to the monorepo source the sibling engine carries — the
+       * open, the pragma ladder and the helpers are never duplicated
+       * inside stealthhead. the entry retires when the published envelope
+       * carries the built storage lane owner. */
+      "@wenathlan/vault/storagelane": path.resolve(import.meta.dirname, "../vault/storagelane.ts"),
+
       /** the workload law bridge of the family: the app battery pins the
        * lane mirror against the engine catalog through the published
        * library specifier ("@wenathlan/saddle/workloadlaw"), and this
@@ -31,7 +41,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["test/*.test.ts"],
+    include: ["tests/*.test.ts"],
     environment: "node",
     /* the timeout stays five seconds on every native runner and scales through the env the emulated arm64 container leg sets (a qemu-interpreted second answers the same green suite many times slower), so an emulated runner never fails a test a native runner passed */
     testTimeout: Number(process.env.STEALTHHEAD_TEST_TIMEOUT_MS ?? 5000),

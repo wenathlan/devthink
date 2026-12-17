@@ -8,7 +8,7 @@ import { defineConfig } from "vite";
 function themeBasePath(value: string | undefined): string {
   const candidate = value?.trim() || "/";
   if (candidate === "." || candidate === "./") return "./";
-  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+|\/+$/g, "")}/`;
+  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+/, "").replace(/\/+$/, "")}/`;
 }
 
 export default defineConfig({
@@ -22,8 +22,21 @@ export default defineConfig({
        * the specifier to the monorepo source the sibling engine carries —
        * the mechanism is never duplicated inside stealthhead. the entry retires
        * when the published envelope carries the built label store. */
+      "@wenathlan/devthink/personalstore": path.resolve(import.meta.dirname, "../devthink/personalstore.ts"),
+      "@wenathlan/devthink/reveal": path.resolve(import.meta.dirname, "../devthink/reveal.ts"),
+      "@wenathlan/saddle/workloadlaw": path.resolve(import.meta.dirname, "../saddle/workloadlaw.ts"),
       "@wenathlan/vault/labelstore": path.resolve(import.meta.dirname, "../vault/labelstore.ts"),
       "@wenathlan/vault/onboardingstore": path.resolve(import.meta.dirname, "../vault/onboardingstore.ts"),
+      "@wenathlan/vault/storage": path.resolve(import.meta.dirname, "../vault/storage.ts"),
+      /** the storagelane bridge of the ownership law: the game store imports
+       * the vault factory owner through the published library specifier
+       * ("@wenathlan/vault/storagelane" — the keyed file the
+       * wave/db-vault-subpath seat owns), and this bridge resolves the
+       * specifier to the monorepo source the sibling engine carries — the
+       * open, the pragma ladder and the helpers are never duplicated
+       * inside stealthhead. the entry retires when the published envelope
+       * carries the built storage lane owner. */
+      "@wenathlan/vault/storagelane": path.resolve(import.meta.dirname, "../vault/storagelane.ts"),
       "@": path.resolve(import.meta.dirname, "sol"),
     },
     /** the single-instance law (the PR12 renderparity heal): the family
@@ -45,6 +58,17 @@ export default defineConfig({
     outDir: path.resolve(import.meta.dirname, "."),
     emptyOutDir: false,
     assetsDir: "",
+    /* the node seats the staged family graph reaches but the browser never
+     * loads: the devthink serve stack the personalstore security seam drags
+     * into every family site container resolves its @wenathlan/getry bare
+     * imports nowhere inside the staged tree (the sibling copy law stages
+     * sources only, never installs), and the saddle modality seat carries
+     * the babel and libsql lanes the same way — the bare imports stay external the same
+     * law the cadria external block pins, the browser chunks never call
+     * them, the node lanes resolve them from their own install. */
+    rolldownOptions: {
+      external: [/better-sqlite3/, /@hono\/node-server/, /@wenathlan\/getry\//, /@babel\/core/, /@libsql\/client/],
+    },
   },
   /** the theme sources live in the Sol folder of this app root: the pages import
    * the root game logics (match, ranking, weapons, world, db) across the theme

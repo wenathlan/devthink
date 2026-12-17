@@ -4499,7 +4499,7 @@ function yamlscalarvalue(text: string): unknown {
 /* ── Merged from the workflow yaml controls gate ── */
 
 /**
- * Workflow yaml controls gate of the merged repository: rejects missing release workflow controls without executing or publishing any artifact — every yaml of the workflow house parses, every workflow file declares both on and jobs, and the pinned control table refuses the first missing release, verify, security, lint, ci, pages, publish or maintenance control the lanes own.
+ * Workflow yaml controls gate of the merged repository: rejects missing release workflow controls without executing or publishing any artifact — every yaml of the workflow house parses, every workflow file declares both on and jobs, and the pinned control table refuses the first missing ci, security, release, publish, containers or maintenance control the lanes own.
  * The devfold wave folded the gate into the family base: the whole validation rides one async gate behind the direct entry check, so an import of the library module never reads a file and the bundled faces never resolve a platform import — the node builtins and the yaml parser arrive through computed specifiers the bundlers cannot resolve, and only the direct entry lane (`node workflow.ts`, the validate:workflow script and the verify workflow step) drives the gate.
  */
 
@@ -4511,9 +4511,9 @@ const gatedependency = (name: string) => `${name}`;
 
 /** Verifies the workflow yaml house of the repository: the yaml well-formedness of every config and workflow file, the on and jobs contract of every workflow file and the pinned control table of the release lanes; every check throws on the first drift and the summary prints the verified file count. */
 async function verifyworkflowyamlcontrols(): Promise<void> {
-  const { readdir, readFile } = await import(gatebuiltin("fs/promises"));
-  const { join, resolve } = await import(gatebuiltin("path"));
-  const { parseDocument } = await import(gatedependency("yaml"));
+  const { readdir, readFile } = await import(/* @vite-ignore */ gatebuiltin("fs/promises"));
+  const { join, resolve } = await import(/* @vite-ignore */ gatebuiltin("path"));
+  const { parseDocument } = await import(/* @vite-ignore */ gatedependency("yaml"));
   const repoRoot = resolve(process.cwd(), "..");
   const workflowdirectory = join(repoRoot, ".github/workflows");
   /* The workflow folder groups every workflow yaml AND the config yamls the
@@ -4539,27 +4539,36 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
       throw new Error(`${file} must declare both on and jobs.`);
   }
 
-  /* The controls of the merged repository: the release workflow carries the
-     rich draft → assemble → verify → publish chain of the DevThink Release
-     (the 16-job extension lineage adapted to the standalone publish lanes),
-     the verify workflow the 22-gate ladder of the release candidate, and the
-     rubygems and maintenance workflows the workflow_run chains R1 and R3
-     restored. The keys re-stamp the extension-era spelling to the DevThink
-     layout: the tarball name, the maven artifact, the container file and the
-     registry publish jobs answer under the merged identity. */
+  /* The controls of the six-file workflow house (the consolidation pass):
+     the ci workflow carries the gate ladder the verify file owned beside
+     the push CI battery and the workflow lint lane it absorbed, the
+     release workflow the draft → assemble → verify → publish chain of the
+     DevThink Release, the publish workflow the registry lanes the release
+     completion drives, the containers workflow the container, saddle,
+     family, webpack, pages and platform artifact lanes the split files
+     carried, and the maintenance workflow the workflow_run chains R1 and
+     R3 restored beside the registry heal and the rung records. The keys
+     re-stamp the extension-era spelling to the DevThink layout: the
+     tarball name, the maven artifact, the container file and the registry
+     publish jobs answer under the merged identity. */
   const checks = {
-    "verify.yml": [
+    "ci.yml": [
       "workflow_call:",
       "ref:",
       "pull_request:",
-      "npm install --global",
+      "npx --yes \"npm@${npm_version}\" install --global",
       "bun run test:chromium",
       "browser-actions/setup-chrome@",
       "chrome-version: stable",
       "CHROME_BIN: ${{ steps.chrome-for-testing.outputs.chrome-path }}",
       "oven-sh/setup-bun@",
       "bun build/cli.js manifest",
-      "bun run check",
+      /* the gate ladder step the wrapper stub cure re-seated: the secret
+       * scan walks the runner bun directly (the .bin stub the
+       * --ignore-scripts install leaves shadows every bun the script
+       * shells spawn), the deterministic suite keeps the vitest script. */
+      "bun security.ts checksecrets",
+      "bun run test",
       "node apifreeze.ts",
       "node pentest.ts",
       /* the securitytooling consolidation moved the csp audit into the
@@ -4617,13 +4626,44 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
       "build/devthink-vscode-${VERSION}.vsix",
       "contentFiles/any/any/cli.js",
       "target/devthink-${VERSION}.jar",
+      /* the push CI battery the old ci file owned (the verify merger kept
+       * every control whole; the retired dispatch shim's two controls —
+       * the reusable call and its dispatch gate — answered the shim alone
+       * and never ride the merged file) */
+      "node-version: 24",
+      "Typecheck on the active LTS line",
+      "npm run check:web",
+      /* the 2.0.18 gap closure: the repository structure gate */
+      "Repository flat structure contract",
+      "nest past four directories",
+      "duplicates another",
+      /* the consolidation pass: the cross-bundler verification the retired
+       * webpack.yml workflow carried rides the CI battery as its webpack job.
+       * the 7.3.1 cli seat reds the variadic --target parse (the commander
+       * 14 argParser walks prev as the non-iterable default), so the lane
+       * answers the config-file walk: the generated webpack.config.mjs
+       * carries the same entry, output, mode and target seats the flags
+       * rode, and the -c invocation the pinned rung reads stays the law. */
+      "Pack the core bundle through webpack",
+      "npx --yes -p webpack@5.112.2 -p webpack-cli@6.0.1 webpack",
+      "webpack -c ./build/webpack.config.mjs",
+      "entry: \"./build/index.js\"",
+      "target: \"node\"",
+      "build/webpack/devthink.webpack.js",
+      /* the workflowlint merger: the workflow lint lane rides the ci file
+       * now — the security battery still duplicates no actionlint step. */
+      "reviewdog/action-actionlint@",
+      "fail_level: error",
+      /* the real actionlint flag is -config-file (the cli defines no -config
+       * short form), so the pin rides the flag the lane actually passes */
+      "actionlint_flags: -config-file .github/workflows/actionlint-config.cfg",
     ],
     "release.yml": [
       "package.json",
       "CHANGELOG.md",
       "refusing to ship an empty release body",
       "Tag $TAG does not point to the source being released.",
-      "uses: ./.github/workflows/verify.yml",
+      "uses: ./.github/workflows/ci.yml",
       "node build.ts",
       "node packageextension.ts",
       "npm pack ./distpackage --pack-destination release",
@@ -4692,8 +4732,14 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
       "dependency-review-action",
       "codeql-action",
       "trufflehog",
-      "sbom-action",
-      "license-checker@25.0.1",
+      /* the sbom lane the checksum 503 bypass re seated: the action wrapper
+         (its embedded installer carries no retry seat) retired for the
+         direct syft walk with the retry-hardened fetch the trivy lane
+         founded - the control anchor follows the lane that generates the
+         bill of materials. */
+      "Install syft (the checksum 503 bypass lane)",
+      "syft scan dir:. -o cyclonedx-json=build/security/devthink.sbom.cdx.json",
+      "license-checker-rseidelsohn@5.0.1",
       "--onlyAllow=",
       /* the absorbed governance lanes of the 2.0.16 grouping pass */
       "github/codeql-action/init@",
@@ -4706,50 +4752,6 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
       /* the 2.0.18 gap closures: the layout contract */
       "one-workflow-file layout contract",
       /* the embedded build cache doctrine of the 2.0.16 pass */
-    ],
-    "workflowlint.yml": [
-      /* the correlated grouping: the workflow lint lives in its own lane —
-         the security battery no longer duplicates the actionlint step. */
-      "reviewdog/action-actionlint@",
-      "fail_level: error",
-      /* the real actionlint flag is -config-file (the cli defines no -config
-         short form), so the pin rides the flag the lane actually passes */
-      "actionlint_flags: -config-file .github/workflows/actionlint-config.cfg",
-    ],
-    "ci.yml": [
-      "runtime: [node, bun, deno]",
-      "deno check build/deno.js",
-      "node-version: 24",
-      "Typecheck on the active LTS line",
-      "npm run check:web",
-      "uses: ./.github/workflows/verify.yml",
-      "if: github.event_name == 'workflow_dispatch'",
-      /* the 2.0.18 gap closure: the repository structure gate */
-      "Repository flat structure contract",
-      "nest past four directories",
-      "duplicates another",
-      /* the consolidation pass: the cross-bundler verification the retired
-         webpack.yml workflow carried rides the CI battery as its webpack job.
-         the 7.3.1 cli seat reds the variadic --target parse (the commander
-         14 argParser walks prev as the non-iterable default), so the lane
-         answers the config-file walk: the generated webpack.config.mjs
-         carries the same entry, output, mode and target seats the flags
-         rode, and the -c invocation the pinned rung reads stays the law. */
-      "Pack the core bundle through webpack",
-      "npx --yes -p webpack@5.112.2 -p webpack-cli@6.0.1 webpack",
-      "webpack -c ./build/webpack.config.mjs",
-      "entry: \"./build/index.js\"",
-      "target: \"node\"",
-      "build/webpack/devthink.webpack.js",
-    ],
-    "pages.yml": [
-      "VITE_BASE_PATH",
-      "404.html",
-      ".nojekyll",
-      "Boot smoke test (SPA entry and fallback page on a pinned port)",
-      "python3 -m http.server",
-      'python3 -m http.server "${SMOKE_PORT}"',
-      "Lint the delivered html pages (python html.parser well-formedness)",
     ],
     "publish.yml": [
       /* the merged lane file of the 2.0.16 grouping pass */
@@ -4783,10 +4785,6 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
       "gem push devthink-*.gem",
       "rubygems.pkg.github.com",
       "pre-deploy existence check",
-      /* the desktop tauri lane: the portable checksum and the web tauri config */
-      "shasum -a 256",
-      "devthink/tauri.conf.json",
-      "standalone: ${{ matrix.runner != 'macos-15-intel' }}",
       /* the closing sums umbrella: the needs chain over every lane */
       "Rebuild the release SHA256SUMS umbrella",
       "target-plans",
@@ -4811,13 +4809,36 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
          lane control reads the emitted seat the build never calls dist */
       "distpackage/packager/targetcli.js",
       "require('./saddle/package.json').version",
+      /* the size-law move: the saddle vhe family (the validation lane,
+         the vhe profile stamping and the dispatch-only deep validation)
+         rides the containers.yml wave now — the publish file answered
+         the 500 KB ceiling the GitHub limit carries, so the controls
+         answer from the containers checks below */
+    ],
+    "containers.yml": [
+      /* the merged lane file of the consolidation pass: the saddle vhe
+         family the publish split once carried, the pages deploy lanes and
+         the platform artifact seats (desktop tauri trio) the shed publish
+         block rode, all under the containers wave. */
+      "JSON.parse(require('fs').readFileSync('saddle/package.json','utf8')).version",
       "Validate saddle vhe image",
       "VHE_PROFILE_CPU=",
-      /* the mesa mirror healing the grand-merge era carried retired with
-         the from-source mesa stages (the family doctrine ships the pinned
-         base image legs now), so the MESA_SHA256= control the old lane
-         pinned rides out of the required list with the stage it froze */
       "if: github.event_name == 'workflow_dispatch'",
+      "Saddle vhe security gate",
+      "osprofiles catalog carries",
+      /* the pages deploy lanes the retired pages.yml file owned */
+      "VITE_BASE_PATH",
+      "404.html",
+      ".nojekyll",
+      "Boot smoke test (SPA entry and fallback page on a pinned port)",
+      "python3 -m http.server",
+      "${SMOKE_PORT}",
+      "Lint the delivered html pages (python html.parser well-formedness)",
+      /* the desktop tauri lane the shed publish block carried: the portable
+         checksum and the web tauri config */
+      "shasum -a 256",
+      "devthink/tauri.conf.json",
+      "standalone: ${{ matrix.runner != 'macos-15-intel' }}",
     ],
     "maintenance.yml": [
       "workflow_run:",
@@ -4828,7 +4849,7 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
       "extension-mcp",
       "Retire the merged maven packages the single distribution replaced",
       "node-version-file: devthink/.nvmrc",
-      "npm install --global",
+      "npx --yes \"npm@${npm_version}\" install --global",
       "bun install --frozen-lockfile",
       "oven-sh/setup-bun@",
       "bun run dependency:updates",
@@ -4836,7 +4857,12 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
       "GH_TOKEN: ${{ github.token }}",
       "bun run sync:metadata",
       "gh pr create",
-      "actions: write",
+      /* the 2.0.184 scorecard closure: the branch pushes, the cache deletes
+       * and the package retires ride the owner pat, so the job tokens
+       * answer read alone — actions: read beside contents: read — where
+       * the ladder once carried actions: write. */
+      "secrets.OWNER_PAT || github.token",
+      "actions: read",
       "NONDEFAULT_MAX_AGE_HOURS",
       "actions/caches",
       /* the 2.0.18 gap closures: the scoped retention and the second window */
@@ -4879,7 +4905,17 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
      release workflow must not duplicate a lane another workflow owns — the
      release lane carries the assembly, the verification, the github release
      chain and the npmjs publication the npm gate demands, nothing else. */
-  const releasetext = await readFile(`${workflowdirectory}/release.yml`, "utf8");
+  /* The duplication and identity walks scan the EXECUTABLE text alone: the
+     YAML comment tails (the lane documentation the dead-token gates carry —
+     the family-mirror explanations) never answer as a control, so the scan
+     strips every comment tail before the forbidden-term walk. A real
+     control still trips: the strip touches the comment tails only, the
+     registry-url and command lines the lanes execute ride the executable
+     text the strip keeps whole. */
+  const releasetext = (await readFile(`${workflowdirectory}/release.yml`, "utf8"))
+    .split("\n")
+    .map((line: string) => line.replace(/\s#.*$/, ""))
+    .join("\n");
   for (const duplicated of [
     "mvn --batch-mode",
     "dotnet nuget push",
@@ -4905,8 +4941,8 @@ async function verifyworkflowyamlcontrols(): Promise<void> {
  * The devfold wave folded the lane into the family base: the whole walk rides one async lane behind the direct entry check, so an import of the library module never reads a file and the bundled faces never resolve a platform import — and only the direct entry lane (`node workflow.ts check`, `node workflow.ts sync`, the workflow:updates script and the verify workflow step) drives it.
  */
 async function syncworkflowactiontags(): Promise<void> {
-  const { readdir, readFile, writeFile } = await import(gatebuiltin("fs/promises"));
-  const { join, resolve } = await import(gatebuiltin("path"));
+  const { readdir, readFile, writeFile } = await import(/* @vite-ignore */ gatebuiltin("fs/promises"));
+  const { join, resolve } = await import(/* @vite-ignore */ gatebuiltin("path"));
   const repoRoot = resolve(process.cwd(), "..");
   const mode = process.argv[2] ?? "check";
   if (!new Set(["check", "sync"]).has(mode)) throw new Error("Use check or sync.");

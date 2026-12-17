@@ -1,4 +1,4 @@
-# forge 2.0.167 — THE SITE CONTAINER FILE
+# forge 2.0.187 — THE SITE CONTAINER FILE
 #
 # The family container doctrine in the sol shape: one versioned static
 # container per site. The sol theme builds inside the container — stage one
@@ -12,21 +12,21 @@
 # law: the vite output is arch-independent, so the 8-arch runtime index
 # below never waits on the 2-arch node alpine base — each leg resolves only
 # the nginx base the multi-arch lane carries).
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS solbuild
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS solbuild
 
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 
 # The family context fix (the staged shape the site containers read): the
 # application rides the context nested under app/ with the sibling sources
 # the vite alias bridges resolve beside it.
 WORKDIR /src/app
-COPY app/package.json app/pnpm-lock.yaml app/pnpm-workspace.yaml ./
+COPY app/package.json app/pnpm-workspace.yaml ./
 COPY app/pnpmboot.package.json /tmp/pnpmboot/package.json
 COPY app/pnpmboot.package-lock.json /tmp/pnpmboot/package-lock.json
 RUN apk add --no-cache python3 make g++ \
  && npm ci --prefix /tmp/pnpmboot --no-fund --no-audit \
  && ln -sf /tmp/pnpmboot/node_modules/.bin/pnpm /usr/local/bin/pnpm \
- && pnpm install --frozen-lockfile --ignore-scripts
+ && pnpm install --no-frozen-lockfile --ignore-scripts
 COPY app/ .
 # the copy-law vault sibling: the label store, routes and utils bridges resolve the ../vault aliases, so the sibling sources land at /src/vault where those bridges answer inside the container.
 COPY vault/ /src/vault/
@@ -35,8 +35,22 @@ COPY vault/ /src/vault/
 # sources land at /src/devthink where that re-export answers inside the
 # container (the same sibling-copy law the vault line above carries).
 COPY devthink/ /src/devthink/
+# the foundry pipeline the ../foundry import lanes resolve
+COPY foundry/ /src/foundry/
 # the saddle sibling of the engine ownership: the runner sources import the modes through the @wenathlan/saddle/modes bridge and the vite alias resolves the specifier to ../saddle/modes.ts, so the sibling sources land at /src/saddle where that bridge answers inside the container (sources only - the build never installs the sibling, the alias reads the .ts file).
 COPY saddle/ /src/saddle/
+# THE SIBLING RESOLUTION LAW (the containerlanes heal): the sibling
+# sources resolve their bare specifiers against the app install — the
+# monorepo lanes answered every @wenathlan door import from each
+# sibling's own node_modules, a tree the container never carries (the
+# sources-only copy law), so the app's own install answers every
+# sibling path (the devthink graph reads the @wenathlan/getry registry
+# doors this way). The link is build-time only — the runtime stage
+# never carries it.
+RUN ln -s /src/app/node_modules /src/vault/node_modules \
+ && ln -s /src/app/node_modules /src/devthink/node_modules \
+ && ln -s /src/app/node_modules /src/foundry/node_modules \
+ && ln -s /src/app/node_modules /src/saddle/node_modules
 RUN pnpm build
 
 # ════════════════════════════════════════════════════════════════════
@@ -51,7 +65,7 @@ RUN pnpm build
 # the catalog lanes ride before the runtime stage so the default build keeps answering the runtime target (the family builds never pass --target — the saddle lanes always do, the os seats close the saddle file the same law).
 # ════════════════════════════════════════════════════════════════════
 FROM scratch AS osgrapheneos
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="grapheneos"
 ENV FORGE_OS_PROFILE=grapheneos
 LABEL org.opencontainers.image.title="forge (the grapheneos os-distribution catalog lane)" \
@@ -62,7 +76,7 @@ LABEL org.opencontainers.image.title="forge (the grapheneos os-distribution cata
 COPY osprofiles/grapheneos.json /forge/osprofile.json
 
 FROM scratch AS osmaruos
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="maruos"
 ENV FORGE_OS_PROFILE=maruos
 LABEL org.opencontainers.image.title="forge (the maruos os-distribution catalog lane)" \
@@ -73,7 +87,7 @@ LABEL org.opencontainers.image.title="forge (the maruos os-distribution catalog 
 COPY osprofiles/maruos.json /forge/osprofile.json
 
 FROM scratch AS osv
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="v"
 ENV FORGE_OS_PROFILE=v
 LABEL org.opencontainers.image.title="forge (the v os-distribution catalog lane)" \
@@ -84,7 +98,7 @@ LABEL org.opencontainers.image.title="forge (the v os-distribution catalog lane)
 COPY osprofiles/v.json /forge/osprofile.json
 
 FROM scratch AS oswindows
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="windows"
 ENV FORGE_OS_PROFILE=windows
 LABEL org.opencontainers.image.title="forge (the windows os-distribution catalog lane)" \
@@ -95,7 +109,7 @@ LABEL org.opencontainers.image.title="forge (the windows os-distribution catalog
 COPY osprofiles/windows.json /forge/osprofile.json
 
 FROM scratch AS ospostmarketos
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="postmarketos"
 ENV FORGE_OS_PROFILE=postmarketos
 LABEL org.opencontainers.image.title="forge (the postmarketos os-distribution catalog lane)" \
@@ -106,7 +120,7 @@ LABEL org.opencontainers.image.title="forge (the postmarketos os-distribution ca
 COPY osprofiles/postmarketos.json /forge/osprofile.json
 
 FROM scratch AS oslineageos
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="lineageos"
 ENV FORGE_OS_PROFILE=lineageos
 LABEL org.opencontainers.image.title="forge (the lineageos os-distribution catalog lane)" \
@@ -117,7 +131,7 @@ LABEL org.opencontainers.image.title="forge (the lineageos os-distribution catal
 COPY osprofiles/lineageos.json /forge/osprofile.json
 
 FROM scratch AS oscalyxos
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="calyxos"
 ENV FORGE_OS_PROFILE=calyxos
 LABEL org.opencontainers.image.title="forge (the calyxos os-distribution catalog lane)" \
@@ -128,7 +142,7 @@ LABEL org.opencontainers.image.title="forge (the calyxos os-distribution catalog
 COPY osprofiles/calyxos.json /forge/osprofile.json
 
 FROM scratch AS osarchlinux
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="archlinux"
 ENV FORGE_OS_PROFILE=archlinux
 LABEL org.opencontainers.image.title="forge (the archlinux os-distribution catalog lane)" \
@@ -139,7 +153,7 @@ LABEL org.opencontainers.image.title="forge (the archlinux os-distribution catal
 COPY osprofiles/archlinux.json /forge/osprofile.json
 
 FROM scratch AS osalpine
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="alpine"
 ENV FORGE_OS_PROFILE=alpine
 LABEL org.opencontainers.image.title="forge (the alpine os-distribution catalog lane)" \
@@ -150,7 +164,7 @@ LABEL org.opencontainers.image.title="forge (the alpine os-distribution catalog 
 COPY osprofiles/alpine.json /forge/osprofile.json
 
 FROM scratch AS osdebian
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="debian"
 ENV FORGE_OS_PROFILE=debian
 LABEL org.opencontainers.image.title="forge (the debian os-distribution catalog lane)" \
@@ -161,7 +175,7 @@ LABEL org.opencontainers.image.title="forge (the debian os-distribution catalog 
 COPY osprofiles/debian.json /forge/osprofile.json
 
 FROM scratch AS osfedora
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="fedora"
 ENV FORGE_OS_PROFILE=fedora
 LABEL org.opencontainers.image.title="forge (the fedora os-distribution catalog lane)" \
@@ -172,7 +186,7 @@ LABEL org.opencontainers.image.title="forge (the fedora os-distribution catalog 
 COPY osprofiles/fedora.json /forge/osprofile.json
 
 FROM scratch AS osnixos
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="nixos"
 ENV FORGE_OS_PROFILE=nixos
 LABEL org.opencontainers.image.title="forge (the nixos os-distribution catalog lane)" \
@@ -183,7 +197,7 @@ LABEL org.opencontainers.image.title="forge (the nixos os-distribution catalog l
 COPY osprofiles/nixos.json /forge/osprofile.json
 
 FROM scratch AS osvoid
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 ARG FORGE_OS_PROFILE="void"
 ENV FORGE_OS_PROFILE=void
 LABEL org.opencontainers.image.title="forge (the void os-distribution catalog lane)" \
@@ -193,9 +207,32 @@ LABEL org.opencontainers.image.title="forge (the void os-distribution catalog la
       org.opencontainers.image.source="https://github.com/wenathlan/devthink"
 COPY osprofiles/void.json /forge/osprofile.json
 
+FROM scratch AS oslinux
+ARG FORGE_VERSION=2.0.187
+ARG FORGE_OS_PROFILE="linux"
+ENV FORGE_OS_PROFILE=linux
+LABEL org.opencontainers.image.title="forge (the linux os-distribution catalog lane)" \
+      org.opencontainers.image.description="the linux os-distribution seat as a catalog lane of the forge container: the normal linux guest — the default host profile the sandbox lanes boot (the seventeen-seat standard carries the linux seats) — the lane publishes the profile config the engine reads beside the runnable linux legs the saddle engine's own flavor lanes carry." \
+      org.opencontainers.image.version="${FORGE_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/linux.json /forge/osprofile.json
+
+FROM scratch AS osomarchy
+ARG FORGE_VERSION=2.0.187
+ARG FORGE_OS_PROFILE="omarchy"
+ENV FORGE_OS_PROFILE=omarchy
+LABEL org.opencontainers.image.title="forge (the omarchy os-distribution catalog lane)" \
+      org.opencontainers.image.description="the omarchy os-distribution seat as a catalog lane of the forge container: the arch linux-based distribution created by dhh — the desktop guest profile the sandbox may host with the pacman package grammar — the lane publishes the profile config the engine reads." \
+      org.opencontainers.image.version="${FORGE_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/omarchy.json /forge/osprofile.json
+
+
 FROM nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
 
-ARG FORGE_VERSION=2.0.167
+ARG FORGE_VERSION=2.0.187
 
 LABEL org.opencontainers.image.title="forge" \
       org.opencontainers.image.description="forge — the run only site role of the network: the execution face at the saddle frontier." \
@@ -216,3 +253,48 @@ USER 101
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
   CMD ["wget", "-qO-", "http://127.0.0.1:8080/"]
+
+# THE CONTAINER CONFIGURATION AND DEPLOY PAIR (the one-dockerfile
+# consolidation the owner standardization law seats): the standalone
+# docker-compose.yml and docker.config this project once carried ride
+# this dockerfile alone now — the OCI labels above answer the config
+# manifest (the title, the version the ARG stamps, the license and the
+# source), and the two-service deploy the compose wired walks from the
+# stanza below (the health gate the face answers, one distinct host door
+# per family member).
+#
+#   forge-engine  this image (the registry lane publishes it at
+#           ghcr.io/wenathlan/forge:${FORGE_VERSION}): the built
+#           site behind the unprivileged nginx, EXPOSE 8080, the listen
+#           probe the image carries as its healthcheck
+#   forge-face  the same image with the family conf (nginx.conf) mounted
+#           over the default conf — the resolver law, the security
+#           header law, the /api/* proxy lane to the engine, the spa
+#           rewrite as try_files
+#
+#   the health lane  the wget -qO- http://127.0.0.1:8080/ listen probe the image carries
+#
+# the operator seats the pair with one compose stanza (or the equivalent
+# docker run pair) beside the pulled image:
+#
+#   services:
+#     forge-engine:
+#       image: "ghcr.io/wenathlan/forge:${FORGE_VERSION:-2.0.176}"
+#       init: true
+#       restart: unless-stopped
+#     forge-face:
+#       image: "ghcr.io/wenathlan/forge:${FORGE_VERSION:-2.0.176}"
+#       volumes:
+#         - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+#       depends_on:
+#         forge-engine:
+#           condition: service_healthy
+#       ports:
+#         - "8086:8080"
+#       restart: unless-stopped
+LABEL wenathlan.config.title="forge - the container configuration of the runner site (the compose pair, the nginx face, the site container)" \
+      wenathlan.config.version="${FORGE_VERSION}" \
+      wenathlan.config.date="2026-11-06" \
+      wenathlan.config.language="en" \
+      wenathlan.deploy.hostdoor="8086" \
+      wenathlan.deploy.engineport="8080"

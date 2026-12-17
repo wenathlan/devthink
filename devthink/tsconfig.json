@@ -13,6 +13,10 @@
     "moduleResolution": "bundler",
     "types": ["chrome", "node", "vite/client"],
     "paths": {
+      "@wenathlan/argan/dns": ["../argan/dns.ts"],
+      "@wenathlan/foundry/bundlescan": ["../foundry/bundlescan.ts"],
+      "@wenathlan/foundry/readiness": ["../foundry/readiness.ts"],
+
       "@wenathlan/cadria/transcodeengine": ["../cadria/transcodeengine.ts"],
       "@wenathlan/cadria/transcode": ["../cadria/transcode.ts"],
       "@wenathlan/devthink/os": ["./os.ts"],
@@ -53,9 +57,20 @@
        * candidate carries no runtime exports the way the first bridge
        * attempt learned). */
       "@wenathlan/saddle/security": ["../saddle/security.ts"],
-      "@wenathlan/saddle/modalityregistry": ["../saddle/modalityregistry.ts"],
+      "@wenathlan/saddle/modalityregistry": ["../saddle/modalities.ts"],
       "@wenathlan/saddle/workloadlaw": ["../saddle/workloadlaw.ts"],
       "@wenathlan/saddle/sandbox": ["../saddle/sandbox.ts"],
+      /* the saddle foundation/integration/browser seats of the
+       * scrape-domain restore (wave-restore-8): the acquisition and
+       * operations engines the devthink root now owns import the sha256
+       * hash seat, the fetch transport seat and the browser agent contract
+       * through the published library specifiers with the .js suffix the
+       * saddle sources speak — the entries resolve each specifier to the
+       * monorepo source the sibling engine carries (the installed envelope
+       * carries no foundation/integration/browser export surfaces). */
+      "@wenathlan/saddle/foundation.js": ["../saddle/foundation.ts"],
+      "@wenathlan/saddle/integration.js": ["../saddle/integration.ts"],
+      "@wenathlan/saddle/browser.js": ["../saddle/browser.ts"],
       "@wenathlan/getry/thinking": ["../getry/thinking.ts"],
       "@wenathlan/getry/validate": ["../getry/validate.ts"],
       /* the queue self-bridge: the getry llm source (imported through the
@@ -79,16 +94,23 @@
       "@wenathlan/getry/utils": ["../getry/utils.ts"],
       "@wenathlan/getry/versionregistry": ["../getry/versionregistry.ts"],
       "@wenathlan/getry/intelligence": ["../getry/intelligence.ts"],
+      /* the getry intelligence seat of the scrape-domain restore
+       * (wave-restore-8): the operations engine the devthink root now owns
+       * imports the token estimation and chunkmarkdown seats through the
+       * published library specifier with the .js suffix the family
+       * sources speak — the entry resolves it to the monorepo source the
+       * getry owner carries. */
+      "@wenathlan/getry/intelligence.js": ["../getry/intelligence.ts"],
       "@wenathlan/getry/json": ["../getry/json.ts"],
       "@wenathlan/getry/jsonpolicy": ["../getry/jsonpolicy.ts"],
       "@wenathlan/getry/jsonschema": ["../getry/jsonschema.ts"],
       "@wenathlan/getry/gatewayconfig": ["../getry/gateway.ts"],
       "@wenathlan/getry/gatewayviewconfig": ["../getry/gateway.ts"],
       "@wenathlan/getry/gatewaycheck": ["../getry/gatewaycheck.ts"],
-      "@wenathlan/getry/nodeshim": ["../getry/nodeshim.ts"],
+      "@wenathlan/getry/nodeshim": ["../getry/shims.ts"],
       "@wenathlan/getry/types": ["../getry/types.ts"],
       "@wenathlan/getry/constants": ["../getry/constants.ts"],
-      "@wenathlan/getry/test/researchfixtures": ["../getry/test/researchfixtures.ts"],
+      "@wenathlan/getry/tests/researchfixtures": ["../getry/tests/researchfixtures.ts"],
       /* the getry owner faces of the gateway ownership wave
        * (wave/ownership.gateway), mirrored from vite.config.ts: the
        * embedded gateway surfaces the grand merge interned in server.ts
@@ -134,15 +156,39 @@
       "@wenathlan/devthink/storage": ["./storage.ts"],
       "@wenathlan/devthink/types": ["./types.ts"],
       "@wenathlan/vault/labelstore": ["../vault/labelstore.ts"],
+      /* the ui store engine bridge of the ownership law (the wave 14
+       * uistore consolidation): the os seat rides the vault factory
+       * through the published library specifier
+       * ("@wenathlan/vault/uistore"), and this program resolves it to the
+       * sibling source the same way the label store seat above rides. */
+      "@wenathlan/vault/uistore": ["../vault/uistore.ts"],
+      /* the react typing bridge the uistore seam demands: the sibling
+       * source the bridge above carries imports react and the
+       * node_modules walk from the vault tree never finds the
+       * consumer's @types seat (the verify lanes install no vault
+       * dependencies), so the program resolves the specifier onto the
+       * app's own @types/react — the typecheck walks the real react
+       * surface while the runtime lanes never touch this mapping: vite
+       * resolves its own react, the tsx children answer the seam's
+       * honest refusal. */
+      "react": ["./node_modules/@types/react"],
       /** the onboarding store bridge of the ownership law: the gateway db
        * the os typecheck walks imports the vault factory through the
        * published library specifier ("@wenathlan/vault/onboardingstore"),
        * and this program resolves it to the sibling source the same way
        * the label store seat above rides. */
-      "@wenathlan/vault/onboardingstore": ["../vault/onboardingstore.ts"]
+      "@wenathlan/vault/onboardingstore": ["../vault/onboardingstore.ts"],
+      /* the digest bridge of the ownership law (the sha collapse, mandate
+       * 0658): the account lane and the admin gate ride the vault digest
+       * owner through the published library specifier
+       * ("@wenathlan/vault/sha"), and this program resolves it to the
+       * sibling source the same way the seats above ride — the digest
+       * is never duplicated inside devthink. the entry retires when the
+       * published envelope carries the sha seat. */
+      "@wenathlan/vault/sha": ["../vault/sha.ts"]
     }
   },
   /* the foundry gate wave: the four ci gates ride the foundry seat, the os typecheck still walks their declarations. */
-  "include": ["*.ts", "test/**/*.ts", "sol/**/*.ts", "sol/**/*.tsx", "../foundry/readiness.ts", "../foundry/dependencyupdates.ts", "../foundry/npmgate.ts", "../foundry/bundlescan.ts"],
-  "exclude": ["test/code", "dist", "node_modules"]
+  "include": ["*.ts", "tests/**/*.ts", "sol/**/*.ts", "sol/**/*.tsx", "../foundry/readiness.ts", "../foundry/dependencyupdates.ts", "../foundry/npmgate.ts", "../foundry/bundlescan.ts"],
+  "exclude": ["tests/code", "dist", "node_modules"]
 }

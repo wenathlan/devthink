@@ -14,10 +14,9 @@
  * identity store answers. The devtools wall flag rides the same channel:
  * the choice persists here, the suspension seam lives in security.ts
  * (the devtoolsguard section of the merged security seat — the single wall
- * module the akash study lands).
+ * module the akash study lands) behind the lazy seam the lean door law
+ * seats below.
  */
-
-import { suspenddevtoolsguard } from "./security.ts";
 
 /** one wallpaper of the picker: an id plus the layered css recipe the
  * --wall-fallback variable serves. */
@@ -235,9 +234,19 @@ export function syncThemeFromPreference(value: string | undefined): void {
   saveThemeMirror(value);
 }
 
+/** reads the os color scheme preference (the owner law: light and dark
+ * follow the system including at the login) — an unavailable match media
+ * falls back to light because the persisted mirror and the preference
+ * machine always answer beside it. */
+export function systemThemeLadder(): ThemeChoice {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
 /** the theme ladder the shell currently wears: the panel root copy of the
  * attribute first (the .devthink-app root carries it), then the document
- * root, then the persisted mirror, then the dark default. The tray quick
+ * root, then the persisted mirror, then the system preference (the os
+ * sync the owner law seats — never a hardcoded face). The tray quick
  * settings tile and the desktop Personalize menu read the face through it
  * so their radio states answer the real system, never a local guess. */
 export function currentThemeLadder(): ThemeChoice {
@@ -245,7 +254,22 @@ export function currentThemeLadder(): ThemeChoice {
   const themed = document.querySelector<HTMLElement>(".devthink-app")?.dataset.theme;
   if (themed === "light" || themed === "dark") return themed;
   if (document.documentElement.dataset.theme === "light") return "light";
-  return loadThemeMirror() ?? "dark";
+  return loadThemeMirror() ?? systemThemeLadder();
+}
+
+/** follows the live os color scheme flips while no explicit choice owns
+ * the ladder (the pre-paint pass of the entry html paints the boot face;
+ * this seam keeps the anonymous surface glued to the system for the whole
+ * session — the first explicit choice writes the mirror and the seam
+ * retires itself on its next read). */
+export function watchSystemTheme(): void {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+  const query = window.matchMedia("(prefers-color-scheme: dark)");
+  const follow = () => {
+    if (loadThemeMirror() !== null) return;
+    applyTheme(query.matches ? "dark" : "light");
+  };
+  query.addEventListener?.("change", follow);
 }
 
 /** flips the theme ladder to the other face: the choice persists on the
@@ -366,9 +390,23 @@ export const DEVTOOLS_WALL_KEY = "dt.devtools.wall.v1";
 /** arms or suspends the devtools wall: off parks every prong of the wall
  * (security.ts owns the machinery through its devtoolsguard section — suspended, it never loops); on
  * lets the duty cycle run again. The seam answers on every build so the
- * toggle behaves the same in dev. */
+ * toggle behaves the same in dev.
+ *
+ * THE LEAN DOOR LAW (the six-family container heal): the wall machinery
+ * lives in the merged security seat whose static graph walks the whole
+ * engine (security -> memory -> the agent, run, session and serve seats
+ * that import the getry and saddle envelopes) — and the six family doors
+ * (argan, cadria, debonair, forge, getry, stealthhead) re-export this
+ * module straight into their browser bundles, so the static import dragged
+ * the engine graph into every sibling page and the container builds died
+ * resolving @wenathlan/getry from the never-installed devthink sources.
+ * The lazy seam keeps the personalization door lean — the toggle is a
+ * human action, the dynamic import answers it in the same tick the wall
+ * always answered, and the bundle never pays for the graph again. */
 export function applyDevtoolsWall(on: boolean): void {
-  suspenddevtoolsguard(!on);
+  void import("./security.ts").then((security) => {
+    security.suspenddevtoolsguard(!on);
+  });
 }
 
 /** the stored devtools wall flag (off by default — the wall is opt-in:

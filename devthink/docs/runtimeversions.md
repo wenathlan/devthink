@@ -32,8 +32,8 @@ The catalog records the current devthink release and the runtime baselines every
 
 | Entry | Version |
 | --- | --- |
-| devthink release | 2.0.167 |
-| node baseline | 26.13.0 |
-| npm baseline | 12.2.2 |
-| package manager baseline | 12.18.0 |
-| bun baseline | 1.4.4 |
+| devthink release | 2.0.187 |
+| node baseline | 26.14.0 |
+| npm baseline | 12.2.3 |
+| package manager baseline | 12.21.0 |
+| bun baseline | 1.4.5 |

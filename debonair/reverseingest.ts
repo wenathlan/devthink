@@ -71,9 +71,8 @@
 // a throw. pure and node-side — zero browser, zero gpu, zero network.
 
 import { sha256hex } from "./blobstore.ts";
-import { hashSeed } from "./harmonyengine.ts";
 import { parseWav, pcmhash, reconstructWav, SOUND_PAYLOAD_SCHEMA_VERSION, type SoundPayload } from "./ingest.ts";
-import { limitTruePeak } from "./limiter.ts";
+import { limitTruePeak } from "./kathesis.ts";
 import {
   PATTERN_SCHEMA_VERSION,
   type PatternDocument,
@@ -94,6 +93,7 @@ import {
   schedulePattern,
 } from "./render.ts";
 import type { NoteEvent } from "./take.ts";
+import { hashSeed } from "./theory.ts";
 import { encodeWav } from "./wavwriter.ts";
 
 /** The machine readable failure codes of the reverse ingest. */

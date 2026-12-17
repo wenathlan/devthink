@@ -1,6 +1,6 @@
 /**
  * labels.ts — the copy law of the os app: every interface string lives in
- * the label store, the wingets read through the store accessor (the label
+ * the label store, the widgets read through the store accessor (the label
  * seat of uistore.ts — the seat comment below), and a hardcoded string
  * inside a widget is a defect. the manifest below is the english source
  * of truth the seed ingests into the labels store of the database; the
@@ -15,7 +15,7 @@
 
 /** the label revision of the manifest: bump on every copy wave so the seed
  * refreshes the store rows of the changed strings. */
-export const LABEL_REVISION = 7;
+export const LABEL_REVISION = 8;
 
 /** the english manifest: the page.widget.key path answers the surface text. */
 export const labelManifest = {
@@ -228,7 +228,7 @@ export type LabelKey = keyof typeof labelManifest & string;
 
 /**
  * label — the pure manifest answer: the dot id quotes the seed row the
- * store mirrors. the wingets read the store accessor instead (the label
+ * store mirrors. the widgets read the store accessor instead (the label
  * seat of uistore.ts — the acyclic law keeps the manifest pure data here
  * while the store owns the overrides the seed loads), and the manifest
  * text stays the offline answer through both doors. an unknown id renders
@@ -323,10 +323,15 @@ export function chatGreetingForHour(hour: number): string {
  * quote, the text is the exact copy the surface renders. */
 export type ChatStringRow = { id: string; text: string };
 
-const seedChatStrings: ChatStringRow[] = [
+/** the chat string seed: the id→text rows the chat store of uistore.ts
+ * flattens into the manifest its IndexedDB lane seeds — exported for the
+ * store seat (the acyclic law keeps the pure data here while the store
+ * owns the overrides the boot seed loads). */
+export const seedChatStrings: ChatStringRow[] = [
   { id: "welcome.temporarySub", text: "temporary chat: nothing saves on this device" },
   { id: "welcome.modelLine", text: "sol {model}" },
   { id: "chat.temporaryPill", text: "temporary chat" },
+  { id: "chat.session.historyNote", text: "History stays in this browser" },
   { id: "chat.temporaryTitle", text: "this conversation never saves to this device" },
   { id: "topbar.gatewayOn", text: "CLI on" },
   { id: "topbar.gatewayOff", text: "CLI off" },
@@ -387,13 +392,95 @@ const seedChatStrings: ChatStringRow[] = [
   { id: "panel.addTagAria", text: "Add a tag" },
   { id: "canvas.defaultTitle", text: "canvas" },
   { id: "canvas.empty", text: "the canvas is empty — the edit key begins the buffer." },
+  /* the canvas and sandbox pane tooltips (the w07 title sweep: the last
+   * raw title attributes of the chat panes leave the widgets) */
+  { id: "canvas.previousVersion", text: "previous version" },
+  { id: "canvas.nextVersion", text: "next version" },
+  { id: "canvas.saveVersion", text: "save a new version (ctrl+s)" },
+  { id: "canvas.editBuffer", text: "edit the buffer" },
+  { id: "canvas.closeTitle", text: "Close pane" },
+  { id: "sandbox.closeTitle", text: "Close pane" },
+  /* ---------------- the second residual sweep (w07-chatlabels2) ----------------
+   * the session panel heads and the sidebar rail leave no raw literal
+   * behind: every section head, readout term, tooltip, placeholder, button
+   * and template the two surfaces render rides a row here. */
+  { id: "panel.headTitle", text: "Session" },
+  { id: "panel.closeTitle", text: "Close panel" },
+  { id: "panel.contextLabel", text: "Context" },
+  { id: "panel.serviceOn", text: "service on" },
+  { id: "panel.serviceOff", text: "service off" },
+  { id: "panel.turnsLabel", text: "Turns" },
+  { id: "panel.conversationsLabel", text: "Conversations" },
+  { id: "panel.persistenceLabel", text: "Persistence" },
+  { id: "panel.persistenceLocal", text: "local" },
+  { id: "panel.toolsLabel", text: "Tools" },
+  { id: "panel.toolsNone", text: "none" },
+  { id: "panel.identityLabel", text: "Identity" },
+  { id: "panel.identitySpace", text: "space" },
+  { id: "panel.identitySandbox", text: "sandbox" },
+  { id: "panel.identitySession", text: "session" },
+  { id: "panel.identityHint", text: "session ids are created with the first message" },
+  { id: "panel.projectLabel", text: "Project" },
+  { id: "panel.memoryLabel", text: "Memory" },
+  { id: "panel.deleteFactTitle", text: "Delete this fact" },
+  { id: "panel.tagsLabel", text: "Tags" },
+  { id: "panel.removeTagTitle", text: "Remove this tag" },
+  { id: "panel.addTagPlaceholder", text: "add a tag" },
+  { id: "panel.tagsCapHint", text: "{n} tags is the cap" },
+  { id: "panel.tagsReadonlyHint", text: "editing opens in the panel" },
+  { id: "panel.connectionAria", text: "Assistant connection" },
+  { id: "panel.connectionLabel", text: "Connection" },
+  { id: "panel.addressPlaceholder", text: "https://chat.example.com" },
+  { id: "panel.addressAria", text: "Service address" },
+  { id: "panel.testing", text: "Testing" },
+  { id: "panel.connect", text: "Connect" },
+  { id: "panel.confirmAria", text: "Confirm disconnect" },
+  { id: "panel.confirmPrompt", text: "Disconnect the service" },
+  { id: "panel.disconnect", text: "Disconnect" },
+  { id: "panel.keep", text: "Keep" },
+  { id: "panel.test", text: "Test" },
+  { id: "panel.quickLinksLabel", text: "Quick links" },
+  { id: "panel.themePagesAria", text: "Theme pages" },
+  { id: "chat.sidebar.roundRunning", text: "round running" },
+  { id: "chat.sidebar.roundFailed", text: "round failed" },
+  { id: "chat.sidebar.pinAria", text: "Pin conversation {title}" },
+  { id: "chat.sidebar.unpinAria", text: "Unpin conversation {title}" },
+  { id: "chat.sidebar.pinTitle", text: "Pin conversation" },
+  { id: "chat.sidebar.unpinTitle", text: "Unpin conversation" },
+  { id: "chat.sidebar.deleteAria", text: "Delete conversation {title}" },
+  { id: "chat.sidebar.deleteTitle", text: "Delete conversation" },
+  { id: "chat.sidebar.brandHome", text: "DevThink home" },
+  { id: "chat.sidebar.brandWord", text: "DevThink" },
+  { id: "chat.sidebar.expand", text: "Expand sidebar" },
+  { id: "chat.sidebar.collapse", text: "Collapse sidebar" },
+  { id: "chat.sidebar.newChat", text: "New chat" },
+  { id: "chat.sidebar.searchPlaceholder", text: "Search" },
+  { id: "chat.sidebar.searchAria", text: "Search conversations" },
+  { id: "chat.sidebar.clearSearch", text: "Clear search" },
+  { id: "chat.sidebar.count", text: "{visible} of {total}" },
+  { id: "chat.sidebar.historyAria", text: "Conversation history" },
+  { id: "chat.sidebar.pinnedLabel", text: "pinned" },
+  { id: "chat.sidebar.noMatches", text: "No matches" },
+  { id: "chat.sidebar.noConversations", text: "No conversations yet" },
+  { id: "chat.sidebar.themePagesAria", text: "Theme pages" },
+  { id: "chat.sidebar.tagOverflow", text: "+{n}" },
+  { id: "chat.sidebar.editOrdinal", text: "e{n}" },
 ];
 
 export type ChatStringId = (typeof seedChatStrings)[number]["id"];
 
-/** chatText — the typed string accessor: the dot id quotes the row, the
- * seed answers today and the paired database answers tomorrow. An unknown
- * id renders the empty string (never a crash on the interface). */
+/** chatText — the pure seed answer: the dot id quotes the row the chat
+ * store mirrors. the chat widgets read the store accessor instead (the
+ * chat label seat of uistore.ts — the same two-door law the shell label
+ * rides: the manifest text stays the offline answer while the store owns
+ * the overrides the boot seed loads from the database lane, and the
+ * graph-below modules keep this pure door because the store seat sits
+ * above storage in the module graph). An unknown id renders the empty
+ * string (never a crash on the interface).
+ *
+ * @param id the chat string key of the row.
+ * @returns the seed text the id quotes.
+ */
 export function chatText(id: ChatStringId): string {
   const row = seedChatStrings.find((entry) => entry.id === id);
   return row ? row.text : "";

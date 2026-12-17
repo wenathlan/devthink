@@ -1,0 +1,66 @@
+# the tsgo seat — microsoft's typescript 7.0.2 native compiler binary
+# carries the go 1.26.4 stdlib and x/text 0.38.0 cves listed below; no
+# fixed stable typescript release exists (latest is 7.0.2, the fixes
+# ride go >= 1.26.10 / x/text >= 0.41.0); tsc is an offline compiler
+# seat, never a network service — drop each entry the day typescript
+# ships a patched stable build.
+CVE-2026-56851
+CVE-2026-56852
+CVE-2026-111943
+CVE-2026-33818
+CVE-2026-39821
+CVE-2026-39822
+CVE-2026-46600
+CVE-2026-56853
+CVE-2026-56858
+CVE-2026-56859
+CVE-2026-56860
+CVE-2026-56862
+CVE-2026-78667
+CVE-2026-78669
+CVE-2026-97031
+
+# the picomatch seat — CVE-2026-112366 (the ReDoS through single-branch
+# repeated extglob patterns) spans every version the registry carries
+# (2.3.2 through 4.0.7 alike — no fixed release exists upstream today);
+# the family manifests seat the 4.0.7 rung and the toolchains the locks
+# embed still carry the 2.x line inside npm itself. the row retires the
+# day picomatch ships a fixed release (never broaden, never silently
+# suppress — this seat alone documents the upstream-blocked lane).
+CVE-2026-112366
+
+# the mongodb zstd seat — CVE-2026-124851 (the Zstandard information
+# disclosure via uninitialized buffer) lands on the @mongodb-js/zstd npm
+# binding the mongodb driver seats as an optional network-compression peer:
+# the package resolves inside every family lockfile without ever installing
+# (the optional peer the frozen installs skip) and the registry carries no
+# fixed release above 7.0.0 in the day this seat is cut. this row retires
+# the day @mongodb-js/zstd ships a patched release (watch the registry above
+# 7.0.0 — never broaden, never silently suppress: this seat alone documents
+# the upstream-blocked lane the way the tsgo and picomatch seats do).
+CVE-2026-124851
+# the npm-bundled tar mass advisory seat (the 2026-12-02 publication hit
+# the whole tar 7.x line at once; every fix rides 8.0.x): the tar 7.5.23
+# inside the npm@12.2.0 tarball (openclaw exact pin) cannot be reached by
+# any manifest wave — npm@latest 12.2.3 still declares bundled tar ^7.5.22.
+# drop each row the day npm ships a release bundling tar >= 8.0.0.
+CVE-2026-140230
+CVE-2026-140231
+CVE-2026-140234
+CVE-2026-140235
+CVE-2026-140236
+CVE-2026-140237
+CVE-2026-140238
+CVE-2026-140239
+CVE-2026-140240
+CVE-2026-140241
+CVE-2026-140242
+CVE-2026-140244
+CVE-2026-140245
+CVE-2026-140246
+CVE-2026-140247
+CVE-2026-140248
+CVE-2026-140249
+CVE-2026-140250
+CVE-2026-140251
+CVE-2026-140252

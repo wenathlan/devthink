@@ -5,7 +5,7 @@
  * The api freeze gate lane rides at the bottom of this file: the verification script the release chain runs when node loads this module as the main script (validate:apifreeze, apifreeze:sync, the matrix cell and the workflow gates), while the library and the browser surfaces import the frozen contracts above without ever executing the lane.
  */
 
-import type { apifreezebaseline } from "./test/freezebaseline.ts";
+import type { apifreezebaseline } from "./tests/freezebaseline.ts";
 import { actionkindids, protocolmajorversion, protocolversion } from "./types.ts";
 import { packageversion, protocolfloormajor } from "./version.ts";
 
@@ -4067,19 +4067,19 @@ async function runapifreezesuite() {
    * the literal specifier would ride the esbuild bundle graphs the library
    * modes test builds, and the freeze lane answers only the node runtime. */
   const gatebuiltin = (builtin: string) => `node:${builtin}`;
-  const { createHash } = await import(gatebuiltin("crypto"));
-  const { mkdir, readFile, readdir, writeFile } = await import(gatebuiltin("fs/promises"));
+  const { createHash } = await import(/* @vite-ignore */ gatebuiltin("crypto"));
+  const { mkdir, readFile, readdir, writeFile } = await import(/* @vite-ignore */ gatebuiltin("fs/promises"));
   /* the freeze baseline rides the runtime lane: the computed specifier
    * keeps the tests artifact out of every bundle graph (the cli contract
    * guards the reviewed vocabulary, and a literal dynamic import would
    * carry init_freezebaseline into index.js) — the node runtime resolves
    * the module relative to this file the same way the standalone gate
    * always did. */
-  const freezeimport = ["./test", "freezebaseline.ts"].join("/");
-  const { apifreezebaseline: storedbaseline } = await import(freezeimport);
+  const freezeimport = ["./tests", "freezebaseline.ts"].join("/");
+  const { apifreezebaseline: storedbaseline } = await import(/* @vite-ignore */ freezeimport);
   const packagejson = JSON.parse(await readFile("package.json", "utf8"));
   const release = String(packagejson.version);
-  const baselinepath = "test/freezebaseline.ts";
+  const baselinepath = "tests/freezebaseline.ts";
   const capsdirectory = "build/caps";
   const schemadirectory = "build/schemas";
   const schemalabel = "schemas";

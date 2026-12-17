@@ -8,7 +8,7 @@ import { defineConfig } from "vite";
 function themeBasePath(value: string | undefined): string {
   const candidate = value?.trim() || "/";
   if (candidate === "." || candidate === "./") return "./";
-  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+|\/+$/g, "")}/`;
+  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+/, "").replace(/\/+$/, "")}/`;
 }
 
 export default defineConfig({
@@ -24,6 +24,26 @@ export default defineConfig({
        * when the published envelope carries the built label store. */
       "@wenathlan/vault/labelstore": path.resolve(import.meta.dirname, "../vault/labelstore.ts"),
       "@wenathlan/vault/onboardingstore": path.resolve(import.meta.dirname, "../vault/onboardingstore.ts"),
+      /** the digest bridge of the ownership law (the sha collapse, mandate
+       * 0658): every sha-256 hex seat of the gateway rides the vault digest
+       * owner through the published library specifier
+       * ("@wenathlan/vault/sha"), and this bridge resolves the specifier to
+       * the monorepo source the sibling engine carries — the digest is never
+       * duplicated inside getry. the entry retires when the published
+       * envelope carries the sha seat. */
+      "@wenathlan/vault/sha": path.resolve(import.meta.dirname, "../vault/sha.ts"),
+      /** the storage lane bridge of the ownership law (the
+       * wave/db-vault-subpath seat): the gateway's sqlite mirror rides the
+       * vault factory owner through the published library specifier
+       * ("@wenathlan/vault/storagelane" — the keyed file the seat owns),
+       * and this bridge resolves the specifier to the monorepo source the
+       * sibling engine carries — the open, the pragma ladder and the
+       * statement cache are never duplicated inside getry (the mirror
+       * boots the lane through the computed dynamic import behind the
+       * process guard, so the browser graph never reaches the native
+       * binding). the entry retires when the published envelope carries
+       * the built storage lane owner. */
+      "@wenathlan/vault/storagelane": path.resolve(import.meta.dirname, "../vault/storagelane.ts"),
       /** the modality registry bridge of the ownership wave
        * (wave/ownership.getry), mirrored from vitest.config.ts: the moved
        * engine graph leans on the os server seam whose sandbox lane reads
@@ -32,7 +52,7 @@ export default defineConfig({
        * envelope carries no ./modalityregistry export surface — this bridge
        * resolves the specifier to the monorepo source the saddle engine
        * carries. retires when saddle 2.1.7 publishes the export entry. */
-      "@wenathlan/saddle/modalityregistry": path.resolve(import.meta.dirname, "../saddle/modalityregistry.ts"),
+      "@wenathlan/saddle/modalityregistry": path.resolve(import.meta.dirname, "../saddle/modalities.ts"),
       /** the devthink module bridges of the ownership wave
        * (wave/ownership.getry): the gateway pipeline sources this app owns
        * still lean on the os-owned seams they grew beside (config,
@@ -125,10 +145,10 @@ export default defineConfig({
       "@wenathlan/getry/gatewayconfig": path.resolve(import.meta.dirname, "gateway.ts"),
       "@wenathlan/getry/gatewayviewconfig": path.resolve(import.meta.dirname, "gateway.ts"),
       "@wenathlan/getry/gatewaycheck": path.resolve(import.meta.dirname, "gatewaycheck.ts"),
-      "@wenathlan/getry/nodeshim": path.resolve(import.meta.dirname, "nodeshim.ts"),
+      "@wenathlan/getry/nodeshim": path.resolve(import.meta.dirname, "shims.ts"),
       "@wenathlan/getry/types": path.resolve(import.meta.dirname, "types.ts"),
       "@wenathlan/getry/constants": path.resolve(import.meta.dirname, "constants.ts"),
-      "@wenathlan/getry/test/researchfixtures": path.resolve(import.meta.dirname, "test/researchfixtures.ts"),
+      "@wenathlan/getry/tests/researchfixtures": path.resolve(import.meta.dirname, "tests/researchfixtures.ts"),
 
       /** the debonair route table bridge of the ownership law: the
        * debonair lane rides the owner's route table through the published
@@ -189,6 +209,12 @@ export default defineConfig({
         path.resolve(import.meta.dirname, "../vault"),
         path.resolve(import.meta.dirname, "../debonair"),
         path.resolve(import.meta.dirname, "../devthink"),
+        /* the out-of-repo faces seat (design pass 2-b): a preview harness
+         * whose node_modules the app symlinks answers font files outside
+         * the repository tree — GETRY_EXTRA_FS_ROOT names that root when
+         * the local seat needs it, and the shipped config stays
+         * machine-free (the path never hardcodes). */
+        ...(process.env.GETRY_EXTRA_FS_ROOT ? [path.resolve(process.env.GETRY_EXTRA_FS_ROOT)] : []),
       ],
     },
     host: true,

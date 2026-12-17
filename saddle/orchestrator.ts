@@ -59,7 +59,8 @@
 
 import type { ChildProcess } from 'node:child_process';
 import { execFile, spawn } from 'node:child_process';
-import { createHash, randomInt, randomUUID } from 'node:crypto';
+import { randomInt, randomUUID } from 'node:crypto';
+import { sha256Hex } from '../vault/sha.ts';
 import { accessSync, constants, existsSync, mkdirSync, watch, writeFileSync } from 'node:fs';
 import { appendFile, mkdir, readFile, stat } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -94,7 +95,7 @@ const stackcatalog = {
   /* walks with the .nvmrc pin the maintenance rung stamps — the 2.0.133
      publish regression answered the engine advertising a node the repository
      retired, so the anchor rides the pin lane now (never ahead of it) */
-  nodecurrent: '26.13.0',
+  nodecurrent: '26.14.0',
   nodelts: '24.19.0',
   typescript: '7.0.2',
   qemu: runtimecatalog.qemu,
@@ -4278,10 +4279,7 @@ class orchestrator {
       const routes = [...this.#passageroutes.values()].filter(
         (route) => route.srcvm === id || route.dstvm === id,
       );
-      const checksum = createHash('sha256')
-        .update(JSON.stringify(routes))
-        .digest('hex')
-        .slice(0, 16);
+      const checksum = sha256Hex(JSON.stringify(routes)).slice(0, 16);
       const checkpoint: vmcheckpoint = {
         id: checkpointid,
         vmid: id,

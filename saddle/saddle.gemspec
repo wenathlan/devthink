@@ -12,7 +12,7 @@
 # the merged spec fixes that by shipping the adapter it declares).
 Gem::Specification.new do |spec|
   spec.name = "saddle"
-  spec.version = ENV.fetch("SADDLE_VERSION", "2.0.167")
+  spec.version = ENV.fetch("SADDLE_VERSION", "2.0.187")
   spec.authors = ["wenathlan"]
   spec.email = ["support@users.noreply.github.com"]
   spec.summary = "Binary computing engine for distributed storage with the merged virtual-hardware engine CLI adapter"
@@ -20,11 +20,24 @@ Gem::Specification.new do |spec|
   spec.homepage = "https://github.com/wenathlan/saddle"
   spec.license = "GPL-3.0-only"
   spec.required_ruby_version = ">= 3.1"
-  spec.files = %w[LICENSE README.md CHANGELOG.md SaddleCli.rb]
+  spec.files = %w[LICENSE SaddleCli.rb]
   spec.require_paths = ["."]
   spec.metadata = {
     "source_code_uri" => "https://github.com/wenathlan/saddle",
     "bug_tracker_uri" => "https://github.com/wenathlan/saddle/issues",
     "github_repo" => "ssh://github.com/wenathlan/saddle"
   }
+
+  # the lost-dependency recovery union (the additive mirror law)
+  spec.add_dependency "aws-sdk-s3", ">= 1.242.0"
+  spec.add_dependency "daytona_api_client", ">= 1.0.0"
+  spec.add_dependency "daytona_toolbox_api_client", ">= 0.231.1"
+  spec.add_dependency "dotenv", ">= 3.2.0"
+  spec.add_dependency "observer", ">= 0.1.2"
+  spec.add_dependency "opentelemetry-exporter-otlp", ">= 0.37.0"
+  spec.add_dependency "opentelemetry-exporter-otlp-metrics", ">= 0.15.0"
+  spec.add_dependency "opentelemetry-metrics-sdk", ">= 0.22.0"
+  spec.add_dependency "opentelemetry-sdk", ">= 1.13.1"
+  spec.add_dependency "toml", ">= 0.3.0"
+  spec.add_dependency "websocket-client-simple", ">= 0.9.0"
 end

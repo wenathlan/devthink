@@ -237,7 +237,7 @@ function channelsectionsof(version: string) {
     "| The mobile lane | 9 member applications × 8 android assets | 72 |",
     "| **The census** | | **1131** |",
     "",
-    "The census test of the repository (test/publishlanes.test.ts) derives every row from the workflow matrices and pins the total above one thousand, so a lane or a matrix leg deleted reddens the gate before a release ever ships. The artifact manifest of this release lists every walk asset with its name, its byte size, its sha256 checksum and its channels.",
+    "The census test of the repository (tests/publishlanes.test.ts) derives every row from the workflow matrices and pins the total above one thousand, so a lane or a matrix leg deleted reddens the gate before a release ever ships. The artifact manifest of this release lists every walk asset with its name, its byte size, its sha256 checksum and its channels.",
     "",
   ].join("\n");
 }
@@ -464,6 +464,85 @@ async function runreleasewalk(): Promise<void> {
         content.replace(/ENV\.fetch\("SADDLE_VERSION", "[0-9A-Za-z.-]+"\)/, `ENV.fetch("SADDLE_VERSION", "${version}")`),
     ],
     ["../saddle/tauri.conf.json", (content) => content.replace(/"version": "[0-9A-Za-z.-]+"/, `"version": "${version}"`)],
+    /* The 2.0.169 triple-seat wave seated the eleven pyproject, Cargo and
+       docker.config stamps on the lockstep surface — the 2.0.168 rung heal
+       (568c753a) walked these stamps by hand because the sync cascade never
+       carried them, so every rung after it reddened the same eight gate
+       batteries until a heal landed. The one-dockerfile consolidation
+       dissolved the standalone docker.config manifests (their metadata
+       rides the wenathlan.config labels of the eleven Dockerfiles now, the
+       version through the ARG seats the stamp list already carries), so
+       the pyproject version row and the Cargo package version alone answer
+       the one version the release chain stamps, on every family seat the
+       matrixverify gate reads. */
+    ["../argan/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../argan/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../cadria/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../cadria/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../cobaia/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../cobaia/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../debonair/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../debonair/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../forge/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../forge/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../foundry/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../foundry/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../getry/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../getry/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../saddle/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../saddle/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../stealthhead/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../stealthhead/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../vault/pyproject.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    ["../vault/Cargo.toml", (content) => content.replace(/^version = "[0-9A-Za-z.-]+"/m, `version = "${version}"`)],
+    /* The gate record seats: the release field the verify batteries
+       read (agentcert, costcert, doccheck, matrixverify, pentest,
+       recipes, sweep, telemetryfree, wcag, soak, readiness) answers the
+       rung the chain stamps — the 2.0.168 heal walked them by hand, the
+       cascade owns the walk from this rung on. */
+    ["agentcert.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["costcert.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["doccheck.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["matrixverify.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["pentest.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["recipes.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["sweep.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["telemetryfree.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["wcag.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["soak.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["../foundry/readiness.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    ["poolaudit.ts", (content) => content.replace(/"release": "[0-9A-Za-z.-]+"/, `"release": "${version}"`)],
+    /* The rust carrier seats (the trichannel battery law): the eleven
+       .rs carriers answer the lockstep version the cargo lane packages. */
+    ["../argan/argan.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../cadria/cadria.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../cobaia/cobaia.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../debonair/debonair.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["devthink.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../forge/forge.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../foundry/foundry.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../getry/getry.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../saddle/saddle.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../stealthhead/stealthhead.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    ["../vault/vault.rs", (content) => content.replace(/VERSION: &str = "[0-9A-Za-z.-]+"/, `VERSION: &str = "${version}"`)],
+    /* The kts seat carriers (the briefing naming law: the conversion file
+       answers the application name followed by the target extension —
+       vault.kts the owner law named): the eleven .kts convention seats
+       ride the documentation jar the gradle lane ships, the lockstep
+       re-stamps the version literal the way the rs carriers walk. */
+    ["../argan/argan.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../cadria/cadria.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../cobaia/cobaia.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../debonair/debonair.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["devthink.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../forge/forge.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../foundry/foundry.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../getry/getry.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../saddle/saddle.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../stealthhead/stealthhead.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
+    ["../vault/vault.kts", (content) => content.replace(/envelopeVersion = "[0-9A-Za-z.-]+"/, `envelopeVersion = "${version}"`)],
     /* The logic ownership regroup (the mv3 extension left the saddle for the
        os envelope seat): the extension manifest the lockstep stamped at the
        saddle root rides the devthink root today as extensionmanifest.json —

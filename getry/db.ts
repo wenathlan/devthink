@@ -10,17 +10,20 @@
  * HTTPS accessors the static interface calls — the visitor machine stores
  * nothing and falls back to the seeds when the endpoint is absent.
  *
- * The sqlite mirror (better-sqlite3, the local runtime of the gateway)
- * lives at the foot of this file: prepared statements only, never
+ * The sqlite mirror (the local runtime of the gateway) rides the vault
+ * storage lane factory owner through the published library subpath
+ * ("@wenathlan/vault/storagelane"): prepared statements only, never
  * concatenated SQL, DATABASE_URL env, idempotent schema on first use. The
- * driver is loaded through a computed dynamic import that vite never
- * bundles — the Sol pages reach this module, so the node layer stays behind
- * a process guard and the browser never fetches the addon.
+ * lane module loads only in a node process through a computed dynamic
+ * import that vite never bundles — the Sol pages reach this module, so
+ * the node layer stays behind a process guard and the browser never
+ * fetches the native binding.
  */
 
 /// <reference types="better-sqlite3" />
 
-import { createOnboardingStore, type OnboardingLane, type OnboardingStore } from "@wenathlan/vault/onboardingstore";
+import { createOnboardingStore, type OnboardingStore } from "@wenathlan/vault/onboardingstore";
+import type { StorageLane, StorageLaneOptions } from "@wenathlan/vault/storagelane";
 import { GATEWAYROUTES, GATEWAYVERSIONS, type GatewayRoute, type GatewayVersion } from "./gateway";
 import { LABEL_MANIFEST, LABEL_REVISION } from "./labels";
 
@@ -268,7 +271,10 @@ export async function listkeys(): Promise<ApiKeyRow[]> {
     keyscache = rows;
     return rows;
   } catch {
-    return KEYSEED;
+    /* the honest-empty law (the gateway port, 2.0.184): a lane the transport
+     * cannot reach answers an empty list the empty states render — never
+     * the demo corpus of invented rows. */
+    return [];
   }
 }
 
@@ -289,7 +295,7 @@ export async function listmessages(): Promise<ChatMessageRow[]> {
     messagescache = rows;
     return rows;
   } catch {
-    return MESSAGESEED;
+    return [];
   }
 }
 
@@ -344,23 +350,21 @@ export function nextkeyrow(keys: readonly ApiKeyRow[], cursor = 0, now = Date.no
 }
 
 /* ============================== sqlite mirror ==============================
-   the local runtime of the gateway: better-sqlite3 over DATABASE_URL (the
-   family convention), prepared statements only — every statement is bound,
-   no sql is ever assembled by string concatenation. The schema mirrors
+   the local runtime of the gateway: the vault storage lane factory owner
+   ("@wenathlan/vault/storagelane") opened over DATABASE_URL (the family
+   convention), prepared statements only — every statement is bound, no sql
+   is ever assembled by string concatenation. The schema mirrors
    schema.prisma (the onboarding_states table) and is created idempotently on
    first use; the gateway layer serves the same rows over /api/v1/*. The
-   driver loads only in a node process: the browser graph reaches this
+   lane module loads only in a node process: the browser graph reaches this
    module, so the import rides a computed specifier with @vite-ignore behind
-   a process guard — vite never bundles the addon.
+   a process guard — vite never bundles the native binding.
    ========================================================================== */
 
 /** true when this module runs inside a node process (the gateway runtime). */
 function isnode(): boolean {
   return typeof process !== "undefined" && process.versions?.node != null;
 }
-
-/** the database url of the local runtime (DATABASE_URL env, file: default). */
-const DATABASE_URL = (typeof process !== "undefined" && process.env?.DATABASE_URL) || "file:./local.db";
 
 /** the onboarding_states schema of the sqlite mirror (idempotent, mirrors the prisma model). */
 const ONBOARDING_SCHEMA = `
@@ -413,7 +417,7 @@ type VersionStatements = {
   upsert: import("better-sqlite3").Statement;
 };
 
-/** the cached driver bundle (null until the first node call). */
+/** the cached lane bundle (null until the first node call). */
 let mirror: {
   db: import("better-sqlite3").Database;
   onboarding: OnboardingStore;
@@ -421,12 +425,23 @@ let mirror: {
   versions: VersionStatements;
 } | null = null;
 
+/** the computed library subpath of the vault storage lane factory owner
+ * ("@wenathlan/vault/storagelane" — the keyed file the
+ * wave/db-vault-subpath seat owns): the specifier is computed at runtime
+ * so vite never resolves it into the browser graph, and the node layer
+ * resolves it through the alias bridges the vite and vitest configs
+ * carry — the native binding never rides the bundle. */
+const storagelanesubpath = ["@wenathlan/vault", "storagelane"].join("/");
+
 /**
- * Boots the sqlite mirror exactly once per process: opens DATABASE_URL
- * (creating parent folders), rides WAL and the busy timeout, creates the
- * onboarding_states, labels and gateway_versions tables when absent
- * (idempotent seed-on-first-run) and prepares every statement — never
- * concatenated SQL.
+ * Boots the sqlite mirror exactly once per process: opens the vault
+ * storage lane over DATABASE_URL (the url resolution, the parent folder
+ * creation, the pragma ladder — busy_timeout before WAL, foreign keys
+ * armed — and the stampede retry law all ride the shared factory, never
+ * a local copy of the engine), creates the onboarding_states, labels and
+ * gateway_versions tables when absent (idempotent seed-on-first-run) and
+ * prepares every statement through the lane cache — never concatenated
+ * SQL.
  *
  * @returns the open database with its prepared statements.
  */
@@ -437,47 +452,30 @@ async function openMirror(): Promise<{
   versions: VersionStatements;
 }> {
   if (mirror) return mirror;
-  const nodefs = await import(/* @vite-ignore */ "node:fs");
-  const nodepath = await import(/* @vite-ignore */ "node:path");
-  const driver = "better-sqlite3";
-  const Database = (await import(/* @vite-ignore */ driver)).default;
-  const file = DATABASE_URL.startsWith("file:") ? DATABASE_URL.slice("file:".length) : DATABASE_URL;
-  nodefs.mkdirSync(nodepath.dirname(nodepath.resolve(file)), { recursive: true });
-  const db = new Database(file);
-  db.pragma("busy_timeout = 5000");
-  db.pragma("journal_mode = WAL");
-  db.exec(ONBOARDING_SCHEMA);
-  db.exec(LABELS_SCHEMA);
-  db.exec(GATEWAYVERSIONS_SCHEMA);
+  const lanemodule = (await import(/* @vite-ignore */ storagelanesubpath)) as {
+    openStorageLane: (options?: StorageLaneOptions) => StorageLane;
+  };
+  const lane = lanemodule.openStorageLane({ defaultFile: "./local.db" });
+  lane.exec(ONBOARDING_SCHEMA);
+  lane.exec(LABELS_SCHEMA);
+  lane.exec(GATEWAYVERSIONS_SCHEMA);
   /* the onboarding store rides the vault factory over the mirror's own
-   * connection (the structural lane — execute, queryOne, exec — answered
-   * through one memoized prepare cache, so every statement stays prepared
-   * once per process): the seen-wins upsert —
+   * lane (the structural lane the StorageLane satisfies whole — execute,
+   * queryOne, exec answered through the lane's memoized statement cache,
+   * so every statement stays prepared once per process): the seen-wins
+   * upsert —
    * ON CONFLICT(visitor) DO UPDATE SET introseen = MAX(introseen, excluded.introseen),
    * onboardingseen = MAX(onboardingseen, excluded.onboardingseen) — rides
    * the shared mechanism, never a local copy of the sql, and the browser
    * graph never gains a storage import — the factory module owns zero
    * imports (the labelstore precedent). */
-  const prepared = new Map<string, import("better-sqlite3").Statement>();
-  const prepareCached = (sql: string): import("better-sqlite3").Statement => {
-    const cached = prepared.get(sql);
-    if (cached) return cached;
-    const statement = db.prepare(sql);
-    prepared.set(sql, statement);
-    return statement;
-  };
-  const onboardinglane: OnboardingLane = {
-    execute: (sql, params = []) => prepareCached(sql).run(...params),
-    queryOne: (sql, params = []) => prepareCached(sql).get(...params),
-    exec: (ddl) => db.exec(ddl),
-  };
   mirror = {
-    db,
-    onboarding: createOnboardingStore(onboardinglane),
+    db: lane.db,
+    onboarding: createOnboardingStore(lane),
     labels: {
-      select: db.prepare("SELECT id, text, revision, updatedAt, translated FROM labels WHERE id = ?"),
-      selectAll: db.prepare("SELECT id, text, revision, updatedAt, translated FROM labels ORDER BY id ASC"),
-      upsert: db.prepare(
+      select: lane.prepare("SELECT id, text, revision, updatedAt, translated FROM labels WHERE id = ?"),
+      selectAll: lane.prepare("SELECT id, text, revision, updatedAt, translated FROM labels ORDER BY id ASC"),
+      upsert: lane.prepare(
         `INSERT INTO labels (id, text, revision, updatedAt, translated) VALUES (?, ?, ?, datetime('now'), ?)
          ON CONFLICT(id) DO UPDATE SET
            text = excluded.text,
@@ -487,10 +485,10 @@ async function openMirror(): Promise<{
       ),
     },
     versions: {
-      selectAll: db.prepare(
+      selectAll: lane.prepare(
         "SELECT v, provider, pattern, badge, models, note, routes FROM gateway_versions ORDER BY v ASC",
       ),
-      upsert: db.prepare(
+      upsert: lane.prepare(
         `INSERT INTO gateway_versions (v, provider, pattern, badge, models, note, routes)
          VALUES (?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(v) DO UPDATE SET
@@ -661,7 +659,7 @@ export async function seedLabelRows(): Promise<{ seeded: number; protected: numb
  * manifest of labels.ts when the gateway runtime opens the store (the
  * interface strings land in the labels table, the translated rows protected
  * from the overwrite). best effort: a sealed store never blocks the boot,
- * the manifest always answers the wingets; the browser never runs this —
+ * the manifest always answers the widgets; the browser never runs this —
  * the visitor machine mirrors the rows through seedLabels in labels.ts. */
 if (isnode()) void seedLabelRows().catch(() => {});
 
@@ -810,5 +808,408 @@ export async function listversionrows(): Promise<GatewayVersion[]> {
     return rows;
   } catch {
     return GATEWAYVERSIONS;
+  }
+}
+
+/* --------------------------------------------------------------------- */
+/* the chat conversations — the client persistence lane (the gateway    */
+/* port, 2.0.184): the DevThinkChat surface stores its conversations     */
+/* and messages beside the engine that serves them.                      */
+/* --------------------------------------------------------------------- */
+
+/** the sqlite mirror schema of the client conversation store — the same
+ * better-sqlite3 file the onboarding/labels/versions seats ride, so the
+ * static deploy and the hono transport answer one store. */
+const CONVERSATIONS_SCHEMA = `
+CREATE TABLE IF NOT EXISTS client_conversations (
+  id           TEXT PRIMARY KEY,
+  title        TEXT NOT NULL DEFAULT 'New conversation',
+  route        TEXT,
+  modelid      TEXT,
+  systemprompt TEXT,
+  temperature  REAL,
+  thinkinglevel TEXT,
+  sessionid    TEXT,
+  createdat    TEXT NOT NULL DEFAULT (datetime('now')),
+  updatedat    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS client_messages (
+  id              TEXT PRIMARY KEY,
+  conversationid  TEXT NOT NULL REFERENCES client_conversations(id) ON DELETE CASCADE,
+  role            TEXT NOT NULL,
+  content         TEXT NOT NULL DEFAULT '',
+  reasoning       TEXT,
+  imagesjson      TEXT,
+  generatedjson   TEXT,
+  modelid         TEXT,
+  route           TEXT,
+  provider        TEXT,
+  fallback        TEXT,
+  error           TEXT,
+  usagejson       TEXT,
+  createdat       TEXT NOT NULL DEFAULT (datetime('now')),
+  seq             INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_client_messages_conversation ON client_messages(conversationid, seq);
+`;
+
+/** one stored conversation of the chat surface. */
+export type ClientConversationRow = {
+  id: string;
+  title: string;
+  route?: string | null;
+  modelId?: string | null;
+  systemPrompt?: string | null;
+  temperature?: number | null;
+  thinkingLevel?: string | null;
+  sessionId?: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/** one stored message of a conversation. */
+export type ClientMessageRow = {
+  id: string;
+  conversationId: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  reasoning?: string | null;
+  images?: unknown[];
+  generated?: unknown;
+  modelId?: string | null;
+  route?: string | null;
+  provider?: string | null;
+  fallback?: string | null;
+  error?: string | null;
+  usage?: unknown;
+  createdAt: string;
+};
+
+/** the upsert body of one conversation (messages replace whole — the
+ * client owns the full list, the store never merges). */
+export type ConversationUpsert = {
+  id: string;
+  title?: string;
+  route?: string | null;
+  modelId?: string | null;
+  systemPrompt?: string | null;
+  temperature?: number | null;
+  thinkingLevel?: string | null;
+  sessionId?: string | null;
+  messages?: Array<Partial<ClientMessageRow> & { role: string; content?: string }>;
+};
+
+/* the mirror extension — prepared statements for the conversation seats */
+type ConversationStatements = {
+  selectAll: import("better-sqlite3").Statement;
+  selectOne: import("better-sqlite3").Statement;
+  selectMessages: import("better-sqlite3").Statement;
+  deleteMessages: import("better-sqlite3").Statement;
+  deleteOne: import("better-sqlite3").Statement;
+  upsert: import("better-sqlite3").Statement;
+  insertMessage: import("better-sqlite3").Statement;
+};
+
+/** opens (idempotently) the conversation statements of the mirror. */
+async function conversationslane(): Promise<ConversationStatements | null> {
+  if (!isnode()) return null;
+  const seat = await openMirror();
+  seat.db.exec(CONVERSATIONS_SCHEMA);
+  return {
+    selectAll: seat.db.prepare(
+      "SELECT id, title, route, modelid, systemprompt, temperature, thinkinglevel, sessionid, createdat, updatedat FROM client_conversations ORDER BY updatedat DESC LIMIT 200",
+    ),
+    selectOne: seat.db.prepare(
+      "SELECT id, title, route, modelid, systemprompt, temperature, thinkinglevel, sessionid, createdat, updatedat FROM client_conversations WHERE id = ?",
+    ),
+    selectMessages: seat.db.prepare(
+      "SELECT id, conversationid, role, content, reasoning, imagesjson, generatedjson, modelid, route, provider, fallback, error, usagejson, createdat FROM client_messages WHERE conversationid = ? ORDER BY seq ASC, createdat ASC LIMIT 400",
+    ),
+    deleteMessages: seat.db.prepare("DELETE FROM client_messages WHERE conversationid = ?"),
+    deleteOne: seat.db.prepare("DELETE FROM client_conversations WHERE id = ?"),
+    upsert: seat.db.prepare(
+      `INSERT INTO client_conversations (id, title, route, modelid, systemprompt, temperature, thinkinglevel, sessionid, createdat, updatedat)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+       ON CONFLICT(id) DO UPDATE SET
+         title = excluded.title,
+         route = excluded.route,
+         modelid = excluded.modelid,
+         systemprompt = excluded.systemprompt,
+         temperature = excluded.temperature,
+         thinkinglevel = excluded.thinkinglevel,
+         sessionid = excluded.sessionid,
+         updatedat = datetime('now')`,
+    ),
+    insertMessage: seat.db.prepare(
+      `INSERT INTO client_messages (id, conversationid, role, content, reasoning, imagesjson, generatedjson, modelid, route, provider, fallback, error, usagejson, createdat, seq)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), ?)`,
+    ),
+  };
+}
+
+/** maps one raw conversation row to the client shape. */
+function mapconversation(row: Record<string, unknown>): ClientConversationRow {
+  return {
+    id: String(row.id),
+    title: String(row.title ?? "New conversation"),
+    route: (row.route as string) ?? null,
+    modelId: (row.modelid as string) ?? null,
+    systemPrompt: (row.systemprompt as string) ?? null,
+    temperature: row.temperature == null ? null : Number(row.temperature),
+    thinkingLevel: (row.thinkinglevel as string) ?? null,
+    sessionId: (row.sessionid as string) ?? null,
+    createdAt: String(row.createdat ?? ""),
+    updatedAt: String(row.updatedat ?? ""),
+  };
+}
+
+/** maps one raw message row to the client shape. */
+function mapmessage(row: Record<string, unknown>): ClientMessageRow {
+  const parse = (value: unknown): unknown => {
+    if (typeof value !== "string" || !value) return value === "" ? undefined : value;
+    try {
+      return JSON.parse(value as string);
+    } catch {
+      return value;
+    }
+  };
+  return {
+    id: String(row.id),
+    conversationId: String(row.conversationid),
+    role: (row.role as "user" | "assistant" | "system") ?? "user",
+    content: String(row.content ?? ""),
+    reasoning: (row.reasoning as string) ?? null,
+    images: parse(row.imagesjson) as unknown[] | undefined,
+    generated: parse(row.generatedjson),
+    modelId: (row.modelid as string) ?? null,
+    route: (row.route as string) ?? null,
+    provider: (row.provider as string) ?? null,
+    fallback: (row.fallback as string) ?? null,
+    error: (row.error as string) ?? null,
+    usage: parse(row.usagejson),
+    createdAt: String(row.createdat ?? ""),
+  };
+}
+
+/**
+ * Lists every stored conversation with its messages (server side — the
+ * hono lane serves this over GET /api/v1/conversations).
+ *
+ * @returns the conversations, newest updated first, messages oldest first.
+ */
+export async function listconversationrows(): Promise<Array<ClientConversationRow & { messages: ClientMessageRow[] }>> {
+  const lane = await conversationslane();
+  if (!lane) return [];
+  const rows = lane.selectAll.all() as Array<Record<string, unknown>>;
+  return rows.map((row) => {
+    const conversation = mapconversation(row);
+    const messages = (lane.selectMessages.all(conversation.id) as Array<Record<string, unknown>>).map(mapmessage);
+    return { ...conversation, messages };
+  });
+}
+
+/**
+ * Upserts one conversation whole — the metadata ride the seen-wins upsert,
+ * the messages replace the stored set (the client owns the full list).
+ *
+ * @param upsert the conversation body the client sent.
+ * @returns the stored conversation with its messages.
+ */
+export async function saveconversation(upsert: ConversationUpsert): Promise<ClientConversationRow & { messages: ClientMessageRow[] }> {
+  const lane = await conversationslane();
+  const id = upsert.id || `conv-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  if (!lane) {
+    return {
+      id,
+      title: upsert.title ?? "New conversation",
+      route: upsert.route ?? null,
+      modelId: upsert.modelId ?? null,
+      systemPrompt: upsert.systemPrompt ?? null,
+      temperature: upsert.temperature ?? null,
+      thinkingLevel: upsert.thinkingLevel ?? null,
+      sessionId: upsert.sessionId ?? null,
+      createdAt: "",
+      updatedAt: "",
+      messages: [],
+    };
+  }
+  lane.upsert.run(
+    id,
+    upsert.title ?? "New conversation",
+    upsert.route ?? null,
+    upsert.modelId ?? null,
+    upsert.systemPrompt ?? null,
+    upsert.temperature ?? null,
+    upsert.thinkingLevel ?? null,
+    upsert.sessionId ?? null,
+  );
+  lane.deleteMessages.run(id);
+  const messages = (upsert.messages ?? []).slice(-400);
+  let seq = 0;
+  for (const message of messages) {
+    lane.insertMessage.run(
+      message.id ?? `msg-${id}-${seq}`,
+      id,
+      message.role,
+      message.content ?? "",
+      message.reasoning ?? null,
+      message.images == null ? null : JSON.stringify(message.images),
+      message.generated == null ? null : JSON.stringify(message.generated),
+      message.modelId ?? null,
+      message.route ?? null,
+      message.provider ?? null,
+      message.fallback ?? null,
+      message.error ?? null,
+      message.usage == null ? null : JSON.stringify(message.usage),
+      seq,
+    );
+    seq += 1;
+  }
+  const row = lane.selectOne.get(id) as Record<string, unknown>;
+  const stored = (lane.selectMessages.all(id) as Array<Record<string, unknown>>).map(mapmessage);
+  return { ...mapconversation(row), messages: stored };
+}
+
+/**
+ * Deletes one stored conversation (its messages cascade).
+ *
+ * @param id the conversation id.
+ */
+export async function deleteconversationrow(id: string): Promise<void> {
+  const lane = await conversationslane();
+  if (!lane) return;
+  lane.deleteMessages.run(id);
+  lane.deleteOne.run(id);
+}
+
+/* --------------------------------------------------------------------- */
+/* the real gateway state readers — the lanes the sol surface serves     */
+/* (the honest-data law: the sessions/keys/messages pages read the live  */
+/* engine tables the prisma lane writes, never invented rows)           */
+/* --------------------------------------------------------------------- */
+
+/** reads the recent chat log from the engine's ChatMessage table (newest first). */
+export async function recentmessagerows(limit = 50): Promise<ChatMessageRow[]> {
+  const lane = await conversationslane();
+  if (!lane) return [];
+  try {
+    const seat = await openMirror();
+    const rows = seat.db
+      .prepare(
+        "SELECT id, chatId, provider, route, model, role, content, reasoningcontent, prompttokens, outputtokens, httpstatus, sessionid, rotationindex, createdat FROM ChatMessage ORDER BY createdat DESC LIMIT ?",
+      )
+      .all(limit) as Array<Record<string, unknown>>;
+    return rows.map((row) => ({
+      id: String(row.id),
+      chatId: String(row.chatId ?? row.sessionid ?? ""),
+      provider: String(row.provider ?? ""),
+      route: String(row.route ?? ""),
+      model: String(row.model ?? ""),
+      role: (row.role as "user" | "assistant" | "system") ?? "assistant",
+      content: String(row.content ?? ""),
+      reasoningContent: (row.reasoningcontent as string) ?? null,
+      promptTokens: Number(row.prompttokens ?? 0),
+      completionTokens: Number(row.outputtokens ?? 0),
+      totalTokens: Number(row.prompttokens ?? 0) + Number(row.outputtokens ?? 0),
+      createdAt: String(row.createdat ?? ""),
+    }));
+  } catch {
+    /* the engine tables answer on the transport's own database — a fresh
+     * deploy carries none yet, the empty state renders. */
+    return [];
+  }
+}
+
+/** reads the live session contexts (the rotation state the engine keeps). */
+export async function sessioncontextrows(): Promise<Array<Record<string, unknown>>> {
+  try {
+    const lane = await conversationslane();
+    if (!lane) return [];
+    const seat = await openMirror();
+    return seat.db
+      .prepare(
+        "SELECT id, sessionId, provider, route, model, modelVariant, messageCount, lastMessageAt, contextWindow, rotationIndex, thinkingLevel, thinkingBudget, thinkingEnabled, updatedAt FROM SessionContext ORDER BY updatedAt DESC LIMIT 100",
+      )
+      .all() as Array<Record<string, unknown>>;
+  } catch {
+    return [];
+  }
+}
+
+/** reads the live key pools, masked — every provider the store carries. */
+export async function maskedkeyrows(): Promise<ApiKeyRow[]> {
+  try {
+    const lane = await conversationslane();
+    if (!lane) return [];
+    const seat = await openMirror();
+    const rows = seat.db
+      .prepare(
+        "SELECT id, provider, key, label, active, status, useCount, rotationCount, errorCount, rateLimitHit, createdAt, expiresAt FROM ApiKey ORDER BY provider ASC, createdAt ASC LIMIT 200",
+      )
+      .all() as Array<Record<string, unknown>>;
+    const mask = (value: unknown): string => {
+      const s = String(value ?? "");
+      return s.length <= 8 ? "****" : `${s.slice(0, 4)}…${s.slice(-4)}`;
+    };
+    return rows.map((row) => ({
+      id: String(row.id),
+      provider: String(row.provider ?? ""),
+      key: mask(row.key),
+      label: (row.label as string) ?? null,
+      active: Boolean(row.active),
+      status: (row.status as "active" | "revoked" | "expired") ?? "active",
+      useCount: Number(row.useCount ?? 0),
+      rotationCount: Number(row.rotationCount ?? 0),
+      errorCount: Number(row.errorCount ?? 0),
+      rateLimitHit: Boolean(row.rateLimitHit),
+      createdAt: String(row.createdAt ?? ""),
+      expiresAt: (row.expiresAt as string) ?? null,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+/* --------------------------------------------------------------------- */
+/* the browser accessors — the chat surface calls these over the         */
+/* transport's own /api/v1/conversations lane                            */
+/* --------------------------------------------------------------------- */
+
+/** lists the stored conversations from the transport (browser side). */
+export async function listconversations(): Promise<Array<ClientConversationRow & { messages: ClientMessageRow[] }>> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), fetchbudget);
+    const response = await fetch("/api/v1/conversations", { signal: controller.signal });
+    clearTimeout(timer);
+    if (!response.ok) throw new Error(`conversations answered ${response.status}`);
+    return (await response.json()) as Array<ClientConversationRow & { messages: ClientMessageRow[] }>;
+  } catch {
+    return [];
+  }
+}
+
+/** upserts one conversation (browser side). */
+export async function saveconversationremote(upsert: ConversationUpsert): Promise<ClientConversationRow & { messages: ClientMessageRow[] } | null> {
+  try {
+    const response = await fetch("/api/v1/conversations", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(upsert),
+    });
+    if (!response.ok) throw new Error(`conversations answered ${response.status}`);
+    return (await response.json()) as ClientConversationRow & { messages: ClientMessageRow[] };
+  } catch {
+    return null;
+  }
+}
+
+/** deletes one conversation (browser side). */
+export async function deleteconversationremote(id: string): Promise<boolean> {
+  try {
+    const response = await fetch(`/api/v1/conversations?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    return response.ok;
+  } catch {
+    return false;
   }
 }

@@ -13,7 +13,7 @@ function pagesBasePath(value: string | undefined): string {
    * poisons the emitted html (the /C:/Git bundles), so the value falls back
    * to the site root */
   if (/^([a-z]:[\\/]|\\\\|file:)/i.test(candidate) || candidate.includes("\\")) return "/";
-  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+|\/+$/g, "")}/`;
+  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+/, "").replace(/\/+$/, "")}/`;
 }
 
 /** the release version the site is built from, read once from the root
@@ -83,7 +83,7 @@ function familydevbridge(): Plugin {
               // transform keeps untouched (the module scripts, the
               // stylesheets, the icons and the manifests all serve through
               // the fs allow list). the root-absolute arm matters: a
-              // sibling entry that drifts to "/App.tsx" (the debonair
+              // sibling entry that drifts to "/app.tsx" (the debonair
               // drift of the window era) would otherwise load the OS entry
               // itself inside the family window — the os mounts in the
               // frame, answers its own family route and re-embeds the app
@@ -251,12 +251,16 @@ function nodebuiltinshim(): Plugin {
     ].join("\n"),
   };
   /* the ownership wave (wave/ownership.getry) moved the shim sources to the
-   * getry engine root: the browser stubs (nodeshim.ts) and the neutral
-   * prisma shim (prismashim.ts) are gateway-owned modules now, so the
-   * browser bundle resolves the same monorepo sources the sibling app
-   * carries — the shims are never duplicated inside devthink. */
-  const shimpath = path.resolve(import.meta.dirname, "../getry/nodeshim.ts");
-  const prismashimpath = path.resolve(import.meta.dirname, "../getry/prismashim.ts");
+   * getry engine root, and the shim fold (research.domainconsolidation.md
+   * §e item 10) merged them into one keyed seat: the browser stubs and the
+   * neutral prisma shim both answer from getry/shims.ts now (the node
+   * face's combined default and the prisma face's named PrismaClient class
+   * ride one module — prismaconfig.ts deliberately stays the standalone
+   * prisma cli config seat beside schema.prisma), so the browser bundle
+   * resolves the same monorepo sources the sibling app carries — the
+   * shims are never duplicated inside devthink. */
+  const shimpath = path.resolve(import.meta.dirname, "../getry/shims.ts");
+  const prismashimpath = path.resolve(import.meta.dirname, "../getry/shims.ts");
   /** the hono adapter browser face (the dev boot heal): the gateway graph
    * the browser walks reaches the node adapter ("@hono/node-server" and
    * the serve-static subpath) whose real entry probes process.versions.node
@@ -346,9 +350,28 @@ export default defineConfig({
   plugins: [nodebuiltinshim(), react(), tailwindcss(), familydevbridge()],
   resolve: {
     alias: {
+      /** the clean url bridge: the os door reads the owner's canonical url seat through the published specifier ("@wenathlan/argan/dns") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/argan/dns": path.resolve(import.meta.dirname, "../argan/dns.ts"),
+      /** the bundle scan bridge: the builder reads the owner's string strip seats through the published specifier ("@wenathlan/foundry/bundlescan") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/foundry/bundlescan": path.resolve(import.meta.dirname, "../foundry/bundlescan.ts"),
+      /** the readiness bridge: the records lane reads the owner's readiness suite through the published specifier ("@wenathlan/foundry/readiness") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/foundry/readiness": path.resolve(import.meta.dirname, "../foundry/readiness.ts"),
+
       // the transcode engine bridge of the ownership law (retires when the
       // published cadria envelope carries the transcodeengine export entry)
       "@wenathlan/cadria/transcode": path.resolve(import.meta.dirname, "../cadria/transcode.ts"),
+      /** the self-surface bridges of the family doors (the tsroot law wave):
+       * the stealthhead doors (reveal.ts, theme.ts) re-export the devthink
+       * owner logics through the published library specifiers
+       * ("@wenathlan/devthink/reveal", "@wenathlan/devthink/personalstore"),
+       * and the sibling dev pages the bridge middleware serves would die on
+       * the resolver's missing-export answer before the face mounts — the
+       * entries resolve the specifiers to this app's own sources (the
+       * reveal observer and the personal theme store), and retire when the
+       * published devthink envelope carries the built surfaces the exports
+       * map now declares. */
+      "@wenathlan/devthink/personalstore": path.resolve(import.meta.dirname, "personalstore.ts"),
+      "@wenathlan/devthink/reveal": path.resolve(import.meta.dirname, "reveal.ts"),
       /** the exact-subpath bridge to the sibling saddle engine: the chat
        * sandbox lane imports the browser-pure engine through the published
        * library specifier ("@wenathlan/saddle/sandbox"), but the installed
@@ -367,7 +390,7 @@ export default defineConfig({
        * modalities.ts copy) retires, the catalog is never duplicated
        * inside devthink. the entry retires when the registry pin resolves
        * the published envelope that carries the built registry. */
-      "@wenathlan/saddle/modalityregistry": path.resolve(import.meta.dirname, "../saddle/modalityregistry.ts"),
+      "@wenathlan/saddle/modalityregistry": path.resolve(import.meta.dirname, "../saddle/modalities.ts"),
       /** the workload law bridge of the family (wave WL1): the os surface
        * reads the family lane catalog through the published library
        * specifier ("@wenathlan/saddle/workloadlaw"), and this bridge
@@ -393,6 +416,18 @@ export default defineConfig({
        * prefixes the import, and a bare parent would swallow the subpath
        * into a path that never exists) */
       "@wenathlan/saddle/modes": path.resolve(import.meta.dirname, "../saddle/modes.ts"),
+      /* the saddle foundation/integration/browser seats of the
+       * scrape-domain restore (wave-restore-8), mirrored from the tsconfig
+       * pass: the acquisition and operations engines the devthink root now
+       * owns import the sha256 hash seat, the fetch transport seat and the
+       * browser agent contract through the published library specifiers
+       * with the .js suffix the saddle sources speak — the entries ride
+       * AHEAD of the bare saddle prefix alias below so the suffixed
+       * specifiers resolve to the monorepo sources, never into the index
+       * face the prefix match would build. */
+      "@wenathlan/saddle/foundation.js": path.resolve(import.meta.dirname, "../saddle/foundation.ts"),
+      "@wenathlan/saddle/integration.js": path.resolve(import.meta.dirname, "../saddle/integration.ts"),
+      "@wenathlan/saddle/browser.js": path.resolve(import.meta.dirname, "../saddle/browser.ts"),
       "@wenathlan/saddle": path.resolve(import.meta.dirname, "../saddle/index.ts"),
       "@wenathlan/saddle/memory": path.resolve(import.meta.dirname, "../saddle/virtual.ts"),
       /** the debonair audio face bridge (the family dev seat): the cadria
@@ -456,11 +491,17 @@ export default defineConfig({
       "@wenathlan/getry/utils": path.resolve(import.meta.dirname, "../getry/utils.ts"),
       "@wenathlan/getry/versionregistry": path.resolve(import.meta.dirname, "../getry/versionregistry.ts"),
       "@wenathlan/getry/intelligence": path.resolve(import.meta.dirname, "../getry/intelligence.ts"),
+      /* the getry intelligence seat of the scrape-domain restore
+       * (wave-restore-8), mirrored from the tsconfig pass: the operations
+       * engine the devthink root now owns imports the token estimation and
+       * chunkmarkdown seats through the published library specifier with
+       * the .js suffix the family sources speak. */
+      "@wenathlan/getry/intelligence.js": path.resolve(import.meta.dirname, "../getry/intelligence.ts"),
       "@wenathlan/getry/json": path.resolve(import.meta.dirname, "../getry/json.ts"),
       "@wenathlan/getry/gatewayconfig": path.resolve(import.meta.dirname, "../getry/gateway.ts"),
       "@wenathlan/getry/gatewayviewconfig": path.resolve(import.meta.dirname, "../getry/gateway.ts"),
       "@wenathlan/getry/gatewaycheck": path.resolve(import.meta.dirname, "../getry/gatewaycheck.ts"),
-      "@wenathlan/getry/nodeshim": path.resolve(import.meta.dirname, "../getry/nodeshim.ts"),
+      "@wenathlan/getry/nodeshim": path.resolve(import.meta.dirname, "../getry/shims.ts"),
       "@wenathlan/getry/types": path.resolve(import.meta.dirname, "../getry/types.ts"),
       "@wenathlan/getry/constants": path.resolve(import.meta.dirname, "../getry/constants.ts"),
       /** the hono seat bridges of the ownership wave (the mirror of the
@@ -511,7 +552,7 @@ export default defineConfig({
        * resolution that walks up from the getry folder never sees this
        * app's install — the specifier resolves onto this install's
        * runtime entry the same way every bridge does (the lane answers
-       * the neutral refusal the nodeshim family carries when no sdk seat
+       * the neutral refusal the shims seat carries when no sdk seat
        * exists, so the browser bundle never speaks the network). */
       "z-ai-web-dev-sdk": path.resolve(
         import.meta.dirname,
@@ -575,6 +616,14 @@ export default defineConfig({
        * mechanism is never duplicated inside devthink. the entry retires
        * when the published envelope carries the built label store. */
       "@wenathlan/vault/labelstore": path.resolve(import.meta.dirname, "../vault/labelstore.ts"),
+      /** the ui store engine bridge of the ownership law (the wave 14
+       * uistore consolidation): the os seat rides the vault factory through
+       * the published library specifier ("@wenathlan/vault/uistore"), and
+       * this bridge resolves the specifier to the monorepo source the
+       * sibling engine carries — the uicopy mechanism is never duplicated
+       * inside devthink. the entry retires when the published envelope
+       * carries the built ui store. */
+      "@wenathlan/vault/uistore": path.resolve(import.meta.dirname, "../vault/uistore.ts"),
       /** the family dev bridge specifier wall (the routesdual law): the
        * sibling pages this server serves import their cross-family seats
        * through the published library specifiers, and every specifier the
@@ -592,6 +641,15 @@ export default defineConfig({
       "@wenathlan/devthink/tools": path.resolve(import.meta.dirname, "tools.ts"),
       "@wenathlan/vault/routes": path.resolve(import.meta.dirname, "../vault/routes.ts"),
       "@wenathlan/vault/utils": path.resolve(import.meta.dirname, "../vault/utils.ts"),
+      /** the digest bridge of the ownership law (the sha collapse, mandate
+       * 0658): the account lane hex seats (the browser graph imports them
+       * from account.ts) ride the vault digest owner through the published
+       * specifier ("@wenathlan/vault/sha"), and this bridge resolves it to
+       * the monorepo source the sibling engine carries — the digest is never
+       * duplicated inside devthink, and the node:crypto stub below keeps the
+       * browser lane throwing the same honest refusal it always threw. the
+       * entry retires when the published envelope carries the sha seat. */
+      "@wenathlan/vault/sha": path.resolve(import.meta.dirname, "../vault/sha.ts"),
       /** the storage lane bridge of the ownership law: the lazy db chunk
        * the browser never loads imports the vault factory through the
        * published specifier ("@wenathlan/vault/storage") — the node seats

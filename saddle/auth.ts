@@ -17,16 +17,40 @@
  * rules: lowercase identifiers, english jsdoc in third person, no emoji,
  * try/catch on every fallible path, node:* modules only, zero
  * dependencies, no hardcoded localhost anywhere.
+ *
+ * the consolidation law of the root (one keyword file per family — the
+ * auth family that lived as two files, the server-side security layer
+ * and the browser account seat, unified into one module, every file one
+ * responsibility) folded the localauth wave into this seat as the
+ * localauth section below (auth.ts keeps its name and header; the wave
+ * keeps its whole exported surface verbatim — probe, available,
+ * register, login, session, logout, exportaccounts, importaccounts,
+ * roleof, localaccountnames, adminusers and the LocalAccountRole,
+ * LocalAccountRecord, LocalSession, AccountsBackupPayload types — zero
+ * logic changes). the consolidation notes: no same-name export collision
+ * lived across the two sources, so no group suffix rides this seat; the
+ * one verbatim-duplicated datum the census found — the CODEOWNERS admin
+ * allowlist the localauth wave carried as its private adminlist — rides
+ * once in the first section as the adminusernames export it already
+ * answers (the localauth copy dropped; adminusers and roleof read the
+ * one seat above, byte-equal values); no intra-group import existed
+ * between the two files (the localauth wave is browser-pure and imports
+ * nothing), so nothing dissolved — the db store, node:crypto and
+ * node:http imports of the first section are cross-file seams and stay
+ * untouched. name-law note: saddle auth is the vm-local auth of the
+ * engine — the auth.ts files of getry and devthink are unrelated name
+ * twins, not this family.
  */
 
 import {
-  createHash,
   randomBytes,
   scryptSync,
   timingSafeEqual,
 } from 'node:crypto';
+import { sha256Hex } from '../vault/sha.ts';
 import type { IncomingMessage } from 'node:http';
 import store from './db.ts';
+import { adminusernames } from './authbrowser.ts';
 
 /* ------------------------------------------------------------------ */
 /* context: types — the auth surface contracts                         */
@@ -204,13 +228,14 @@ export function sessiontoken(): string {
 
 /**
  * derives the sha256 hex digest stored in the sessions table; the raw
- * token never touches the database.
+ * token never touches the database (the digest rides the vault owner's
+ * hex seat, never a second copy).
  *
  * @param token the raw session token.
  * @returns the hex token hash.
  */
 export function tokenhash(token: string): string {
-  return createHash('sha256').update(String(token)).digest('hex');
+  return sha256Hex(String(token));
 }
 
 /**
@@ -526,7 +551,6 @@ export const ratelimits: { register: RateWindow; login: RateWindow } = {
  * inathlan, aasblor and nasblor). the web admin surface mirrors the
  * repository CODEOWNERS file - the two files are the same contract.
  */
-export const adminusernames: string[] = ['iakadion', 'inathlan', 'aasblor', 'nasblor'];
 
 /**
  * the env key the operator or the pipeline pins the admin seed password

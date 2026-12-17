@@ -12,7 +12,7 @@ import { defineConfig } from "vite";
 function pagesBasePath(value: string | undefined): string {
   const candidate = value?.trim() || "/";
   if (candidate === "." || candidate === "./") return "./";
-  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+|\/+$/g, "")}/`;
+  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+/, "").replace(/\/+$/, "")}/`;
 }
 
 export default defineConfig({
@@ -20,6 +20,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      /** the clean url bridge: the studio door reads the owner's canonical url seat through the published specifier ("@wenathlan/argan/dns") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/argan/dns": path.resolve(import.meta.dirname, "../argan/dns.ts"),
+
       /** the engine ownership bridges of the audio family: the analysis
        * seats the studio pages ride (the descriptor contract and the
        * orchestrated analysis report) live in the katexis engine of the
@@ -43,6 +46,14 @@ export default defineConfig({
        * when the published envelope carries the built label store. */
       "@wenathlan/vault/labelstore": path.resolve(import.meta.dirname, "../vault/labelstore.ts"),
       "@wenathlan/vault/onboardingstore": path.resolve(import.meta.dirname, "../vault/onboardingstore.ts"),
+      /** the digest bridge of the ownership law (the sha collapse, mandate
+       * 0658): every sha-256 hex seat of the engine rides the vault digest
+       * owner through the published library specifier
+       * ("@wenathlan/vault/sha"), and this bridge resolves the specifier to
+       * the monorepo source the sibling engine carries — the digest is never
+       * duplicated inside cadria. the entry retires when the published
+       * envelope carries the sha seat. */
+      "@wenathlan/vault/sha": path.resolve(import.meta.dirname, "../vault/sha.ts"),
       /** the storage lane bridge of the ownership law: the lazy db chunk the
        * browser never loads imports the vault factory through the published
        * library specifier ("@wenathlan/vault/storage"), and this bridge
@@ -51,6 +62,15 @@ export default defineConfig({
        * so the chunk compiles against the workspace truth (the native
        * binding stays external below, the chunk answers the node runtime). */
       "@wenathlan/vault/storage": path.resolve(import.meta.dirname, "../vault/storage.ts"),
+      /** the storagelane bridge of the ownership law: the lazy db chunk the
+       * browser never loads imports the vault factory owner through the
+       * published library specifier ("@wenathlan/vault/storagelane" — the
+       * keyed file the wave/db-vault-subpath seat owns), and this bridge
+       * resolves the specifier to the monorepo source the sibling engine
+       * carries — the published envelope predates the storagelane seat,
+       * so the chunk compiles against the workspace truth (the native
+       * binding stays external below, the chunk answers the node runtime). */
+      "@wenathlan/vault/storagelane": path.resolve(import.meta.dirname, "../vault/storagelane.ts"),
       "@": path.resolve(import.meta.dirname, "sol"),
     },
     /** the single-instance law (the PR12 renderparity heal): the family
@@ -81,17 +101,32 @@ export default defineConfig({
      * rolldown graph (the fold law keeps one gateway file, the build
      * law keeps the node seats out of the web). */
     rolldownOptions: {
-      external: [/better-sqlite3/, /@hono\/node-server/],
+      external: [
+        /better-sqlite3/,
+        /@hono\/node-server/,
+        /* the getry lane the devthink serve stack the personalstore security
+         * seam drags into the staged container resolves nowhere (the sibling
+         * copy law stages sources only, never installs) and the babel and libsql lanes
+         * the saddle modality seat carries — the browser chunks never call
+         * them, the node lanes resolve them from their own install. */
+        /@wenathlan\/getry\//,
+        /@babel\/core/,
+        /@libsql\/client/,
+      ],
     },
   },
   /** the theme sources live in the Sol folder of this app root: the pages import
    * the engine files (versawase.ts and the data layer) across the theme boundary
    * from the same project root, and the audio analysis family answers from the
    * debonair sibling root (the engine ownership law), so the dev server allows
-   * both roots. */
+   * those roots — and the familyurl door law (the x10 collapse wave) rides the
+   * devthink root beside them: the root familyurl.ts seat re-exports the family
+   * resolver from ../devthink/familyurl.ts (the same sibling-crossing grammar
+   * routerbase.ts already rides), so the dev server may serve the owner seat
+   * the theme graph reaches. */
   server: {
     fs: {
-      allow: [import.meta.dirname, path.resolve(import.meta.dirname, "../debonair"), path.resolve(import.meta.dirname, "../vault")],
+      allow: [import.meta.dirname, path.resolve(import.meta.dirname, "../debonair"), path.resolve(import.meta.dirname, "../vault"), path.resolve(import.meta.dirname, "../devthink")],
     },
     host: true,
     strictPort: false,

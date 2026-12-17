@@ -544,7 +544,11 @@ async function validateruntimebaselines(): Promise<void> {
   const packagejson = JSON.parse(await readFile("package.json", "utf8"));
   const nvmversion = (await readFile(".nvmrc", "utf8")).trim();
   const containerfile = await readFile("Dockerfile", "utf8");
-  const verifyworkflow = await readFile(join(repoRoot, ".github/workflows/verify.yml"), "utf8");
+  /* THE SIX-FILE HOUSE CONSOLIDATION (the 2026-11-18 cure): the verify
+   * ladder the standalone verify.yml carried rides the ci.yml gate ladder
+   * now (the 87b2624a fold) — the baseline validator reads the house file
+   * the api freeze gate actually answers from. */
+  const verifyworkflow = await readFile(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
   const semver = /^\d+\.\d+\.\d+$/;
 
   /* the 1.1.91 protocolv2 negotiation paths: the runtime baselines accept the frozen protocol major, the library pin and the mcp negotiation seam */
@@ -773,7 +777,16 @@ async function validateruntimebaselines(): Promise<void> {
   const metadataprobe = ["node", "-p", `"${["require", "('/package.json')"].join("")}`].join(" ");
   if (!containerfile.includes(metadataprobe))
     throw new Error("the Dockerfile must evaluate package metadata with Node rather than pass it as a quoted literal.");
-  if (!containerfile.includes('npm install --global "bun@${bunversion}"'))
+  /* the manager seat answers either carrier form: the plain npm install the
+   * original ladder stamped and the npx-carrier law the security family
+   * seats (the pinned npm riding npx --yes beside the same bun install the
+   * canonical field reads) — both install the root package manager from
+   * the packageManager field's own grammar, the gate reading the intent,
+   * never one spelling alone. */
+  if (
+    !containerfile.includes('npm install --global "bun@${bunversion}"') &&
+    !containerfile.includes('npx --yes "npm@${npmversion}" install --global "bun@${bunversion}"')
+  )
     throw new Error("the Dockerfile must install the root package manager from the canonical packageManager field.");
   if (!containerfile.includes('bun install --frozen-lockfile'))
     throw new Error("the Dockerfile must retain frozen-lockfile installation.");

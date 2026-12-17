@@ -2,7 +2,7 @@
  * better-sqlite3 with prepared statements only — every external input rides a
  * bound parameter, never a concatenated string (the parameterized query rule). */
 import { createOnboardingStore } from "@wenathlan/vault/onboardingstore";
-import { openStorageLane } from "@wenathlan/vault/storage";
+import { openStorageLane } from "@wenathlan/vault/storagelane";
 import { LABEL_MANIFEST, LABEL_REVISION } from "./labels.ts";
 
 export type Runner = { id: string; name: string; kind: string; boundary: string; status: string };
@@ -223,7 +223,7 @@ function labelRowOf(row: {
 /* the copy law rides the db boot: the label seed ingests the english manifest
  * of labels.ts beside the schema (the interface strings land in the store,
  * the translated rows protected from the overwrite). best effort: a sealed
- * store never blocks the boot, the manifest always answers the wingets. */
+ * store never blocks the boot, the manifest always answers the widgets. */
 try {
   seedLabelRows();
 } catch {

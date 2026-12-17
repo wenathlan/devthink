@@ -4,6 +4,13 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
+      /** the dns bridge (the family door law): the entry retires when the published envelope carries the surface. */
+      "@wenathlan/argan/dns": path.resolve(import.meta.dirname, "../argan/dns.ts"),
+      /** the bundlescan bridge (the family door law): the entry retires when the published envelope carries the surface. */
+      "@wenathlan/foundry/bundlescan": path.resolve(import.meta.dirname, "../foundry/bundlescan.ts"),
+      /** the readiness bridge (the family door law): the entry retires when the published envelope carries the surface. */
+      "@wenathlan/foundry/readiness": path.resolve(import.meta.dirname, "../foundry/readiness.ts"),
+
       /** the transcode engine bridge of the ownership law: the os envelope
        * re-exports the video engine the cadria seat owns; this bridge
        * resolves the specifier to the monorepo source the sibling engine
@@ -18,7 +25,7 @@ export default defineConfig({
        * the vendored modalities.ts mirror retires with the lane import, so
        * the node-side tests answer the same module the dev server serves
        * and the catalog keeps one owner. */
-      "@wenathlan/saddle/modalityregistry": path.resolve(import.meta.dirname, "../saddle/modalityregistry.ts"),
+      "@wenathlan/saddle/modalityregistry": path.resolve(import.meta.dirname, "../saddle/modalities.ts"),
       /** the label store bridge of the ownership law: the app's copy
        * mechanism rides the vault factory through the published library
        * specifier ("@wenathlan/vault/labelstore"), and this bridge resolves
@@ -26,7 +33,23 @@ export default defineConfig({
        * the mechanism is never duplicated inside devthink. the entry retires
        * when the published envelope carries the built label store. */
       "@wenathlan/vault/labelstore": path.resolve(import.meta.dirname, "../vault/labelstore.ts"),
+      /** the ui store engine bridge of the ownership law (the wave 14
+       * uistore consolidation): the os seat rides the vault factory
+       * through the published library specifier
+       * ("@wenathlan/vault/uistore"), and this bridge resolves the
+       * specifier to the monorepo source the sibling engine carries — the
+       * uicopy mechanism is never duplicated inside devthink. the entry
+       * retires when the published envelope carries the built ui store. */
+      "@wenathlan/vault/uistore": path.resolve(import.meta.dirname, "../vault/uistore.ts"),
 
+      /** the digest bridge of the ownership law (the sha collapse, mandate
+       * 0658): the account lane and the admin gate ride the vault digest
+       * owner through the published library specifier
+       * ("@wenathlan/vault/sha"), and this bridge resolves the
+       * specifier to the monorepo source the sibling engine carries — the
+       * digest is never duplicated inside devthink. the entry retires when
+       * the published envelope carries the sha seat. */
+      "@wenathlan/vault/sha": path.resolve(import.meta.dirname, "../vault/sha.ts"),
       /** the workload law bridge of the family: the app battery pins the
        * lane mirror against the engine catalog through the published
        * library specifier ("@wenathlan/saddle/workloadlaw"), and this
@@ -52,6 +75,18 @@ export default defineConfig({
        * monorepo source ahead of the bare saddle alias so the subpath
        * never lands on the index face. */
       "@wenathlan/saddle/security": path.resolve(import.meta.dirname, "../saddle/security.ts"),
+      /* the saddle foundation/integration/browser seats of the
+       * scrape-domain restore (wave-restore-8), mirrored from the tsconfig
+       * pass: the acquisition and operations engines the devthink root now
+       * owns import the sha256 hash seat, the fetch transport seat and the
+       * browser agent contract through the published library specifiers
+       * with the .js suffix the saddle sources speak — the entries ride
+       * AHEAD of the bare saddle prefix alias below so the suffixed
+       * specifiers resolve to the monorepo sources, never into the index
+       * face the prefix match would build. */
+      "@wenathlan/saddle/foundation.js": path.resolve(import.meta.dirname, "../saddle/foundation.ts"),
+      "@wenathlan/saddle/integration.js": path.resolve(import.meta.dirname, "../saddle/integration.ts"),
+      "@wenathlan/saddle/browser.js": path.resolve(import.meta.dirname, "../saddle/browser.ts"),
       "@wenathlan/saddle": path.resolve(import.meta.dirname, "../saddle/index.ts"),
       "@wenathlan/saddle/memory": path.resolve(import.meta.dirname, "../saddle/virtual.ts"),
       /** the getry engine bridge of the ownership law (pr16): the os imports
@@ -64,13 +99,13 @@ export default defineConfig({
       /** the getry research corpus bridge of the ownership law (the build
        * family consolidation carried it): the researchcatalog lane of the
        * one build file reads the corpus fixtures through the published
-       * library specifier ("@wenathlan/getry/test/researchfixtures"),
+       * library specifier ("@wenathlan/getry/tests/researchfixtures"),
        * and this bridge resolves the specifier to the monorepo source the
        * sibling app carries — the corpus is never duplicated inside
        * devthink, the lane answers from its one owner. */
-      "@wenathlan/getry/test/researchfixtures": path.resolve(
+      "@wenathlan/getry/tests/researchfixtures": path.resolve(
         import.meta.dirname,
-        "../getry/test/researchfixtures.ts",
+        "../getry/tests/researchfixtures.ts",
       ),
       /** the queue self-bridge of the ownership law: the getry owner's llm
        * module (imported through the family bridges) walks the house
@@ -109,11 +144,17 @@ export default defineConfig({
       "@wenathlan/getry/utils": path.resolve(import.meta.dirname, "../getry/utils.ts"),
       "@wenathlan/getry/versionregistry": path.resolve(import.meta.dirname, "../getry/versionregistry.ts"),
       "@wenathlan/getry/intelligence": path.resolve(import.meta.dirname, "../getry/intelligence.ts"),
+      /* the getry intelligence seat of the scrape-domain restore
+       * (wave-restore-8), mirrored from the tsconfig pass: the operations
+       * engine the devthink root now owns imports the token estimation and
+       * chunkmarkdown seats through the published library specifier with
+       * the .js suffix the family sources speak. */
+      "@wenathlan/getry/intelligence.js": path.resolve(import.meta.dirname, "../getry/intelligence.ts"),
       "@wenathlan/getry/json": path.resolve(import.meta.dirname, "../getry/json.ts"),
       "@wenathlan/getry/gatewayconfig": path.resolve(import.meta.dirname, "../getry/gateway.ts"),
       "@wenathlan/getry/gatewayviewconfig": path.resolve(import.meta.dirname, "../getry/gateway.ts"),
       "@wenathlan/getry/gatewaycheck": path.resolve(import.meta.dirname, "../getry/gatewaycheck.ts"),
-      "@wenathlan/getry/nodeshim": path.resolve(import.meta.dirname, "../getry/nodeshim.ts"),
+      "@wenathlan/getry/nodeshim": path.resolve(import.meta.dirname, "../getry/shims.ts"),
       "@wenathlan/getry/types": path.resolve(import.meta.dirname, "../getry/types.ts"),
       "@wenathlan/getry/constants": path.resolve(import.meta.dirname, "../getry/constants.ts"),
       /** the getry owner faces of the gateway ownership wave
@@ -164,7 +205,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["test/*.test.ts"],
+    include: ["tests/*.test.ts"],
     environment: "node",
     /* the timeout floor stays thirty seconds on every native runner and scales through the env the emulated arm64 container leg sets (the 2.0.9 multi platform build proved a qemu-interpreted second answers the same green suite three to ten times slower), so an emulated runner never fails a test a native runner passed — the five second floor the house carried answered the cold-runner lottery: every lane that spawns subprocesses (the deno esm load, the matrix cell walk, the library modes) rides past it on a cold cache and the same test passes green on the retry, so the floor moves to the budget a subprocess walk actually needs while every fast test keeps answering in milliseconds */
     testTimeout: Number(process.env.DEVTHINK_TEST_TIMEOUT_MS ?? 30000),

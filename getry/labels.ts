@@ -1,9 +1,9 @@
 /**
  * labels.ts — the copy law of getry: every interface string lives in the
- * label store, the wingets and page anchors read through this typed accessor,
+ * label store, the widgets and page anchors read through this typed accessor,
  * and a hardcoded string inside a widget is a defect. the manifest below is
  * the english source of truth extracted from the real strings of the Sol
- * wingets and the page anchors; the seed ingests it into the labels store
+ * widgets and the page anchors; the seed ingests it into the labels store
  * (the site db through db.ts on the gateway runtime, the browser rows cache
  * in the visitor machine) and the seed never overwrites a translated row.
  *
@@ -23,13 +23,13 @@ import { createLabelStore } from "@wenathlan/vault/labelstore";
 
 /** the label revision of the manifest: bump on every copy wave so the seed
  * refreshes the store rows of the changed strings. */
-export const LABEL_REVISION = 2;
+export const LABEL_REVISION = 6;
 
 /** the english manifest: the page.widget.key path answers the surface text.
- * every entry is the verbatim string the wingets and page anchors rendered
+ * every entry is the verbatim string the widgets and page anchors rendered
  * before the copy wave — zero invented copy. */
 export const LABEL_MANIFEST = {
-  // the app boundary (App.tsx, the boot anchor)
+  // the app boundary (app.tsx, the boot anchor)
   "app.boundary.body": "getry could not render this frame.",
   "app.boundary.reload": "reload the interface",
   // the window shell widget (the one chrome of the application)
@@ -41,12 +41,16 @@ export const LABEL_MANIFEST = {
   "shell.caption.restore": "Restore",
   "shell.caption.close": "Close",
   "shell.rail.aria": "primary",
+  "shell.rail.studio": "studio",
+  "shell.rail.studioDetail": "the devthink studio os — the interface 18 desktop",
+  "shell.rail.chat": "chat",
+  "shell.rail.chatDetail": "the devthink chat over the live routes",
   "shell.rail.home": "home",
   "shell.rail.homeDetail": "the gateway surface of the family",
   "shell.rail.sessions": "sessions",
   "shell.rail.sessionsDetail": "the session store and key rotation",
   "shell.rail.thinking": "thinking",
-  "shell.rail.thinkingDetail": "the 7-level reasoning ladder",
+  "shell.rail.thinkingDetail": "the registerable reasoning ladder (7 seeded rungs)",
   "shell.rail.versions": "versions",
   "shell.rail.versionsDetail": "five provider gateways and their routes",
   "shell.family.aria": "the wenathlan family",
@@ -54,6 +58,10 @@ export const LABEL_MANIFEST = {
   "shell.family.tab": "open {slug} in its own tab",
   "shell.theme.aria": "toggle theme",
   "shell.chip.restoreAria": "Restore getry",
+  // the window tray strip of the shell (the design pass — the win11 clock seat)
+  "shell.tray.aria": "window tray",
+  "shell.tray.clock": "local time",
+  "shell.tray.page": "the {page} surface",
   // the toast widget (the dismiss affordance)
   "toast.dismiss": "dismiss",
   // the shared nav labels of the quad links
@@ -63,12 +71,14 @@ export const LABEL_MANIFEST = {
   // the home page anchor (the gateway landing)
   "home.eyebrow": "getry · deployable inference gateway",
   "home.title": "many gateways, one mask",
+  "home.titleLead": "many gateways,",
+  "home.titleAccent": "one mask",
   "home.lede":
     "getry spins five provider replicas behind the devthink meta-model — {count} OpenAI-compatible routes, pure byte passthrough, nothing on your machine.",
   "home.hero.label": "send a completion",
   "home.hero.inputAria": "gateway endpoint",
-  "home.hero.send": "send",
-  "home.hero.sendToast": "{endpoint} answers on the self-hosted gateway over HTTPS — this surface stores nothing",
+  "home.hero.openChat": "open the chat",
+  "home.hero.openHint": "the conversation surface streams the live routes",
   "home.status.unrouted": "unrouted · the replicas answer /v1 through /v{count}",
   "home.status.routed": "{v} · {provider} · /{v}/{route} · {badge}",
   "home.status.unknownRoute": "{v} · {provider} · unknown route — the replicas answer the seven kinds",
@@ -78,6 +88,11 @@ export const LABEL_MANIFEST = {
   "home.badge.live": "{count} replicas live",
   "home.badge.routes": "{count} routes",
   "home.badge.passthrough": "pure byte passthrough",
+  "home.cta.versions": "browse the registry",
+  "home.trio.routes": "live routes",
+  "home.trio.replicas": "provider replicas",
+  "home.trio.pool": "smart rotation pool",
+  "home.trio.rungs": "thinking rungs",
   "home.matrix.aria": "replica matrix",
   "home.matrix.title": "the replica matrix",
   "home.matrix.lede":
@@ -95,7 +110,7 @@ export const LABEL_MANIFEST = {
   "home.steps.deploy.phrase":
     "the same self-hosted gateway serves every deploy — this site runs the same routes.",
   "home.steps.route.title": "name a route",
-  "home.steps.route.phrase": "35 OpenAI-compatible endpoints answer on the self-hosted lanes — the seven kinds ride every replica.",
+  "home.steps.route.phrase": "70 registered route lanes answer on the self-hosted lanes — the seven chat kinds ride every replica, the seven media kinds ride the zai sdk transport.",
   "home.steps.mask.title": "ride the mask",
   "home.steps.mask.phrase":
     "the parser re-emits every chunk as devthink — reasoning deltas before content, keepalives holding the stream.",
@@ -164,7 +179,7 @@ export const LABEL_MANIFEST = {
   "sessions.action.how": "how the rows arrive",
   // the thinking page anchor (the reasoning ladder)
   "thinking.eyebrow": "getry · thinking",
-  "thinking.title": "the 7-level thinking system",
+  "thinking.title": "the registerable thinking ladder (7 seeded rungs)",
   "thinking.lede":
     "Every chat route accepts a thinking level; the gateway resolves it to the budget the provider receives and carries the choice on the session context. Requests that name no level ride the deep-reasoning default.",
   "thinking.levels.aria": "thinking levels",
@@ -201,10 +216,127 @@ export const LABEL_MANIFEST = {
   "versions.quickstart.title": "quick start",
   "versions.quickstart":
     '# v1 — zai passthrough no key required\ncurl -x post http://localhost:3000/v1/chat/completions \\\n  -h "content-type: application/json" \\\n  -d \'{"messages":[{"role":"user","content":"hi"}],"stream":true}\'\n\n# v3 — nvidia nim free models\ncurl -x post http://localhost:3000/v3/chat/completions \\\n  -h "content-type: application/json" \\\n  -d \'{"model":"devthink","messages":[{"role":"user","content":"hi"}]}\'\n\n# v4 — opencode kilo anonymous free tier\ncurl -x post http://localhost:3000/v4/chat/completions \\\n  -h "content-type: application/json" \\\n  -d \'{"model":"devthink","messages":[{"role":"user","content":"hi"}]}\'\n\n# v5 — openrouter free models requires key\ncurl -x post http://localhost:3000/v5/chat/completions \\\n  -h "content-type: application/json" \\\n  -h "authorization: bearer $openrouter_api_key" \\\n  -d \'{"model":"devthink","messages":[{"role":"user","content":"hi"}]}\'\n\n# model discovery — v4 and v5 catalogs are dynamic (free-tag filter)\ncurl http://localhost:3000/v4/models\ncurl http://localhost:3000/v5/models',
+  // the chat page anchor (the devthink chat — the real conversation surface)
+  "chat.aria": "devthink chat",
+  "chat.title": "devthink chat",
+  "chat.untitled": "new conversation",
+  "chat.new": "new chat",
+  "chat.list.aria": "conversations",
+  "chat.list.empty": "no conversations yet — the first message opens one",
+  "chat.list.delete": "delete this conversation",
+  "chat.list.deleteConfirm": "click again to delete",
+  "chat.route.head": "route",
+  "chat.route.probe": "probe the routes again",
+  "chat.route.paused": "paused",
+  "chat.route.error": "unreachable",
+  "chat.route.latency": "{ms}ms",
+  "chat.model.head": "model",
+  "chat.model.meta": "meta",
+  "chat.model.pool": "smart pool",
+  "chat.model.context": "{tokens} ctx",
+  "chat.model.output": "{tokens} out",
+  "chat.origin.label": "gateway origin",
+  "chat.origin.aria": "gateway origin url",
+  "chat.origin.hint": "empty answers the same origin",
+  "chat.storage.aria": "conversation storage lane",
+  "chat.storage.db": "db",
+  "chat.storage.local": "local",
+  "chat.thread.aria": "conversation thread",
+  "chat.thread.thinking": "model reasoning",
+  "chat.thread.thinkingLive": "reasoning…",
+  "chat.thread.copy": "copy",
+  "chat.thread.copied": "copied",
+  "chat.thread.codePlain": "code",
+  "chat.thread.retry": "retry this answer",
+  "chat.thread.usage": "▸ {count} tok",
+  "chat.thread.backend": "{requested} → {backend}",
+  "chat.thread.lane": "/{version} · {provider}",
+  "chat.thread.starterHead": "start with",
+  "chat.thread.starter1": "explain the devthink meta model in three sentences",
+  "chat.thread.starter2": "write a haiku about a gateway that rotates its keys",
+  "chat.thread.starter3": "show me a tiny python client for /v1/chat/completions",
+  "chat.thread.starter4": "which thinking level fits a deep refactor?",
+  // the studio os surface (sol/studio — the interface 17 grammar)
+  "studio.aria": "devthink studio",
+  "studio.nav.workspace": "Workspace",
+  "studio.nav.routes": "Routes",
+  "studio.nav.terminal": "Terminal",
+  "studio.nav.theme": "toggle theme",
+  "studio.nav.settings": "Settings",
+  "studio.header.search": "Search conversations",
+  "studio.header.panel": "toggle the projects panel",
+  "studio.header.new": "New chat",
+  "studio.header.inspector": "the raw model catalog (GET)",
+  "studio.header.keys": "the api keys of the routes",
+  "studio.tab.close": "close this conversation",
+  "studio.panel.untitled": "new conversation",
+  "studio.panel.new": "new chat",
+  "studio.panel.projects": "projects",
+  "studio.panel.newproject": "new project",
+  "studio.panel.empty": "no conversations yet — the first message opens one",
+  "studio.panel.delete": "delete this conversation",
+  "studio.panel.deleteConfirm": "click again to delete",
+  "studio.panel.origin": "gateway origin",
+  "studio.panel.originHint": "empty rides the same origin — production reads its own",
+  "studio.panel.params": "conversation parameters",
+  "studio.panel.keys": "api keys (byok)",
+  "studio.panel.inspector": "model inspector",
+  "studio.panel.probe": "probe the routes again",
+  "studio.hero.title": "What can I help build?",
+  "studio.composer.placeholder": "Ask DevThink... Use / for commands",
+  "studio.composer.attach": "attach images (up to four)",
+  "studio.composer.remove": "click the thumbnail to remove it",
+  "studio.composer.send": "send the message",
+  "studio.composer.stop": "stop the generation",
+  "studio.composer.more": "more models",
+  "studio.composer.thinking": "thinking",
+  "studio.thread.reasoning": "model reasoning",
+  "studio.thread.retry": "try again",
+  "studio.thread.stopped": "stopped — the partial answer stayed",
+  "studio.thread.empty": "the model ended the answer with no content",
+  "studio.thread.backend": "devthink → {model}",
+  "studio.thread.tokens": "{n} tok",
+  "studio.terminal.title": "Terminal",
+  "studio.terminal.waiting": "waiting for calls — send a message to see the live log",
+  "studio.terminal.probe": "{live}/{total} routes live · {models} models",
+  "studio.starter.1.title": "Landing Page 3D",
+  "studio.starter.1.tag": "Interface & Shader",
+  "studio.starter.1.prompt": "create a landing page with devthink os aesthetics, cut-out cards and smooth animations.",
+  "studio.starter.2.title": "Multi-Agent",
+  "studio.starter.2.tag": "Autonomous Flow",
+  "studio.starter.2.prompt": "structure an autonomous agent flow to review and publish React components.",
+  "studio.starter.3.title": "Full-Stack App",
+  "studio.starter.3.tag": "React & TypeScript",
+  "studio.starter.3.prompt": "build a modular React application with clean architecture and interactive components.",
+  "studio.starter.4.title": "Cloud System",
+  "studio.starter.4.tag": "Edge & Streaming",
+  "studio.starter.4.prompt": "set up a low-latency full-stack architecture with SSE streaming.",
+  "studio.toast.copied": "code copied",
+  "studio.toast.deleted": "conversation deleted",
+  "studio.meta.model": "model {id}",
+  "chat.composer.aria": "message composer",
+  "chat.composer.placeholder": "send a message to the gateway…",
+  "chat.composer.send": "send",
+  "chat.composer.stop": "stop the stream",
+  "chat.composer.thinking": "thinking",
+  "chat.composer.thinkingAria": "thinking level picker",
+  "chat.composer.thinkingChoice": "{level} ({budget})",
+  "chat.composer.model": "model",
+  "chat.composer.temp": "temp {value}",
+  "chat.toast.deleted": "the conversation left the store",
+  "chat.toast.stopped": "the stream stopped — the partial answer stays",
+  "chat.toast.retrying": "asking the gateway again…",
+  "chat.error.stream": "the stream broke — {reason}",
+  "chat.error.empty": "the route answered nothing — try another replica",
+  "chat.time.now": "now",
+  "chat.time.minutes": "{n}m",
+  "chat.time.hours": "{n}h",
+  "chat.time.days": "{n}d",
   // the intro page anchor (the splash)
   "intro.aria": "getry is opening",
   "intro.name": "getry",
   "intro.role": "the AI gateway of the wenathlan family",
+  "intro.manifesto": "many gateways, one mask — five provider replicas behind the devthink meta-model, live in this window",
   "intro.skip": "click or press any key to skip",
   // the notfound page anchor (the unrouted route)
   "notfound.title": "Route Not Found",
@@ -219,13 +351,28 @@ export const LABEL_MANIFEST = {
   "onboarding.steps.app": "the app",
   "onboarding.steps.surfaces": "the surfaces",
   "onboarding.steps.enter": "enter",
+  "onboarding.steps.connect": "connect",
+  "onboarding.steps.start": "your start",
   "onboarding.what.title": "one window, the whole gateway",
   "onboarding.what.body":
     "getry is the AI gateway of the wenathlan family — not an operating system: one application window holding the console over the provider gateways, the reasoning ladder and the session store.",
   "onboarding.hosts.title": "what the window hosts",
+  "onboarding.connect.title": "connect the gateway",
+  "onboarding.connect.body":
+    "point the console at a running gateway. the origin pins in this browser only — the probe asks every replica lane live, so you see what answers before you send a word.",
+  "onboarding.connect.suggest": "use the local default",
+  "onboarding.connect.probe": "probe the routes",
+  "onboarding.connect.probing": "probing…",
+  "onboarding.connect.probed": "{live} of {count} replicas answered live",
+  "onboarding.connect.unprobed": "the routes have not been probed yet",
+  "onboarding.start.title": "pick your start",
+  "onboarding.start.body":
+    "the replica, the model and the thinking level seed every new conversation — change them any time inside the chat, the choice rides this browser only.",
+  "onboarding.start.version": "replica",
+  "onboarding.start.saved": "saved — new chats start here",
   "onboarding.enter.title": "ready to enter",
   "onboarding.enter.body":
-    "the window opens on the gateway home and every surface rides the same rail. the theme starts dark and stays in memory only — nothing is written to this machine.",
+    "the window opens on the gateway home and every surface rides the same rail. the theme starts light and stays in memory only — nothing is written to this machine.",
   "onboarding.back": "back",
   "onboarding.enterCta": "enter getry",
   "onboarding.continue": "continue",
@@ -235,7 +382,7 @@ export type LabelKey = keyof typeof LABEL_MANIFEST & string;
 
 /** the store mechanism rides the vault factory (the storage law of the
  * family: the vault owns the store, the app owns the manifest — the
- * mechanism is imported, never duplicated). the cache key keeps the browser mirror the wingets already read. */
+ * mechanism is imported, never duplicated). the cache key keeps the browser mirror the widgets already read. */
 const store = createLabelStore({
   manifest: LABEL_MANIFEST,
   revision: LABEL_REVISION,

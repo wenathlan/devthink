@@ -1,12 +1,12 @@
 {
   "name": "@wenathlan/devthink",
-  "version": "2.0.167",
+  "version": "2.0.187",
   "private": true,
   "description": "DevThink monorepo envelope. The operating system and superplatform; the complete tree lives here: devthink (the OS), argan, cadria, debonair, stealthhead, forge, foundry, vault, getry (the gateway) and saddle (the sandbox engine), plus cobaia (the monetization surface). Features of the retired apps (bob, gl, owni, extension, etc.) are embedded into the family.",
   "engines": {
     "babel": "^7.28.0",
     "bare": "^1.18.0",
-    "bun": ">=1.4.4 <2",
+    "bun": ">=1.4.5 <2",
     "cargo": ">=1.85.0",
     "chrome": "^16.0.912",
     "cnpm": "^9.4.0",
@@ -18,8 +18,8 @@
     "go": ">=1.24.0",
     "iojs": "^1.0.0",
     "java": ">=17",
-    "node": ">=26.13.0 <27",
-    "npm": ">=12.2.2 <13",
+    "node": ">=26.14.0 <27",
+    "npm": ">=12.2.3 <13",
     "pnpm": "^12.6.0",
     "python": ">=3.11.0",
     "rust": ">=1.85.0",
@@ -30,13 +30,14 @@
     "yaml": "^2.9.1",
     "yarn": "^4.17.1"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.21.0",
   "scripts": {
     "dev": "cd devthink && (bun server.ts serve &) && bunx vite --port 3000 --host 0.0.0.0",
     "gateway": "cd devthink && bun server.ts serve",
-    "polar": "bash polar.sh start",
-    "polarstatus": "bash polar.sh status",
-    "polarcode": "bash polar.sh code",
-    "start": "bun run dev"
+    "polar": "bun devthink/polarauth.ts",
+    "polarstatus": "cat .polar-auth.json",
+    "polarcode": "curl -s http://localhost:3010/",
+    "start": "bun run dev",
+    "wavelaunch": "bun devthink/wavelaunch.ts"
   }
 }

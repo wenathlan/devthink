@@ -24,10 +24,11 @@ version = (findProperty("releaseVersion") as String?) ?: envelopeVersion
 
 tasks.jar {
     from(layout.projectDirectory) {
+        include("debonair.kts")
         include("README.md")
         include("docs/**")
         include("site/**")
-        include("test/**")
+        include("tests/**")
     }
 }
 

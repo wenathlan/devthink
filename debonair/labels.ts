@@ -1,9 +1,9 @@
 /**
  * labels.ts — the copy law of debonair: every interface string lives in the
- * label store, the wingets and page anchors read through this typed accessor,
+ * label store, the widgets and page anchors read through this typed accessor,
  * and a hardcoded string inside a widget is a defect. the manifest below is
  * the english source of truth extracted from the real strings of the Sol
- * wingets and the page anchors; the seed ingests it into the labels store
+ * widgets and the page anchors; the seed ingests it into the labels store
  * (the site db through db.ts on the server, the browser rows cache in the
  * visitor machine) and the seed never overwrites a translated row.
  *
@@ -17,10 +17,10 @@ import { createLabelStore } from "@wenathlan/vault/labelstore";
 
 /** the label revision of the manifest: bump on every copy wave so the seed
  * refreshes the store rows of the changed strings. */
-export const LABEL_REVISION = 7;
+export const LABEL_REVISION = 8;
 
 /** the english manifest: the page.widget.key path answers the surface text.
- * every entry is the verbatim string the wingets and page anchors rendered
+ * every entry is the verbatim string the widgets and page anchors rendered
  * before the copy wave — zero invented copy. data stays data: bpm values,
  * timecodes, instrument and genre names, channel ids and module identifiers
  * keep flowing from the engine tables; the prose around them rides here. */
@@ -30,7 +30,7 @@ export const LABEL_MANIFEST = {
   "nav.generate": "Generate",
   "nav.library": "Library",
   "nav.settings": "Settings",
-  // the app boundary (App.tsx, the boot anchor)
+  // the app boundary (app.tsx, the boot anchor)
   "app.boundary.body": "debonair could not render this page frame.",
   "app.boundary.reload": "reload the page",
   // the construction face (the in-construction pass of every platform
@@ -88,6 +88,17 @@ export const LABEL_MANIFEST = {
   "home.quad.engineLine2": "{standard} · {dbtp} dBTP",
   "home.songcard.playAria": "Play {name}",
   "home.songcard.playTitle": "Play {name} — {genre} · {duration}",
+  // the landing strip of the detailed engine wave (the composite home
+  // surface): the second entry key, the shelf count and the honest shelf
+  // states the catalog seam answers (empty, silent, the retry)
+  "home.cta.ingest": "Ingest a track",
+  "home.rail.count": "{count} on the shelf",
+  "home.rail.emptyTitle": "Nothing on the shelf yet",
+  "home.rail.emptyLine": "Render a take in the composer — the vitrine fills when the publish lane lands one.",
+  "home.rail.openGenerate": "Open the composer",
+  "home.rail.offlineTitle": "The catalog seam is silent",
+  "home.rail.offlineLine": "The rows ride the site db over the catalog lane — it did not answer this time.",
+  "home.rail.retry": "Retry the read",
   // the vitrine genre cards of the home (the trained profile rows the
   // catalog seam serves; the untrained card wears the honest empty face)
   "home.vitrine.eyebrow": "the vitrine",
@@ -110,7 +121,7 @@ export const LABEL_MANIFEST = {
   "shell.playerbar.referenceLine": "reference · {mime} · {clock}",
   "shell.playerbar.renderLine": "render · {mime} · {clock}",
   "shell.playerbar.openBenchTitle": "{name} — open the ingest bench",
-  // the studio page anchor and its wingets
+  // the studio page anchor and its widgets
   "studio.cta": "Generate a track",
   "studio.eyebrow": "debonair · studio",
   "studio.title": "Studio",
@@ -197,7 +208,7 @@ export const LABEL_MANIFEST = {
   "studio.notice.deskReset": "the desk reset — the seeded take answers again",
   "studio.notice.exported": "exported {files}",
   "studio.notice.exportRefused": "the export refused this take",
-  // the fader, vu meter and spectrum wingets of the mixer desk
+  // the fader, vu meter and spectrum widgets of the mixer desk
   "studio.fader.aria": "{name} fader",
   "studio.fader.valueText": "{value} decibels",
   "studio.vu.aria": "{name} level",
@@ -289,6 +300,7 @@ export const LABEL_MANIFEST = {
     "Nothing composed yet. Describe a track above — the arrangement plan (key, chords, drum grid, clips, desk) appears here with its seed and lands in the studio and the library.",
   "generate.shelf.ready": "ready",
   "generate.row.meta": "{key} · {bpm} bpm · {bars} bars ({total}) · {clock} · {events} events · seed {seed}",
+  "generate.row.untitled": "untitled",
   "generate.row.open": "Open in studio",
   "generate.lane.head": "the render lane — {count} take{s}",
   "generate.lane.empty":
@@ -298,7 +310,9 @@ export const LABEL_MANIFEST = {
   "generate.lane.rendering": "rendering · {phase} · {percent}%",
   "generate.lane.composed": "composed — the render needs the gateway",
   "generate.lane.failed": "failed · {error}",
+  "generate.lane.jobFailed": "the job failed without a message",
   "generate.lane.timeout": "the render kept silent past the poll window",
+  "generate.lane.walkFailed": "the walk failed",
   "generate.render.meta": "{key} · {bpm} bpm · {bars} bars · {clock} · {kb} kB · salt {salt} · {voice}",
   "generate.render.canonical": "canonical",
   "generate.render.voiced": "with voice",
@@ -344,7 +358,17 @@ export const LABEL_MANIFEST = {
   "ingest.phase.decode": "decode",
   "ingest.phase.decodeDetail": "file → mono pcm",
   "ingest.phase.separate": "separate",
-  "ingest.phase.separateDetail": "hpss → harmonic + percussive stems",
+  "ingest.phase.separateDetail": "demix → vocals + drums + bass + other stems",
+  // the four-way demix lane (the stream separation hub the owner's order
+  // seats): the labels the four stem cards and the audition rows read
+  "ingest.demix.eyebrow": "the four-way separation",
+  "ingest.demix.hint": "the wiener masks conserve the mix — the four stems sum back to the drop",
+  "ingest.demix.vocals": "vocals",
+  "ingest.demix.drums": "drums",
+  "ingest.demix.bass": "bass",
+  "ingest.demix.other": "other",
+  "ingest.demix.auditionHint":
+    "one bus lane — solo a stem, the others ride muted; the four sum conserves the mix",
   "ingest.phase.analyze": "analyze",
   "ingest.phase.analyzeDetail": "rhythm, key, bands, loudness",
   "ingest.phase.segment": "segment",
@@ -353,6 +377,7 @@ export const LABEL_MANIFEST = {
   "ingest.phase.readyDetail": "the document is complete",
   "ingest.phase.error": "failed",
   "ingest.phase.errorDetail": "the file did not survive the bench",
+  "ingest.phase.walkFailed": "the walk failed",
   "ingest.eyebrow": "debonair · ingest",
   "ingest.doc.eyebrow": "the document",
   "ingest.doc.meta": "· {clock} · {khz} kHz · schema {schema}",
@@ -369,6 +394,7 @@ export const LABEL_MANIFEST = {
   "ingest.saved.db": "in the library",
   "ingest.saved.offline": "offline mirror",
   "ingest.json.truncated": "… {size} kB total — copy or download for the whole document",
+  "ingest.json.downloadName": "ingest",
   "ingest.shelf.eyebrow": "the reference shelf",
   "ingest.shelf.title": "Ingested documents",
   "ingest.shelf.empty": "The shelf is empty — ingest the first real track above.",
@@ -406,11 +432,17 @@ export const LABEL_MANIFEST = {
   "ingest.lane.deviceHint": "the drop posts the gateway walk by default — the key opts the pipeline into this browser",
   "ingest.lane.deviceAria": "Toggle the run-on-device lane",
   "ingest.toast.laneRefused": "the gateway lane refused: {message}",
+  "ingest.toast.noDocumentId": "the job landed done without a document id",
   "ingest.toast.jobFailed": "the walk failed: {message}",
   "ingest.toast.serverLanded": "the server walked {name} into the library — {frames} frames",
   "ingest.toast.dropRefused": "the drop refused: {message}",
   "ingest.shelf.iaLine":
     "the system ia lane posts the same route with the service identity — the reference library grows without a human",
+  // the bench summary of the detailed engine wave (the composite ingest
+  // surface): the document line the engine's own header answers and the
+  // honest refusal note the bench surfaces
+  "ingest.doc.summary": "{bpm} bpm · {key} · {lufs} LUFS · {frames} vector frames · {stems} stems",
+  "ingest.bench.refused": "the bench refused this file — {message}",
   // the intro page anchor (the akash-floor splash)
   "intro.aria": "debonair is opening",
   "intro.name": "debonair",
@@ -442,6 +474,10 @@ export const LABEL_MANIFEST = {
   "library.toast.dropped": "{name} left the shelf",
   "library.samples.aria": "Sample rows",
   "library.samples.head": "site samples — served content rows",
+  "library.samples.empty": "The sample bank answered empty — the site db carries no library rows yet.",
+  "library.samples.offlineTitle": "The catalog seam is silent",
+  "library.samples.offlineLine": "The sample rows ride the site db over the catalog lane — it did not answer this time.",
+  "library.samples.retry": "Retry the read",
   "library.formats.title": "Formats",
   "library.formats.lead":
     "Takes carry the engine mastering spec — 48 kHz WAV with −1 dBTP true peak and per-platform loudness targets (Spotify −14 / Apple −16 / Beatport −9 LUFS). Stems and MIDI bounce per take ride the export wave of the ",
@@ -482,6 +518,17 @@ export const LABEL_MANIFEST = {
   "settings.toast.motionOff": "Motion restored for this session",
   "settings.toast.cleaned": "URL cleaned — no hash, no trackers",
   "settings.toast.saved": "Preferences saved locally",
+  // the about ledger of the detailed engine wave (the composite settings
+  // surface): the version row reads the canonical version module the
+  // release sync stamps (never a hand-synced literal)
+  "settings.about.head": "About",
+  "settings.about.version": "version",
+  "settings.about.engine": "engine",
+  "settings.about.engineValue": "kathesis — the audio engine of the family",
+  "settings.about.storage": "storage",
+  "settings.about.storageValue": "session only — nothing writes to this machine",
+  "settings.about.license": "license",
+  "settings.about.domain": "domain",
   // the onboarding page anchor (the first-run frames)
   "onboarding.aria": "debonair first run",
   "onboarding.title": "welcome to debonair",
@@ -506,7 +553,7 @@ export type LabelKey = keyof typeof LABEL_MANIFEST & string;
 
 /** the store mechanism rides the vault factory (the storage law of the
  * family: the vault owns the store, the app owns the manifest — the
- * mechanism is imported, never duplicated). the cache key keeps the browser mirror the wingets already read. */
+ * mechanism is imported, never duplicated). the cache key keeps the browser mirror the widgets already read. */
 const store = createLabelStore({
   manifest: LABEL_MANIFEST,
   revision: LABEL_REVISION,

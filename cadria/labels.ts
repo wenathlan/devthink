@@ -1,8 +1,8 @@
 /**
  * labels.ts — the copy law of cadria: every interface string lives in the
- * label store, the wingets read through this typed accessor, and a
+ * label store, the widgets read through this typed accessor, and a
  * hardcoded string inside a widget is a defect. the manifest below is the
- * english source of truth extracted from the real strings of the Sol wingets
+ * english source of truth extracted from the real strings of the Sol widgets
  * and the page anchors; the seed ingests it into the labels store (the site
  * db through db.ts on the server, the browser rows cache in the visitor
  * machine) and the seed never overwrites a translated row.
@@ -21,7 +21,7 @@ export const LABEL_REVISION = 4;
 
 /** the english manifest: the page.widget.key path answers the surface text. */
 export const labelManifest = {
-  // the root entry (the error boundary of App.tsx)
+  // the root entry (the error boundary of app.tsx)
   "app.boot.failed": "cadria could not render this page frame.",
   "app.boot.reload": "reload the page",
   // the construction face (the in-construction pass of every platform
@@ -412,6 +412,47 @@ export const labelManifest = {
   "studio.visualize.resetTip": "the camera back at the framed start",
   "studio.visualize.png": "download .png",
   "studio.visualize.pngTip": "viewport screenshot — the same frame the canvas shows",
+  // the studio pipeline bench (the 24-stage transcode walk over the gateway lane)
+  "studio.pipeline.paneAria": "transcode pipeline bench",
+  "studio.pipeline.head": "transcode pipeline",
+  "studio.pipeline.lede":
+    "the 24-stage walk of the transcode engine, live over the gateway's node lane — the catalog, the probe, the plan and the stage records the engine itself answers, never a hardcoded row.",
+  "studio.pipeline.readingSr": "reading the engine's own tables…",
+  "studio.pipeline.offlineTitle": "the gateway is offline",
+  "studio.pipeline.offlineLine": "the pipeline walk needs the node lane — retry once the gateway answers.",
+  "studio.pipeline.retry": "retry the catalog",
+  "studio.pipeline.input": "input path",
+  "studio.pipeline.inputAria": "the input path the probe derives from",
+  "studio.pipeline.mode": "mode",
+  "studio.pipeline.modeAria": "the transcode mode of the walk",
+  "studio.pipeline.codec": "video codec",
+  "studio.pipeline.codecAria": "the output video codec",
+  "studio.pipeline.run": "run the pipeline",
+  "studio.pipeline.running": "walking the stages…",
+  "studio.pipeline.refused": "the run refused the request: {message}",
+  "studio.pipeline.versions": "ffmpeg {ffmpeg} · nvenc sdk {nvenc} · cuda {cuda} · {stages} stages · {modes} modes",
+  "studio.pipeline.probeHead": "probe",
+  "studio.pipeline.probeVideo": "{codec} · {w}×{h} · {fps} fps · {depth}-bit{hdr}{interlaced}",
+  "studio.pipeline.probeVideoHdr": " · hdr",
+  "studio.pipeline.probeVideoInterlaced": " · interlaced",
+  "studio.pipeline.probeAudio": "{codec} · {rate} hz · {ch} ch",
+  "studio.pipeline.probeDuration": "{s} s",
+  "studio.pipeline.probeWorkingSet": "working set ~{mb} mb",
+  "studio.pipeline.planHead": "plan",
+  "studio.pipeline.planRow": "{id} · {w}×{h} · {fps} fps · {codec} · {container} · ~{mb} mb",
+  "studio.pipeline.planTotal": "total estimate",
+  "studio.pipeline.summary": "{n} stages · {skipped} skipped · {frames} passage frames",
+  "studio.pipeline.encoderHead": "encoder",
+  "studio.pipeline.encoderRow": "{vendor} · preset {preset} · up to {instances} instances",
+  "studio.pipeline.success": "the walk succeeded",
+  "studio.pipeline.failed": "the walk failed at {stage}: {error}",
+  "studio.pipeline.stagesHead": "stages · {n} of {total}",
+  "studio.pipeline.stageGpu": "gpu",
+  "studio.pipeline.stageSkipped": "skipped",
+  "studio.pipeline.stageDone": "done",
+  "studio.pipeline.stageFailed": "failed",
+  "studio.pipeline.ffmpegHead": "ffmpeg argv preview",
+  "studio.pipeline.ffmpegLine": "the argv the gpu stages really synthesize:",
   // the gallery (the render wall)
   "gallery.eyebrow": "cadria · gallery",
   "gallery.title": "the render wall",
@@ -562,7 +603,7 @@ export type LabelKey = keyof typeof labelManifest & string;
 
 /** the store mechanism rides the vault factory (the storage law of the
  * family: the vault owns the store, the app owns the manifest — the
- * mechanism is imported, never duplicated). the cache key keeps the browser mirror the wingets already read. */
+ * mechanism is imported, never duplicated). the cache key keeps the browser mirror the widgets already read. */
 const store = createLabelStore({
   manifest: labelManifest,
   revision: LABEL_REVISION,

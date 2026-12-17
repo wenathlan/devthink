@@ -8,7 +8,7 @@ import { defineConfig } from "vite";
 function pagesBasePath(value: string | undefined): string {
   const candidate = value?.trim() || "/";
   if (candidate === "." || candidate === "./") return "./";
-  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+|\/+$/g, "")}/`;
+  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+/, "").replace(/\/+$/, "")}/`;
 }
 
 export default defineConfig({
@@ -16,6 +16,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      /** the workload law bridge: the sandbox seat reads the owner's lane seating through the published specifier ("@wenathlan/saddle/workloadlaw") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/saddle/workloadlaw": path.resolve(import.meta.dirname, "../saddle/workloadlaw.ts"),
+
       /** the label store bridge of the ownership law: the app's copy
        * mechanism rides the vault factory through the published library
        * specifier ("@wenathlan/vault/labelstore"), and this bridge resolves
@@ -45,11 +48,28 @@ export default defineConfig({
     outDir: path.resolve(import.meta.dirname, "."),
     emptyOutDir: false,
     assetsDir: "",
+    /* the node seats the staged family graph reaches but the browser never
+     * loads: the devthink serve stack the personalstore security seam drags
+     * into every family site container resolves its @wenathlan/getry bare
+     * imports nowhere inside the staged tree (the sibling copy law stages
+     * sources only, never installs), and the saddle modality seat carries
+     * the babel and libsql lanes the same way — the bare imports stay external the same
+     * law the cadria external block pins, the browser chunks never call
+     * them, the node lanes resolve them from their own install. */
+    rolldownOptions: {
+      external: [/better-sqlite3/, /@hono\/node-server/, /@wenathlan\/getry\//, /@babel\/core/, /@libsql\/client/],
+    },
   },
-  /** the theme (sol/) and the root logics (checkoutlinks, posts, adsconfig) share one app root, so the dev server allows the app root. */
+  /** the theme (sol/) and the root logics (checkoutlinks, posts, adsconfig) share
+   * one app root, so the dev server allows the app root — and the familyurl door
+   * law (the x10 collapse wave) rides the devthink root beside it: the root
+   * familyurl.ts seat re-exports the family resolver from
+   * ../devthink/familyurl.ts (the same sibling-crossing grammar routerbase.ts
+   * already rides), so the dev server may serve the owner seat the theme graph
+   * reaches. */
   server: {
     fs: {
-      allow: [import.meta.dirname, path.resolve(import.meta.dirname, "../vault")],
+      allow: [import.meta.dirname, path.resolve(import.meta.dirname, "../vault"), path.resolve(import.meta.dirname, "../devthink")],
     },
     host: true,
     strictPort: false,

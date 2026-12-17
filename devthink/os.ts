@@ -220,7 +220,7 @@ export const APPS: AppMeta[] = [
     domain: "getry.devthink.pro",
     slug: "getry",
     role: "the ai gateway of the os",
-    accent: "#8b5cf6",
+    accent: "#4cc2ff",
     tag: "ai, routes",
     target: "os",
     desc: "The family registry: five provider gateways (v1 zai, v2 babel, v3 nvidia, v4 opencode+kilo, v5 openrouter) serving 35 OpenAI-compatible routes with the 7-level thinking system and key rotation.",
@@ -1024,6 +1024,10 @@ const seedOsStrings: OsStringRow[] = [
   { id: "explorer.address.aria", text: "Address" },
   { id: "explorer.search.placeholder", text: "Search" },
   { id: "explorer.search.aria", text: "Search this folder" },
+  { id: "explorer.items.caption", text: "The items of this folder" },
+  { id: "explorer.col.name", text: "Name" },
+  { id: "explorer.col.type", text: "Type" },
+  { id: "explorer.col.details", text: "Details" },
   { id: "explorer.commands.aria", text: "Explorer commands" },
   { id: "explorer.new", text: "New" },
   { id: "explorer.sort", text: "Sort" },
@@ -1848,7 +1852,7 @@ export const seedOsGatewayStructure = `devthink/
   gatewayviewconfig.ts      # the shipped v1–v5 definitions (data only)
   gatewayviewdefinition.ts  # the view-side structural contract
   sol/                      # the design room of the whole project
-    App.tsx                 # the workbench entry — one router, one mount
+    app.tsx                 # the workbench entry — one router, one mount
     gatewayview/            # this console — the embedded gateway face
       gatewayview.tsx       # this page (self-contained, no main.tsx)
     schema.prisma           # the database schema

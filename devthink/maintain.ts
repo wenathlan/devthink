@@ -75,7 +75,7 @@ const declaredbun = floorof(rootmanifest.engines?.bun);
 const declaredrootpm = floorof(rootmanifest.engines?.pnpm);
 const pnpmpin =
   /pnpm\/action-setup@.*\s*?\r?\n(?:.*\r?\n){0,3}?.*version: (\d+\.\d+\.\d+)/.exec(
-    await readFile(join(repoRoot, ".github/workflows/verify.yml"), "utf8"),
+    await readFile(join(repoRoot, ".github/workflows/ci.yml"), "utf8"),
   )?.[1] ?? "11.22.0";
 const declaredpnpm = pnpmpin.split(".")[0];
 if (!declarednode || !declarednpm || !declaredbun || !declaredrootpm)
@@ -108,16 +108,37 @@ const next = {
    render bug the container image gate caught: the pnpm and bun entries re-read the disk state the
    node entry had already retired, so the file kept the stale baseline the render never composed). */
 const nodepin = next.engines.node.match(/^>=(\d+\.\d+\.\d+)/)[1];
+/* the NODE_IMAGE digest (the 5dbe3ec1 restamp law closed on the arg pin): the
+   Dockerfile arg carries the manifest-list digest of the pinned bookworm-slim
+   image, so the render restamps the version and the digest together — the
+   registry answer the imagedigests module fetches for the literal FROM lines,
+   fetched here for the arg pin the containerpack and runtime gates read
+   against the .nvmrc baseline. */
+const nodedigest = await (async () => {
+  const auth = await fetch(
+    "https://auth.docker.io/token?service=registry.docker.io&scope=repository:library/node:pull",
+  ).then((response) =>
+    response.ok
+      ? (response.json() as Promise<{ token?: string }>)
+      : Promise.reject(new Error("The docker registry auth did not answer.")),
+  );
+  const response = await fetch(`https://registry-1.docker.io/v2/library/node/manifests/${nodepin}-bookworm-slim`, {
+    headers: {
+      Authorization: `Bearer ${auth.token}`,
+      Accept: "application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.list.v2+json",
+    },
+  });
+  const digest = response.headers.get("docker-content-digest") ?? "";
+  if (!/^sha256:[0-9a-f]{64}$/.test(digest))
+    throw new Error("The node image registry did not answer a manifest digest for the pinned bookworm-slim tag.");
+  return digest;
+})();
 const pnmpattern = /(pnpm\/action-setup@.*\s*?\r?\n(?:.*\r?\n){0,3}?.*version: )\d+\.\d+\.\d+/;
 const bunpattern = /bun-version: \d+\.\d+\.\d+/g;
 const workflowpins: [string, [RegExp, string][]][] = [
-  [
-    join(repoRoot, ".github/workflows/verify.yml"),
-    [
-      [pnmpattern, `$1${pnpmnext}`],
-      [bunpattern, `bun-version: ${bunnext}`],
-    ],
-  ],
+  /* the consolidation pass: the verify and workflowlint lanes ride the merged
+     ci.yml entry below (the pins the retired files carried answer the superset
+     the merged file stamps) */
   [
     join(repoRoot, ".github/workflows/ci.yml"),
     [
@@ -126,11 +147,15 @@ const workflowpins: [string, [RegExp, string][]][] = [
       [bunpattern, `bun-version: ${bunnext}`],
     ],
   ],
+  /* the consolidation pass: the pages, family-desktop and family-mobile lanes
+     ride the merged containers.yml seat (the pnpm+node+bun superset covers
+     the pages/family/shed-job pins the three retired files carried) */
   [
-    join(repoRoot, ".github/workflows/pages.yml"),
+    join(repoRoot, ".github/workflows/containers.yml"),
     [
       [pnmpattern, `$1${pnpmnext}`],
       [/node-version: \d+\.\d+\.\d+/g, `node-version: ${nodepin}`],
+      [bunpattern, `bun-version: ${bunnext}`],
     ],
   ],
   [
@@ -147,14 +172,6 @@ const workflowpins: [string, [RegExp, string][]][] = [
      node pin every other lane answers (the bun and pnpm pins of those
      lanes stay deliberate: each leg installs against the lockfile its
      package manager generated, so the ladder walks the node pin alone) */
-  [
-    join(repoRoot, ".github/workflows/family-desktop.yml"),
-    [[/node-version: \d+\.\d+\.\d+/g, `node-version: ${nodepin}`]],
-  ],
-  [
-    join(repoRoot, ".github/workflows/family-mobile.yml"),
-    [[/node-version: \d+\.\d+\.\d+/g, `node-version: ${nodepin}`]],
-  ],
   /* the 2.0.16 grouping pass: every post-release lane (the registry publishes, the platform artifacts and the sums umbrella) rides the merged publish.yml - the pins sync the one file */
   [
     join(repoRoot, ".github/workflows/publish.yml"),
@@ -171,23 +188,23 @@ const workflowpins: [string, [RegExp, string][]][] = [
    era carried retires. the .nvmrc walks the same node pin beside it. */
 const edits = [
   [".nvmrc", `${nodepin}\n`],
-  /* the 2.0.128 node standardization wave: the family envelopes and the
-     monorepo root answer the one node declaration the ladder pins — the
-     engines floors walk with the os engines (the bounded form, one version
-     family wide) and the member .nvmrc files carry the same pin the os
-     .nvmrc carries, so no application of the repository ever answers a
-     node the os retired. The engines walk replaces the first node key of
-     each envelope (the engines block sits before every other node
-     occurrence in every manifest of the family). */
-  ...(await Promise.all(
-    ["argan", "cadria", "debonair", "stealthhead", "forge", "foundry", "vault", "getry", "saddle", "cobaia"].map(
-      async (app) => {
-        const file = join(repoRoot, app, "package.json");
-        return [file, (await readFile(file, "utf8")).replace(/"node": "[^"]+"/, `"node": "${next.engines.node}"`)];
-      },
-    ),
-  )),
-  ...["argan", "cadria", "debonair", "stealthhead", "forge", "foundry", "vault", "getry", "saddle"].map((app) => [
+  /* the 2.0.128 node standardization wave: the member .nvmrc files carry the
+     same pin the os .nvmrc carries, so no application of the repository ever
+     answers a node the os retired. The engines walk the family envelopes once
+     carried retired with the PR5 engines law (the eleven member manifests own
+     no engines block — the root envelope the law owns answers the floors one
+     hop up), and the first-node replace the walk rode proved destructive the
+     day the vault node faces landed (the exports conditions `"node": "./build/<face>.js"`
+     are the first node keys of the member manifests, so the walk rewrote the
+     runtime face the nodeface law pins into a version range and reddened the
+     gate with its own render). The member manifests stay untouched: the root
+     walk below owns the engines floors alone. */
+  /* the twelfth-module closure (the 2026-12-01 parity cure): cobaia and
+     pulse carry .nvmrc seats the render list never walked — the parity
+     gate reddened the day the node floor answered 26.14.0 for ten of the
+     family while the two stragglers kept the retired pin. every member
+     walks the same pin the os .nvmrc carries. */
+  ...["argan", "cadria", "cobaia", "debonair", "stealthhead", "forge", "foundry", "pulse", "vault", "getry", "saddle"].map((app) => [
     join(repoRoot, app, ".nvmrc"),
     `${nodepin}\n`,
   ]),
@@ -228,10 +245,15 @@ const edits = [
     "Dockerfile",
     (await readFile("Dockerfile", "utf8"))
       .replace(/FROM node:\d+(?:\.\d+){0,2}-bookworm-slim/, `FROM node:${nodepin}-bookworm-slim`)
-      /* the merged Dockerfile pins the baseline through the NODE_IMAGE arg the stages share */
+      /* the merged Dockerfile pins the baseline through the NODE_IMAGE arg the
+         stages share — the arg carries the manifest-list digest the 5dbe3ec1
+         restamp pinned, so the render walks the version and the digest
+         together (the bare-form grammar the render carried was a silent no-op
+         the day the digest landed: the pin stayed behind while the .nvmrc
+         walked and the containerpack gate reddened on the split) */
       .replace(
-        /ARG NODE_IMAGE="node:\d+(?:\.\d+){0,2}-bookworm-slim"/,
-        `ARG NODE_IMAGE="node:${nodepin}-bookworm-slim"`,
+        /ARG NODE_IMAGE="node:\d+(?:\.\d+){0,2}-bookworm-slim(?:@sha256:[0-9a-f]{64})?"/,
+        `ARG NODE_IMAGE="node:${nodepin}-bookworm-slim@${nodedigest}"`,
       )
       /* the runtime version arg walks with the same pin: the nodefetch stage
          extracts the tarball of the exact baseline the .nvmrc carries, and the

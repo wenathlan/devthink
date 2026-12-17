@@ -8,31 +8,141 @@
 
 import type { gatewaydefinition, modeldef, thinkinglevel } from "./types.ts";
 import { listlevels, providerchain, type thinkingproviderrow } from "@wenathlan/getry/thinking";
+import { smartpool, sortids } from "./intelligence.ts";
 
 /**
  * gateway.ts — the gateway versions domain of getry (root layer).
  *
- * the five provider gateways the app serves (v1 through v5), the seven
- * OpenAI-compatible route kinds each one answers, and the canonical
- * parser pattern the streaming routes follow. the rows below are the
- * in-memory catalog of the route map: the self-hosted gateway answers
- * the real traffic over HTTPS, the static build falls back to this
- * catalog without ever touching the visitor machine.
+ * the five provider gateways the app serves (v1 through v5), the fourteen
+ * OpenAI-compatible route kinds each one answers (the seven chat core
+ * kinds plus the seven media lanes), and the canonical parser pattern the
+ * streaming routes follow. the rows below are the in-memory catalog of
+ * the route map: the self-hosted gateway answers the real traffic over
+ * HTTPS, the static build falls back to this catalog without ever
+ * touching the visitor machine.
  */
 
-/** the seven OpenAI-compatible route kinds every gateway version carries. */
+/** the fourteen OpenAI-compatible route kinds every gateway version
+ * carries — the seven chat core kinds plus the seven media lanes (images
+ * generations edits understanding, audio speech transcriptions
+ * understanding, videos generations) the studio surface rides. */
 export const GATEWAYROUTES = [
+  "audio/speech",
+  "audio/transcriptions",
+  "audio/understanding",
   "chat/completions",
   "completions",
   "embeddings",
+  "images/edits",
+  "images/generations",
+  "images/understanding",
   "keys",
   "messages",
   "models",
   "responses",
+  "videos/generations",
 ] as const;
 
 /** one route kind of the gateway surface. */
 export type GatewayRoute = (typeof GATEWAYROUTES)[number];
+
+/** one image model row of the media catalog. */
+export type mediaimagemodel = {
+  id: string;
+  sizes: string[];
+  modality: string;
+};
+
+/** one video model row of the media catalog. */
+export type mediavideomodel = {
+  id: string;
+  modality: string;
+  sizes: string[];
+  fps: number[];
+  durations: number[];
+  with_audio: boolean;
+};
+
+/** one audio model row of the media catalog. */
+export type mediaaudiomodel = {
+  id: string;
+  modality: string;
+  voices?: string[];
+  formats?: string[];
+  inputs?: string[];
+  maxinputchars?: number;
+};
+
+/** the media lane catalog of the zai sdk transport — the image audio and
+ * video families the seven media route kinds serve, the ids and parameter
+ * vocabularies exactly as the upstream sdk speaks them (ported from the
+ * devthink gateway v1 media lanes: cogview cogvideox glm-tts glm-asr).
+ * only the zai sdk transport carries these lanes — a fetch version
+ * answers the honest 503, never a pretend media catalog. */
+export type gatewaymediacatalog = {
+  imagemodels: mediaimagemodel[];
+  videomodels: mediavideomodel[];
+  audiomodels: mediaaudiomodel[];
+  visionmodels: string[];
+  imagesizes: string[];
+  ttsvoices: string[];
+  openaivoices: Record<string, string>;
+  ttsformats: string[];
+};
+
+/** the media lane catalog — the one owner of the media vocabularies the
+ * engine media handlers validate against and the models discovery
+ * metadata serves. */
+export const GATEWAYMEDIA: gatewaymediacatalog = {
+  imagemodels: [
+    {
+      id: "cogview-4",
+      sizes: ["1024x1024", "768x1344", "864x1152", "1344x768", "1152x864", "1440x720", "720x1440"],
+      modality: "text-to-image",
+    },
+    {
+      id: "cogview-4-plus",
+      sizes: ["1024x1024", "768x1344", "864x1152", "1344x768", "1152x864", "1440x720", "720x1440"],
+      modality: "text-to-image",
+    },
+  ],
+  videomodels: [
+    {
+      id: "cogvideox",
+      modality: "text-to-video / image-to-video",
+      sizes: ["720x480", "1024x576", "1920x1080"],
+      fps: [30, 60],
+      durations: [5, 10],
+      with_audio: true,
+    },
+  ],
+  audiomodels: [
+    {
+      id: "glm-tts",
+      modality: "text-to-speech",
+      voices: ["tongtong", "chuichui", "xiaochen", "jam", "kazi", "douji", "luodo"],
+      formats: ["wav", "pcm", "mp3"],
+      maxinputchars: 1024,
+    },
+    { id: "glm-asr", modality: "speech-to-text", inputs: ["file", "file_base64"] },
+  ],
+  visionmodels: ["glm-5v", "glm-5.3-flash"],
+  imagesizes: ["1024x1024", "768x1344", "864x1152", "1344x768", "1152x864", "1440x720", "720x1440"],
+  ttsvoices: ["tongtong", "chuichui", "xiaochen", "jam", "kazi", "douji", "luodo"],
+  openaivoices: {
+    alloy: "tongtong",
+    echo: "jam",
+    fable: "xiaochen",
+    onyx: "kazi",
+    nova: "chuichui",
+    shimmer: "douji",
+    coral: "luodo",
+    ballad: "tongtong",
+    sage: "xiaochen",
+    verse: "jam",
+  },
+  ttsformats: ["wav", "pcm", "mp3"],
+};
 
 /** the lifecycle badge a gateway version carries. */
 export type GatewayBadge = "live" | "paused";
@@ -74,7 +184,7 @@ export const GATEWAYVERSIONS: GatewayVersion[] = [
     provider: "nvidia nim",
     pattern: "rebuild per family reasoning control pure byte passthrough",
     badge: "live",
-    models: "17 chat models kimi-k3 deepseek-v4 nemotron-3 muse-glimmer laguna gpt-oss gemma-4 mistral llama-3.2",
+    models: "16 chat models plus the devthink meta kimi-k3 deepseek-v4 nemotron-3 muse-glimmer laguna gpt-oss gemma-4 mistral llama-3.2",
     routes: [...GATEWAYROUTES],
     note: "22 keys round robin devthink meta model rotates every 6 messages",
   },
@@ -210,9 +320,9 @@ export const gatewayConfig: gatewaydefinition = {
         { id: "glm-5.3-air", context: 128000, maxoutput: 16384, reasoning: true, family: "glm", free: true },
         { id: "glm-5.2", context: 200000, maxoutput: 32768, reasoning: true, family: "glm" },
         { id: "glm-5.1", context: 128000, maxoutput: 32768, reasoning: true, family: "glm" },
-        { id: "glm-5", context: 128000, maxoutput: 32768, reasoning: true, family: "glm" },
+        { id: "glm-5", context: 131072, maxoutput: 32768, reasoning: true, family: "glm" },
         { id: "glm-5v", context: 128000, maxoutput: 16384, reasoning: false, vision: true, family: "glm" },
-        { id: "glm-5-turbo", context: 128000, maxoutput: 16384, reasoning: false, family: "glm", free: true },
+        { id: "glm-5-turbo", context: 131072, maxoutput: 16384, reasoning: false, family: "glm", free: true },
         { id: "glm-4-plus", context: 128000, maxoutput: 16384, reasoning: false, family: "glm" },
         { id: "glm-4-flash", context: 128000, maxoutput: 8192, reasoning: false, family: "glm", free: true },
       ],
@@ -270,8 +380,10 @@ export const gatewayConfig: gatewaydefinition = {
  *   thinking — two-calls pattern and budgets
  *
  * create as many versions as you want — v1 through v9 and beyond
- * each version gets all 7 routes generated automatically:
+ * each version gets all 14 routes generated automatically:
  *   chat/completions completions messages responses embeddings keys models
+ *   images/generations images/edits images/understanding audio/speech
+ *   audio/transcriptions audio/understanding videos/generations
  *
  * the engine config loader (gateway-configloader.ts) probes the standard
  * sol/config.mjs|ts|js locations of the working directory for the definition
@@ -336,6 +448,24 @@ export const gatewayViewConfig: gatewaydefinition = {
           rank: { score: 55, tier: 1 },
         },
         {
+          id: "glm-5.3-fast",
+          context: 1048576,
+          maxoutput: 65536,
+          vision: false,
+          reasoning: true,
+          free: false,
+          rank: { score: 54, tier: 1 },
+        },
+        {
+          id: "glm-5.3-air",
+          context: 1048576,
+          maxoutput: 16384,
+          vision: false,
+          reasoning: true,
+          free: true,
+          rank: { score: 36, tier: 2 },
+        },
+        {
           id: "glm-5.2",
           context: 1048576,
           maxoutput: 131072,
@@ -352,6 +482,24 @@ export const gatewayViewConfig: gatewaydefinition = {
           reasoning: true,
           free: true,
           rank: { score: 40, tier: 2 },
+        },
+        {
+          id: "glm-5",
+          context: 131072,
+          maxoutput: 32768,
+          vision: false,
+          reasoning: true,
+          free: true,
+          rank: { score: 39, tier: 2 },
+        },
+        {
+          id: "glm-5-turbo",
+          context: 131072,
+          maxoutput: 16384,
+          vision: false,
+          reasoning: true,
+          free: true,
+          rank: { score: 38.5, tier: 2 },
         },
         {
           id: "glm-5v",
@@ -1304,3 +1452,58 @@ export const gatewayViewConfig: gatewaydefinition = {
  * the logicfold3 fold converted it to the named gatewayViewConfig seat
  * above, the default retired with the variant file.) */
 
+/* ──────────────────────────────────────────────────────────────────── */
+/* The smart-first stamp — the intelligence law of the devthink meta. */
+/* ──────────────────────────────────────────────────────────────────── */
+/**
+ * the smart-first rotation stamp (the gateway port law, 2.0.184): every
+ * devthink meta rotation pool is recomputed as the top
+ * {@link smartpoolsize} smartest backends of its own catalog — ranked by
+ * the Artificial Analysis intelligence index v5.0.1 (see
+ * ./intelligence.ts, section 7) — so the meta-model always calls the
+ * smartest backends first, rotates every 6 messages in that same smart
+ * order, and every error-code fallback (429/503/529/…) walks the pool
+ * the same way: always the next smartest seat, never a random or
+ * hardcoded pick. the stamp derives the pools from the declared catalogs
+ * (never a second literal copy of the ids), and lifts the rotation
+ * ceilings so a failing ladder can walk its whole pool.
+ */
+function stampsmartpools(config: gatewaydefinition): void {
+  for (const version of Object.values(config.versions)) {
+    if (version.id === "v2") continue; /* the paused lane keeps its honest stillness */
+    const ids = version.models.map((model) => model.id);
+    const pool = smartpool(ids);
+    if (pool.length === 0) continue;
+    /* a version the seed never gave a rotation seat (v1 zai) gains one
+     * here: the same every-6-messages walk the siblings answer. */
+    if (!version.rotation) {
+      version.rotation = {
+        mode: "persession",
+        models: pool,
+        everynmessages: 6,
+        maxmodelrotations: pool.length,
+        rotateonstatus: [404, 410, 429, 500, 502, 503, 504, 529],
+        rotateontimeout: true,
+        staggernewsessions: false,
+        sessionstore: "memory",
+      };
+      continue;
+    }
+    version.rotation.models = pool;
+    version.rotation.maxmodelrotations = pool.length;
+    /* the error law: any retryable error code rotates to the next
+     * smartest backend once the retry ladder answers — never a dead
+     * end while a smarter seat still stands. */
+    version.rotation.rotateonstatus = Array.from(
+      new Set([...(version.rotation.rotateonstatus ?? []), 404, 410, 429, 500, 502, 503, 504, 529]),
+    );
+  }
+}
+stampsmartpools(gatewayConfig);
+stampsmartpools(gatewayViewConfig);
+
+/** the smart-first pool of one served version — the ordered walk the engine and the models catalog expose (rotation_pool). */
+export function smartpoolof(config: gatewaydefinition, versionid: string): string[] {
+  const version = config.versions[versionid];
+  return version ? smartpool(version.models.map((model) => model.id)) : [];
+}

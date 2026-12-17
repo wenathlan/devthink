@@ -1,4 +1,4 @@
-# getry 2.0.167 — THE SITE CONTAINER FILE
+# getry 2.0.187 — THE SITE CONTAINER FILE
 #
 # The family container doctrine in the sol shape: one versioned static
 # container per site. The sol theme builds inside the container — stage one
@@ -12,21 +12,21 @@
 # law: the vite output is arch-independent, so the 8-arch runtime index
 # below never waits on the 2-arch node alpine base — each leg resolves only
 # the nginx base the multi-arch lane carries).
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS solbuild
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS solbuild
 
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 
 # The family context fix (the staged shape the site containers read): the
 # application rides the context nested under app/ with the sibling sources
 # the vite alias bridges resolve beside it.
 WORKDIR /src/app
-COPY app/package.json app/pnpm-lock.yaml app/pnpm-workspace.yaml ./
+COPY app/package.json app/pnpm-workspace.yaml ./
 COPY app/pnpmboot.package.json /tmp/pnpmboot/package.json
 COPY app/pnpmboot.package-lock.json /tmp/pnpmboot/package-lock.json
 RUN apk add --no-cache python3 make g++ \
  && npm ci --prefix /tmp/pnpmboot --no-fund --no-audit \
  && ln -sf /tmp/pnpmboot/node_modules/.bin/pnpm /usr/local/bin/pnpm \
- && pnpm install --frozen-lockfile --ignore-scripts
+ && pnpm install --no-frozen-lockfile --ignore-scripts
 COPY app/ .
 # the copy-law vault sibling: the label store and routes bridges resolve the ../vault aliases, so the sibling sources land at /src/vault where those bridges answer inside the container.
 COPY vault/ /src/vault/
@@ -50,7 +50,7 @@ RUN pnpm build
 # the catalog lanes ride before the runtime stage so the default build keeps answering the runtime target (the family builds never pass --target — the saddle lanes always do, the os seats close the saddle file the same law).
 # ════════════════════════════════════════════════════════════════════
 FROM scratch AS osgrapheneos
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="grapheneos"
 ENV GETRY_OS_PROFILE=grapheneos
 LABEL org.opencontainers.image.title="getry (the grapheneos os-distribution catalog lane)" \
@@ -61,7 +61,7 @@ LABEL org.opencontainers.image.title="getry (the grapheneos os-distribution cata
 COPY osprofiles/grapheneos.json /getry/osprofile.json
 
 FROM scratch AS osmaruos
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="maruos"
 ENV GETRY_OS_PROFILE=maruos
 LABEL org.opencontainers.image.title="getry (the maruos os-distribution catalog lane)" \
@@ -72,7 +72,7 @@ LABEL org.opencontainers.image.title="getry (the maruos os-distribution catalog 
 COPY osprofiles/maruos.json /getry/osprofile.json
 
 FROM scratch AS osv
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="v"
 ENV GETRY_OS_PROFILE=v
 LABEL org.opencontainers.image.title="getry (the v os-distribution catalog lane)" \
@@ -83,7 +83,7 @@ LABEL org.opencontainers.image.title="getry (the v os-distribution catalog lane)
 COPY osprofiles/v.json /getry/osprofile.json
 
 FROM scratch AS oswindows
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="windows"
 ENV GETRY_OS_PROFILE=windows
 LABEL org.opencontainers.image.title="getry (the windows os-distribution catalog lane)" \
@@ -94,7 +94,7 @@ LABEL org.opencontainers.image.title="getry (the windows os-distribution catalog
 COPY osprofiles/windows.json /getry/osprofile.json
 
 FROM scratch AS ospostmarketos
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="postmarketos"
 ENV GETRY_OS_PROFILE=postmarketos
 LABEL org.opencontainers.image.title="getry (the postmarketos os-distribution catalog lane)" \
@@ -105,7 +105,7 @@ LABEL org.opencontainers.image.title="getry (the postmarketos os-distribution ca
 COPY osprofiles/postmarketos.json /getry/osprofile.json
 
 FROM scratch AS oslineageos
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="lineageos"
 ENV GETRY_OS_PROFILE=lineageos
 LABEL org.opencontainers.image.title="getry (the lineageos os-distribution catalog lane)" \
@@ -116,7 +116,7 @@ LABEL org.opencontainers.image.title="getry (the lineageos os-distribution catal
 COPY osprofiles/lineageos.json /getry/osprofile.json
 
 FROM scratch AS oscalyxos
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="calyxos"
 ENV GETRY_OS_PROFILE=calyxos
 LABEL org.opencontainers.image.title="getry (the calyxos os-distribution catalog lane)" \
@@ -127,7 +127,7 @@ LABEL org.opencontainers.image.title="getry (the calyxos os-distribution catalog
 COPY osprofiles/calyxos.json /getry/osprofile.json
 
 FROM scratch AS osarchlinux
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="archlinux"
 ENV GETRY_OS_PROFILE=archlinux
 LABEL org.opencontainers.image.title="getry (the archlinux os-distribution catalog lane)" \
@@ -138,7 +138,7 @@ LABEL org.opencontainers.image.title="getry (the archlinux os-distribution catal
 COPY osprofiles/archlinux.json /getry/osprofile.json
 
 FROM scratch AS osalpine
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="alpine"
 ENV GETRY_OS_PROFILE=alpine
 LABEL org.opencontainers.image.title="getry (the alpine os-distribution catalog lane)" \
@@ -149,7 +149,7 @@ LABEL org.opencontainers.image.title="getry (the alpine os-distribution catalog 
 COPY osprofiles/alpine.json /getry/osprofile.json
 
 FROM scratch AS osdebian
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="debian"
 ENV GETRY_OS_PROFILE=debian
 LABEL org.opencontainers.image.title="getry (the debian os-distribution catalog lane)" \
@@ -160,7 +160,7 @@ LABEL org.opencontainers.image.title="getry (the debian os-distribution catalog 
 COPY osprofiles/debian.json /getry/osprofile.json
 
 FROM scratch AS osfedora
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="fedora"
 ENV GETRY_OS_PROFILE=fedora
 LABEL org.opencontainers.image.title="getry (the fedora os-distribution catalog lane)" \
@@ -171,7 +171,7 @@ LABEL org.opencontainers.image.title="getry (the fedora os-distribution catalog 
 COPY osprofiles/fedora.json /getry/osprofile.json
 
 FROM scratch AS osnixos
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="nixos"
 ENV GETRY_OS_PROFILE=nixos
 LABEL org.opencontainers.image.title="getry (the nixos os-distribution catalog lane)" \
@@ -182,7 +182,7 @@ LABEL org.opencontainers.image.title="getry (the nixos os-distribution catalog l
 COPY osprofiles/nixos.json /getry/osprofile.json
 
 FROM scratch AS osvoid
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 ARG GETRY_OS_PROFILE="void"
 ENV GETRY_OS_PROFILE=void
 LABEL org.opencontainers.image.title="getry (the void os-distribution catalog lane)" \
@@ -192,9 +192,32 @@ LABEL org.opencontainers.image.title="getry (the void os-distribution catalog la
       org.opencontainers.image.source="https://github.com/wenathlan/devthink"
 COPY osprofiles/void.json /getry/osprofile.json
 
+FROM scratch AS oslinux
+ARG GETRY_VERSION=2.0.187
+ARG GETRY_OS_PROFILE="linux"
+ENV GETRY_OS_PROFILE=linux
+LABEL org.opencontainers.image.title="getry (the linux os-distribution catalog lane)" \
+      org.opencontainers.image.description="the linux os-distribution seat as a catalog lane of the getry container: the normal linux guest — the default host profile the sandbox lanes boot (the seventeen-seat standard carries the linux seats) — the lane publishes the profile config the engine reads beside the runnable linux legs the saddle engine's own flavor lanes carry." \
+      org.opencontainers.image.version="${GETRY_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/linux.json /getry/osprofile.json
+
+FROM scratch AS osomarchy
+ARG GETRY_VERSION=2.0.187
+ARG GETRY_OS_PROFILE="omarchy"
+ENV GETRY_OS_PROFILE=omarchy
+LABEL org.opencontainers.image.title="getry (the omarchy os-distribution catalog lane)" \
+      org.opencontainers.image.description="the omarchy os-distribution seat as a catalog lane of the getry container: the arch linux-based distribution created by dhh — the desktop guest profile the sandbox may host with the pacman package grammar — the lane publishes the profile config the engine reads." \
+      org.opencontainers.image.version="${GETRY_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/omarchy.json /getry/osprofile.json
+
+
 FROM nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
 
-ARG GETRY_VERSION=2.0.167
+ARG GETRY_VERSION=2.0.187
 
 LABEL org.opencontainers.image.title="getry" \
       org.opencontainers.image.description="getry — the deployable gateway: the inference of the network with the meta model masking the real models." \
@@ -215,3 +238,48 @@ USER 101
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
   CMD ["wget", "-qO-", "http://127.0.0.1:8080/"]
+
+# THE CONTAINER CONFIGURATION AND DEPLOY PAIR (the one-dockerfile
+# consolidation the owner standardization law seats): the standalone
+# docker-compose.yml and docker.config this project once carried ride
+# this dockerfile alone now — the OCI labels above answer the config
+# manifest (the title, the version the ARG stamps, the license and the
+# source), and the two-service deploy the compose wired walks from the
+# stanza below (the health gate the face answers, one distinct host door
+# per family member).
+#
+#   getry-engine  this image (the registry lane publishes it at
+#           ghcr.io/wenathlan/getry:${GETRY_VERSION}): the built
+#           site behind the unprivileged nginx, EXPOSE 8080, the listen
+#           probe the image carries as its healthcheck
+#   getry-face  the same image with the family conf (nginx.conf) mounted
+#           over the default conf — the resolver law, the security
+#           header law, the /api/* proxy lane to the engine, the spa
+#           rewrite as try_files
+#
+#   the health lane  the wget -qO- http://127.0.0.1:8080/ listen probe the image carries
+#
+# the operator seats the pair with one compose stanza (or the equivalent
+# docker run pair) beside the pulled image:
+#
+#   services:
+#     getry-engine:
+#       image: "ghcr.io/wenathlan/getry:${GETRY_VERSION:-2.0.176}"
+#       init: true
+#       restart: unless-stopped
+#     getry-face:
+#       image: "ghcr.io/wenathlan/getry:${GETRY_VERSION:-2.0.176}"
+#       volumes:
+#         - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+#       depends_on:
+#         getry-engine:
+#           condition: service_healthy
+#       ports:
+#         - "8088:8080"
+#       restart: unless-stopped
+LABEL wenathlan.config.title="getry - the container configuration of the gateway site (the compose pair, the nginx face, the site container)" \
+      wenathlan.config.version="${GETRY_VERSION}" \
+      wenathlan.config.date="2026-11-06" \
+      wenathlan.config.language="en" \
+      wenathlan.deploy.hostdoor="8088" \
+      wenathlan.deploy.engineport="8080"

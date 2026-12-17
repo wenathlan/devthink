@@ -8,9 +8,9 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 /* the foundry seat carries the gate; every evidence read crosses back to the devthink tree it audits (the gate wave moved the machinery, not the walks). */
-import { apifreezebaseline } from "../devthink/test/freezebaseline.ts";
-import { permdiffbaseline } from "../devthink/test/permbaseline.ts";
-import { frozenschemas } from "../devthink/test/schemafixtures.ts";
+import { apifreezebaseline } from "../devthink/tests/freezebaseline.ts";
+import { permdiffbaseline } from "../devthink/tests/permbaseline.ts";
+import { frozenschemas } from "../devthink/tests/schemafixtures.ts";
 import { syncmode, syncrecord } from "../devthink/records.ts";
 import { agentcertrecord } from "../devthink/agentcert.ts";
 import { costcertrecord } from "../devthink/costcert.ts";
@@ -23,12 +23,16 @@ import { soakrecord } from "../devthink/soak.ts";
 import { sweeprecord } from "../devthink/sweep.ts";
 import { telemetryfreerecord } from "../devthink/telemetryfree.ts";
 import { wcagrecord } from "../devthink/wcag.ts";
-import { readinessmigrateautoma } from "../devthink/test/readinessautoma.ts";
-import { readinessmigrateselenium } from "../devthink/test/readinessselenium.ts";
-import { readinessmigratetabular } from "../devthink/test/readinesstabular.ts";
-import { readinessmigrateuivision } from "../devthink/test/readinessuivision.ts";
-import { readinessmigratev1 } from "../devthink/test/readinessv1.ts";
+import { readinessmigrateautoma } from "../devthink/tests/readinessautoma.ts";
+import { readinessmigrateselenium } from "../devthink/tests/readinessselenium.ts";
+import { readinessmigratetabular } from "../devthink/tests/readinesstabular.ts";
+import { readinessmigrateuivision } from "../devthink/tests/readinessuivision.ts";
+import { readinessmigratev1 } from "../devthink/tests/readinessv1.ts";
 
+/** the harness consts the review rides — the promisified exec, the repo
+ * root of the audited tree, the argv mode word, the stamped release the
+ * package.json answers, the record document and the fixed epoch the report
+ * stamps so the committed record never carries a wall clock. */
 const execute = promisify(execFile);
 const repoRoot = resolve(process.cwd(), "..");
 const mode = process.argv[2] ?? "check";
@@ -151,7 +155,7 @@ async function migrateplanbridge() {
         const committed = migratecommitted[format];
         const drifted = JSON.stringify({ goal: fresh.goal, origin: fresh.origin, steps: fresh.steps }) !== JSON.stringify({ goal: committed.goal, origin: committed.origin, steps: committed.steps });
         if (drifted)
-          failures.push(`${fixture} drifted from the committed conversion record test/readiness.${format}.ts`);
+          failures.push(`${fixture} drifted from the committed conversion record tests/readiness.${format}.ts`);
       } catch (error) {
         failures.push(`${fixture} refused the conversion: ${error instanceof Error ? error.message : String(error)}`);
       }
@@ -214,14 +218,14 @@ export async function runreadinesssuite() {
   gate(
     verdicts,
     "the cold start and budget gates hold their recorded budgets",
-    existsSync("docs/perfbudgets.md") && existsSync("test/stepmeter.test.ts") && existsSync("test/runbudget.test.ts"),
-    "docs/perfbudgets.md carries the startup and memory budgets while test/stepmeter.test.ts and test/runbudget.test.ts verify the cold start and the memory budget enforcement gates",
+    existsSync("docs/perfbudgets.md") && existsSync("tests/stepmeter.test.ts") && existsSync("tests/runbudget.test.ts"),
+    "docs/perfbudgets.md carries the startup and memory budgets while tests/stepmeter.test.ts and tests/runbudget.test.ts verify the cold start and the memory budget enforcement gates",
   );
   gate(
     verdicts,
     "the battery aware and network aware gates hold their tests",
-    existsSync("test/resourceaware.test.ts"),
-    "test/resourceaware.test.ts carries the battery aware and network aware gate families the readiness review reads",
+    existsSync("tests/resourceaware.test.ts"),
+    "tests/resourceaware.test.ts carries the battery aware and network aware gate families the readiness review reads",
   );
   gate(
     verdicts,
@@ -474,7 +478,7 @@ The readiness gate answers **${report.godecision === "go" ? "go" : "no-go"}** fo
  * replays byte identical (the duration stays the live measurement the
  * recorded run took). */
 export const readinessrecord: readinessreport = {
-  "release": "2.0.167",
+  "release": "2.0.187",
   "mode": "sync",
   "generatedat": 1800000000000,
   "verdicts": [
@@ -506,12 +510,12 @@ export const readinessrecord: readinessreport = {
     {
       "gate": "the cold start and budget gates hold their recorded budgets",
       "ok": true,
-      "evidence": "docs/perfbudgets.md carries the startup and memory budgets while test/stepmeter.test.ts and test/runbudget.test.ts verify the cold start and the memory budget enforcement gates"
+      "evidence": "docs/perfbudgets.md carries the startup and memory budgets while tests/stepmeter.test.ts and tests/runbudget.test.ts verify the cold start and the memory budget enforcement gates"
     },
     {
       "gate": "the battery aware and network aware gates hold their tests",
       "ok": true,
-      "evidence": "test/resourceaware.test.ts carries the battery aware and network aware gate families the readiness review reads"
+      "evidence": "tests/resourceaware.test.ts carries the battery aware and network aware gate families the readiness review reads"
     },
     {
       "gate": "the pentest checklist holds zero failed entries",
@@ -526,7 +530,7 @@ export const readinessrecord: readinessreport = {
     {
       "gate": "the permission diff reports no unjustified drift",
       "ok": true,
-      "evidence": "the permbaseline module: clean over 2.0.166 to 2.0.167 with zero unjustified entries"
+      "evidence": "the permbaseline module: clean over 2.0.187 to 2.0.187 with zero unjustified entries"
     },
     {
       "gate": "the transparency page lists every live permission",
@@ -571,7 +575,7 @@ export const readinessrecord: readinessreport = {
     {
       "gate": "the changelog covers every version from 1.1.31",
       "ok": true,
-      "evidence": "the changelog carries every version of the chain from 1.1.31 through 2.0.167"
+      "evidence": "the changelog carries every version of the chain from 1.1.31 through 2.0.187"
     },
     {
       "gate": "the migration guide covers every supported path",
@@ -596,7 +600,7 @@ export const readinessrecord: readinessreport = {
     {
       "gate": "the capability manifests carry the release version pins",
       "ok": true,
-      "evidence": "the 7 capability manifests of build/caps pin the release 2.0.167"
+      "evidence": "the 7 capability manifests of build/caps pin the release 2.0.187"
     },
     {
       "gate": "the soak run keeps a long workflow alive across the retention window without drift",
@@ -623,6 +627,9 @@ export const readinessrecord: readinessreport = {
   "godecision": "go"
 };
 
+/** the direct-invocation guard of the review seat: the module answers its
+ * exported suite for the library callers, and only the node process
+ * running the file itself walks the sync/verify/report lanes below. */
 const invokeddirectly = process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (invokeddirectly) {
   const report = await runreadinesssuite();

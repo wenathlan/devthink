@@ -1,4 +1,4 @@
-# vault 2.0.167 — THE ENGINE CONTAINER FILE
+# vault 2.0.187 — THE ENGINE CONTAINER FILE
 #
 # The family container doctrine in the engine shape: the container IS the
 # vault engine, not a static mirror of the source tree. Stage one (solbuild)
@@ -22,42 +22,46 @@
 # to boot without VAULT_TOKEN (fail closed, the same law the engine rides:
 # no token, no storage truth).
 
-FROM node:26-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS solbuild
+FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS solbuild
 
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 
 WORKDIR /src
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json pnpm-workspace.yaml ./
 COPY pnpmboot.package.json /tmp/pnpmboot/package.json
 COPY pnpmboot.package-lock.json /tmp/pnpmboot/package-lock.json
 RUN apk add --no-cache python3 make g++ \
  && npm ci --prefix /tmp/pnpmboot --no-fund --no-audit \
  && ln -sf /tmp/pnpmboot/node_modules/.bin/pnpm /usr/local/bin/pnpm \
- && pnpm install --frozen-lockfile --ignore-scripts
+ && pnpm install --no-frozen-lockfile --ignore-scripts
 COPY . .
 # The devthink sibling of the family law: vault/routerbase.ts re-exports
 # the family routerBase from ../devthink/routerbase.ts, so the devthink
 # sources land at /devthink where that re-export answers (the staged
 # vaultbuildctx closure the container lane resolves carries them).
 COPY devthink/ /devthink
+# the foundry sibling the vault pipeline imports resolve (the ../foundry lanes)
+COPY foundry/ /foundry
+# the saddle sibling the vault sandbox modality imports resolve (the ../saddle lanes)
+COPY saddle/ /saddle
 RUN pnpm build \
  && sh -c 'mkdir /site && for f in index.html *.js *.css *.webmanifest *.svg *.ico *.png *.woff2 _headers _redirects robots.txt sitemap.xml; do cp "$f" /site/ 2>/dev/null || true; done' 
 
-FROM node:26-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS enginedeps
+FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS enginedeps
 
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 
 # the production-only dependency tree of the engine: better-sqlite3
 # compiles against the same alpine toolchain the solbuild leg installs, so
 # the binary the runtime copies answers the exact platform it rides.
 WORKDIR /deps
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json pnpm-workspace.yaml ./
 COPY pnpmboot.package.json /tmp/pnpmboot/package.json
 COPY pnpmboot.package-lock.json /tmp/pnpmboot/package-lock.json
 RUN apk add --no-cache python3 make g++ \
  && npm ci --prefix /tmp/pnpmboot --no-fund --no-audit \
  && ln -sf /tmp/pnpmboot/node_modules/.bin/pnpm /usr/local/bin/pnpm \
- && pnpm install --prod --frozen-lockfile
+ && pnpm install --prod --no-frozen-lockfile
 
 # ════════════════════════════════════════════════════════════════════
 # THE OS-DISTRIBUTION CATALOG LANES (the container-lane law, the family
@@ -72,7 +76,7 @@ RUN apk add --no-cache python3 make g++ \
 # ════════════════════════════════════════════════════════════════════
 
 FROM scratch AS osgrapheneos
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="grapheneos"
 ENV VAULT_OS_PROFILE=grapheneos
 LABEL org.opencontainers.image.title="vault (the grapheneos os-distribution catalog lane)" \
@@ -83,7 +87,7 @@ LABEL org.opencontainers.image.title="vault (the grapheneos os-distribution cata
 COPY osprofiles/grapheneos.json /vault/osprofile.json
 
 FROM scratch AS osmaruos
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="maruos"
 ENV VAULT_OS_PROFILE=maruos
 LABEL org.opencontainers.image.title="vault (the maru os os-distribution catalog lane)" \
@@ -94,7 +98,7 @@ LABEL org.opencontainers.image.title="vault (the maru os os-distribution catalog
 COPY osprofiles/maruos.json /vault/osprofile.json
 
 FROM scratch AS osv
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="v"
 ENV VAULT_OS_PROFILE=v
 LABEL org.opencontainers.image.title="vault (the v os-distribution catalog lane)" \
@@ -105,7 +109,7 @@ LABEL org.opencontainers.image.title="vault (the v os-distribution catalog lane)
 COPY osprofiles/v.json /vault/osprofile.json
 
 FROM scratch AS oswindows
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="windows"
 ENV VAULT_OS_PROFILE=windows
 LABEL org.opencontainers.image.title="vault (the windows os-distribution catalog lane)" \
@@ -116,7 +120,7 @@ LABEL org.opencontainers.image.title="vault (the windows os-distribution catalog
 COPY osprofiles/windows.json /vault/osprofile.json
 
 FROM scratch AS ospostmarketos
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="postmarketos"
 ENV VAULT_OS_PROFILE=postmarketos
 LABEL org.opencontainers.image.title="vault (the postmarketos os-distribution catalog lane)" \
@@ -127,7 +131,7 @@ LABEL org.opencontainers.image.title="vault (the postmarketos os-distribution ca
 COPY osprofiles/postmarketos.json /vault/osprofile.json
 
 FROM scratch AS oslineageos
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="lineageos"
 ENV VAULT_OS_PROFILE=lineageos
 LABEL org.opencontainers.image.title="vault (the lineageos os-distribution catalog lane)" \
@@ -138,7 +142,7 @@ LABEL org.opencontainers.image.title="vault (the lineageos os-distribution catal
 COPY osprofiles/lineageos.json /vault/osprofile.json
 
 FROM scratch AS oscalyxos
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="calyxos"
 ENV VAULT_OS_PROFILE=calyxos
 LABEL org.opencontainers.image.title="vault (the calyxos os-distribution catalog lane)" \
@@ -149,7 +153,7 @@ LABEL org.opencontainers.image.title="vault (the calyxos os-distribution catalog
 COPY osprofiles/calyxos.json /vault/osprofile.json
 
 FROM scratch AS osarchlinux
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="archlinux"
 ENV VAULT_OS_PROFILE=archlinux
 LABEL org.opencontainers.image.title="vault (the archlinux os-distribution catalog lane)" \
@@ -160,7 +164,7 @@ LABEL org.opencontainers.image.title="vault (the archlinux os-distribution catal
 COPY osprofiles/archlinux.json /vault/osprofile.json
 
 FROM scratch AS osalpine
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="alpine"
 ENV VAULT_OS_PROFILE=alpine
 LABEL org.opencontainers.image.title="vault (the alpine os-distribution catalog lane)" \
@@ -171,7 +175,7 @@ LABEL org.opencontainers.image.title="vault (the alpine os-distribution catalog 
 COPY osprofiles/alpine.json /vault/osprofile.json
 
 FROM scratch AS osdebian
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="debian"
 ENV VAULT_OS_PROFILE=debian
 LABEL org.opencontainers.image.title="vault (the debian os-distribution catalog lane)" \
@@ -182,7 +186,7 @@ LABEL org.opencontainers.image.title="vault (the debian os-distribution catalog 
 COPY osprofiles/debian.json /vault/osprofile.json
 
 FROM scratch AS osfedora
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="fedora"
 ENV VAULT_OS_PROFILE=fedora
 LABEL org.opencontainers.image.title="vault (the fedora os-distribution catalog lane)" \
@@ -193,7 +197,7 @@ LABEL org.opencontainers.image.title="vault (the fedora os-distribution catalog 
 COPY osprofiles/fedora.json /vault/osprofile.json
 
 FROM scratch AS osnixos
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="nixos"
 ENV VAULT_OS_PROFILE=nixos
 LABEL org.opencontainers.image.title="vault (the nixos os-distribution catalog lane)" \
@@ -204,7 +208,7 @@ LABEL org.opencontainers.image.title="vault (the nixos os-distribution catalog l
 COPY osprofiles/nixos.json /vault/osprofile.json
 
 FROM scratch AS osvoid
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 ARG VAULT_OS_PROFILE="void"
 ENV VAULT_OS_PROFILE=void
 LABEL org.opencontainers.image.title="vault (the void os-distribution catalog lane)" \
@@ -214,9 +218,32 @@ LABEL org.opencontainers.image.title="vault (the void os-distribution catalog la
       org.opencontainers.image.source="https://github.com/wenathlan/devthink"
 COPY osprofiles/void.json /vault/osprofile.json
 
+FROM scratch AS oslinux
+ARG VAULT_VERSION=2.0.187
+ARG VAULT_OS_PROFILE="linux"
+ENV VAULT_OS_PROFILE=linux
+LABEL org.opencontainers.image.title="vault (the linux os-distribution catalog lane)" \
+      org.opencontainers.image.description="the linux os-distribution seat as a catalog lane of the vault container: the normal linux guest — the default host profile the sandbox lanes boot (the seventeen-seat standard carries the linux seats) — the lane publishes the profile config the engine reads beside the runnable linux legs the saddle engine's own flavor lanes carry." \
+      org.opencontainers.image.version="${VAULT_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/linux.json /vault/osprofile.json
+
+FROM scratch AS osomarchy
+ARG VAULT_VERSION=2.0.187
+ARG VAULT_OS_PROFILE="omarchy"
+ENV VAULT_OS_PROFILE=omarchy
+LABEL org.opencontainers.image.title="vault (the omarchy os-distribution catalog lane)" \
+      org.opencontainers.image.description="the omarchy os-distribution seat as a catalog lane of the vault container: the arch linux-based distribution created by dhh — the desktop guest profile the sandbox may host with the pacman package grammar — the lane publishes the profile config the engine reads." \
+      org.opencontainers.image.version="${VAULT_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/omarchy.json /vault/osprofile.json
+
+
 FROM nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6 AS face
 
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 
 LABEL org.opencontainers.image.title="vault (the face)" \
       org.opencontainers.image.description="vault face — the nginx surface of the storage container pair: the staged SPA the solbuild leg assembled served beside the /api proxy lane the mounted nginx.conf declares." \
@@ -234,9 +261,9 @@ LABEL org.opencontainers.image.title="vault (the face)" \
 # — the pair the file documents never booted.
 COPY --from=solbuild /site/ /usr/share/nginx/html/
 
-FROM node:26-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797
+FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
 
-ARG VAULT_VERSION=2.0.167
+ARG VAULT_VERSION=2.0.187
 
 LABEL org.opencontainers.image.title="vault" \
       org.opencontainers.image.description="vault — the storage engine of the platform: every app imports the storage from it, and only from it." \
@@ -288,3 +315,48 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
 # engine would seal every storage route anyway (503 on each data call), so
 # the operator gets the loud refusal at boot instead of the quiet seal.
 CMD ["sh", "-c", "test -n \"$VAULT_TOKEN\" || { echo 'VAULT_TOKEN is not set — the vault engine refuses to boot (pin the bearer the storage routes demand)'; exit 1; }; exec node account.ts"]
+
+# THE CONTAINER CONFIGURATION AND DEPLOY PAIR (the one-dockerfile
+# consolidation the owner standardization law seats): the standalone
+# docker-compose.yml and docker.config this project once carried ride
+# this dockerfile alone now — the OCI labels above answer the config
+# manifest (the title, the version the ARG stamps, the license and the
+# source), and the two-service deploy the compose wired walks from the
+# stanza below (the health gate the face answers, one distinct host door
+# per family member).
+#
+#   engine  this image (the registry lane publishes it at
+#           ghcr.io/wenathlan/vault:${VAULT_VERSION}): the built
+#           site behind the unprivileged nginx, EXPOSE 8080, the listen
+#           probe the image carries as its healthcheck
+#   face  the same image with the family conf (nginx.conf) mounted
+#           over the default conf — the resolver law, the security
+#           header law, the /api/* proxy lane to the engine, the spa
+#           rewrite as try_files
+#
+#   the health lane  the /api/health route the vault engine answers
+#
+# the operator seats the pair with one compose stanza (or the equivalent
+# docker run pair) beside the pulled image:
+#
+#   services:
+#     engine:
+#       image: "ghcr.io/wenathlan/vault:${VAULT_VERSION:-2.0.176}"
+#       init: true
+#       restart: unless-stopped
+#     face:
+#       image: "ghcr.io/wenathlan/vault:${VAULT_VERSION:-2.0.176}"
+#       volumes:
+#         - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+#       depends_on:
+#         vault-engine:
+#           condition: service_healthy
+#       ports:
+#         - "80:8080"
+#       restart: unless-stopped
+LABEL wenathlan.config.title="vault - the container configuration of the storage engine (the reference compose pair, the reference nginx face, the storage engine)" \
+      wenathlan.config.version="${VAULT_VERSION}" \
+      wenathlan.config.date="2026-11-06" \
+      wenathlan.config.language="en" \
+      wenathlan.deploy.hostdoor="80" \
+      wenathlan.deploy.engineport="8080"

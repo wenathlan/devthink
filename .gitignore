@@ -277,6 +277,10 @@ argan/icon-*.png
 argan/apple-touch-icon*.png
 argan/*.woff2
 cadria/index-*.js
+# the lazy sqlite lane chunk the flat vite emit names after its source module
+# (generation-<hash>.js — the dynamic-import split of generation.ts) rides the
+# same regenerable-bundle law the index hashes answer.
+cadria/generation-*.js
 cadria/index-*.css
 cadria/index-*.wasm
 cadria/favicon-*.svg
@@ -451,13 +455,62 @@ node_modules
 # the script, the captured token, the poll log and the pid live machine-local
 # at the repository root — never committed, never in tmp)
 polar.sh
+polar-sync.sh
+.sync-status
 .github-token
 polar.log
 .polar.pid
 poll-auth.log
 
 # the lockfile visibility law (the owner charge: the pnpm lockfile rides
-# hidden, never a root face) and the infra docs stay machine-local
+# hidden, never a root face)
 pnpm-lock.yaml
-**/docs/infra.md
-**/docs/infraestrutura.md
+.polar/
+
+# the polar auth lane of the wave — machine-local device-flow artifacts
+# (the bun mini-service state, the retired bash poller pair, the token
+# capture and the logs the campaign scratch carries)
+.polar-auth.json
+.polar-auth.log
+.polar-poller.sh
+.polar-watchdog.sh
+.github-token
+.git-credentials.bak
+.neo-clone.log
+.devthink-install.log
+.getry-install.log
+.gateway.log
+
+# the wave resurrection lane — the launcher that revives the three lanes
+# after a container reset, machine-local by the same law as polar.sh
+.wave-launch.sh
+.os-*.png
+.svc.log
+
+# the reference clone lanes of the harvest doctrine — every clone lands
+# outside the tree as machine-local study material, studied and deleted
+# after the wave (neo.temp and neo.img carry the design references the
+# token research walked)
+Neo.Temp/
+Neo.img/
+
+# the alan study repository (the owner's competitor corpus lives at
+# iakadion/allan — the local seat carries the shallow clones the design
+# research walks, machine-local material outside the family tree)
+alan/
+
+# the webpack carrier residue the local validation walks leave behind (the workflow cleans them in ci, the local seats never commit them)
+webpack.config.cjs
+webpacksrc.mjs
+webpackdist/
+
+# the sandbox gateway seat stays machine-local — the Caddyfile is the preview
+# platform's own door (the single exposed port the XTransformPort lane routes
+# through), infrastructure of the machine the family tree never carries: the
+# root first-layer law counts only the twelve folders and the two files while
+# the gateway config answers the polar lane's machine-local doctrine
+Caddyfile
+
+# the authenticator state seat (the single root state directory the polar
+# daemon owns: token, pairing state and logs never ride the git tree)
+.ops/

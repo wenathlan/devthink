@@ -19,6 +19,26 @@ export default defineConfig({
        * the entry retires when the published envelope carries the built
        * onboarding store. */
       "@wenathlan/vault/onboardingstore": path.resolve(import.meta.dirname, "../vault/onboardingstore.ts"),
+      /** the digest bridge of the ownership law (the sha collapse, mandate
+       * 0658): the gateway's sha-256 hex seats ride the vault digest owner
+       * through the published library specifier ("@wenathlan/vault/sha"),
+       * and this bridge resolves the specifier to the monorepo source the
+       * sibling engine carries — the digest is never duplicated inside
+       * getry. the entry retires when the published envelope carries the
+       * sha seat. */
+      "@wenathlan/vault/sha": path.resolve(import.meta.dirname, "../vault/sha.ts"),
+      /** the storage lane bridge of the ownership law (the
+       * wave/db-vault-subpath seat): the gateway's sqlite mirror rides the
+       * vault factory owner through the published library specifier
+       * ("@wenathlan/vault/storagelane" — the keyed file the seat owns),
+       * and this bridge resolves the specifier to the monorepo source the
+       * sibling engine carries — the open, the pragma ladder and the
+       * statement cache are never duplicated inside getry (the mirror
+       * boots the lane through the computed dynamic import behind the
+       * process guard, and the runtime resolution answers this bridge).
+       * the entry retires when the published envelope carries the built
+       * storage lane owner. */
+      "@wenathlan/vault/storagelane": path.resolve(import.meta.dirname, "../vault/storagelane.ts"),
 
       /** the debonair route table bridge of the ownership law: the
        * debonair lane rides the owner's route table through the published
@@ -52,7 +72,7 @@ export default defineConfig({
        * carries, so the node-side tests answer the same module the devthink
        * runner serves. retires when saddle 2.1.7 publishes the export
        * entry. */
-      "@wenathlan/saddle/modalityregistry": path.resolve(import.meta.dirname, "../saddle/modalityregistry.ts"),
+      "@wenathlan/saddle/modalityregistry": path.resolve(import.meta.dirname, "../saddle/modalities.ts"),
 
       /** the devthink module bridges of the ownership wave
        * (wave/ownership.getry), mirrored from vite.config.ts: the moved
@@ -156,10 +176,10 @@ export default defineConfig({
       "@wenathlan/getry/gatewayconfig": path.resolve(import.meta.dirname, "gateway.ts"),
       "@wenathlan/getry/gatewayviewconfig": path.resolve(import.meta.dirname, "gateway.ts"),
       "@wenathlan/getry/gatewaycheck": path.resolve(import.meta.dirname, "gatewaycheck.ts"),
-      "@wenathlan/getry/nodeshim": path.resolve(import.meta.dirname, "nodeshim.ts"),
+      "@wenathlan/getry/nodeshim": path.resolve(import.meta.dirname, "shims.ts"),
       "@wenathlan/getry/types": path.resolve(import.meta.dirname, "types.ts"),
       "@wenathlan/getry/constants": path.resolve(import.meta.dirname, "constants.ts"),
-      "@wenathlan/getry/test/researchfixtures": path.resolve(import.meta.dirname, "test/researchfixtures.ts"),
+      "@wenathlan/getry/tests/researchfixtures": path.resolve(import.meta.dirname, "tests/researchfixtures.ts"),
       /** the devthink queue bridge of the ownership law: the streaming
        * fallback rides the house retry.backoff discipline (the doubling
        * curve, the ±20% jitter, the retry-after hint parsing, the abortable
@@ -175,7 +195,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["test/*.test.ts"],
+    include: ["tests/*.test.ts"],
     environment: "node",
     /* the timeout floor moves to thirty seconds with the ownership wave
      * (wave/ownership.getry): the moved gateway battery (the property walks

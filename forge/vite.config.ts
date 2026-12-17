@@ -8,7 +8,7 @@ import { defineConfig } from "vite";
 function pagesBasePath(value: string | undefined): string {
   const candidate = value?.trim() || "/";
   if (candidate === "." || candidate === "./") return "./";
-  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+|\/+$/g, "")}/`;
+  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+/, "").replace(/\/+$/, "")}/`;
 }
 
 export default defineConfig({
@@ -16,6 +16,13 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      /** the pipeline bridge: the runner reads the owner's stage plan seats through the published specifier ("@wenathlan/foundry/pipeline") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/foundry/pipeline": path.resolve(import.meta.dirname, "../foundry/pipeline.ts"),
+      /** the home types bridge: the home face reads the owner's home props through the published specifier ("@wenathlan/foundry/hometypes") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/foundry/hometypes": path.resolve(import.meta.dirname, "../foundry/hometypes.ts"),
+      /** the workload law bridge: the sandbox seat reads the owner's lane seating through the published specifier ("@wenathlan/saddle/workloadlaw") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/saddle/workloadlaw": path.resolve(import.meta.dirname, "../saddle/workloadlaw.ts"),
+
       /** the label store bridge of the ownership law: the app's copy
        * mechanism rides the vault factory through the published library
        * specifier ("@wenathlan/vault/labelstore"), and this bridge resolves
@@ -47,7 +54,7 @@ export default defineConfig({
        * sibling engine carries — the ladder is never duplicated inside
        * forge, so the dev server and the build answer the same module the
        * node-side tests answer. */
-      "@wenathlan/saddle/modes": path.resolve(import.meta.dirname, "../saddle/modes.ts"),
+      "@wenathlan/saddle/modes": path.resolve(import.meta.dirname, "../saddle/modalities.ts"),
 
       /** the sandbox bridge of the ownership law: the graphplan door
        * (the dedup law the family walks) imports the foundry pipeline
@@ -79,11 +86,38 @@ export default defineConfig({
     outDir: path.resolve(import.meta.dirname, "."),
     emptyOutDir: false,
     assetsDir: "",
+    /** the optional runtimes external law (the honest absence the browser
+     * graph carries): the saddle sources this app's bridges resolve
+     * (../saddle/modalities.ts and ../saddle/edgelandes.ts) load @babel/core
+     * and webpack through lazy imports the engine guards with the honest
+     * coded absence (HOST_RUNTIME_ABSENT / the babel and webpack lanes'
+     * runtime probes) — the browser bundle never carries either (a static
+     * site never compiles babel and never bundles webpack), so the build
+     * externalizes both: rolldown leaves the dynamic specifiers bare and
+     * the runtime rejection answers the absence lane the engine owns. The
+     * monorepo lanes resolved the same imports by accident (the sibling
+     * saddle/node_modules dev tree), a resolution the container never
+     * carried — the external law makes every lane answer the same honest
+     * bundle instead. The libsql vault roundtrip seat rides the same law:
+     * modalities.ts lazy-imports @libsql/client for the engine host's
+     * database driver (the visitor law — the browser never owns the db
+     * runtime), so the android lanes that stage no saddle dependency tree
+     * externalize it the same honest way. The node seats the staged family
+     * graph reaches but the browser never loads ride the same law (the
+     * devthink serve stack the personalstore security seam drags resolves
+     * its @wenathlan/getry bare imports nowhere inside the staged tree —
+     * the sibling copy law stages sources only, never installs — beside
+     * the better-sqlite3 and hono node server seats the cadria block pins:
+     * the browser chunks never call them, the node lanes resolve them from
+     * their own install). */
+    rolldownOptions: {
+      external: [/better-sqlite3/, /@hono\/node-server/, /@wenathlan\/getry\//, "@babel/core", "webpack", "@libsql/client"],
+    },
   },
-  /** the theme (sol/) and the root logics (runner, api, utils) share one app root, so the dev server allows the app root — and the ownership bridge (wave 3) resolves the saddle mode surface the runner seam imports, so the saddle root rides the allow list beside the vault root. */
+  /** the theme (sol/) and the root logics (runner, api, utils) share one app root, so the dev server allows the app root — and the ownership bridge (wave 3) resolves the saddle mode surface the runner seam imports, so the saddle root rides the allow list beside the vault root, and the familyurl door law (the x10 collapse wave) rides the devthink root beside them: the family.ts familyurl arm re-exports the family resolver from ../devthink/familyurl.ts (the fold-law door the sibling familyurl.ts seats answer the same way), so the dev server may serve the owner seat the theme graph reaches. */
   server: {
     fs: {
-      allow: [import.meta.dirname, path.resolve(import.meta.dirname, "../vault"), path.resolve(import.meta.dirname, "../saddle")],
+      allow: [import.meta.dirname, path.resolve(import.meta.dirname, "../vault"), path.resolve(import.meta.dirname, "../saddle"), path.resolve(import.meta.dirname, "../devthink")],
     },
     host: true,
     strictPort: false,

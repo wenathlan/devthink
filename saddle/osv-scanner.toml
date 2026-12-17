@@ -1,0 +1,98 @@
+# the npm-bundled upstream-blocked seats (the unfreeze law, the same
+# grammar saddle/.trivyignore carries for the tsgo compiler seat): the
+# tar 7.5.23 and glob 14.0.5 seats live INSIDE the npm@12.2.0 tarball
+# (openclaw's exact pin; @semantic-release/npm carries its own npm
+# 11.21.2 with the same bundled seats) — npm@latest 12.2.3 still
+# declares bundled tar ^7.5.22 and no npm release bundles the patched
+# rungs (the 2026-12-02 mass advisory publication hit the whole tar 7.x
+# line at once — every fix rides 8.0.x), so no manifest wave can reach
+# them. drop each row the day npm ships a release bundling
+# tar >= 8.0.0 / glob >= 14.0.6.
+
+[[IgnoredVulns]]
+id = "GHSA-25mm-r35j-6hgm"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 (openclaw exact pin) - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "glob 14.0.5 bundled inside npm@12.2.0 - drop when npm bundles glob >= 14.0.6"
+
+[[IgnoredVulns]]
+id = "GHSA-3wwj-8j6r-q339"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-4pf9-5fpx-xmr6"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-6wwr-g865-f46r"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-72fp-85cc-g945"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-7c32-79xj-j3jp"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-98v3-7xjr-fg83"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-9hmx-4f52-v64x"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-ffhw-4r4q-5cwv"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-gvrf-jx37-rjv5"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-hqgx-p3r3-2cfg"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-jmj2-9c5q-vw73"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-mhqm-9wj8-w7r4"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-mpg7-vg3p-wc3m"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-p96f-8xj2-g85p"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-ph3c-p786-j4rp"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-qv2w-fc3h-pm27"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-rgjp-p5j7-w36x"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-wpwg-r92p-fjjh"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-xm6h-2993-3ch9"
+reason = "tar 7.5.23 bundled inside npm@12.2.0 - drop when npm bundles tar >= 8.0.0"
+
+[[IgnoredVulns]]
+id = "GHSA-x3ff-w252-2g7j"
+reason = "@stablelib/ed25519 1.0.3 signature malleability - no fixed release exists upstream (every rung of the package carries it); drop the day a patched release ships"

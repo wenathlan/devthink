@@ -37,10 +37,11 @@
  *     private builtindefault / tryimport / searchbases helpers moved with
  *     loadconfig the same way
  *
- *  Version: 2.1.8 — the ownership wave server family extraction
+ *  Version: 2.0.187 — the ownership wave server family extraction
  *
  *  Related modules:
- *   - gateway.ts — GATEWAYROUTES (the canonical seven route kinds)
+ *   - gateway.ts — GATEWAYROUTES (the canonical fourteen route kinds — the
+ *     seven chat core kinds plus the seven media lanes)
  *   - engine.ts — createversion (the version loop mounts its handlers)
  *   - types.ts — gatewayconfig, gatewaydefinition (the config surface)
  *   - utils.ts — corsheaders, ctsse, ctndjson, the safe json family
@@ -56,11 +57,20 @@ import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
+import type { Context } from "hono";
 import { cors } from "hono/cors";
 import { createversion } from "@wenathlan/getry/engine";
 import type { gatewayconfig, gatewaydefinition } from "@wenathlan/getry/types";
 import { corsheaders, ctndjson, ctsse, safejsonparse, safestringify } from "@wenathlan/getry/utils";
-import { GATEWAYROUTES } from "./gateway.js";
+import { GATEWAYROUTES, gatewayViewConfig, type GatewayRoute } from "./gateway.js";
+import {
+  deleteconversationrow,
+  listconversationrows,
+  maskedkeyrows,
+  recentmessagerows,
+  saveconversation,
+  sessioncontextrows,
+} from "./db.js";
 import { resolvegatewaybind } from "./binddraw.js";
 
 // ---------------------------------------------------------------------------
@@ -485,7 +495,8 @@ export function trackwrite(): number {
 // gateway routes — the version loop mounts the engine handlers per version
 // ---------------------------------------------------------------------------
 
-/** route resources per version — the canonical 7 */
+/** route resources per version — the canonical 14 (the seven chat core
+ * kinds plus the seven media lanes) */
 const resources = GATEWAYROUTES;
 
 /** map resource name to its engine handler */
@@ -508,6 +519,20 @@ function handlermap(
       return handlers.handleresponses;
     case "embeddings":
       return handlers.handleembeddings;
+    case "images/generations":
+      return handlers.handleimagesgenerations;
+    case "images/edits":
+      return handlers.handleimagesedits;
+    case "images/understanding":
+      return handlers.handleimagesunderstanding;
+    case "audio/speech":
+      return handlers.handleaudiospeech;
+    case "audio/transcriptions":
+      return handlers.handleaudiotranscriptions;
+    case "audio/understanding":
+      return handlers.handleaudiounderstanding;
+    case "videos/generations":
+      return handlers.handlevideosgenerations;
     default:
       return null;
   }
@@ -548,7 +573,7 @@ async function createserver(): Promise<Hono> {
   const problems = validateconfig(definition);
 
   // config endpoint — reports the loaded definition shape
-  app.get("/api/config", (c) =>
+  app.get("/api/config", (c: Context) =>
     c.json({
       name: definition.name ?? "gateway",
       description: definition.description ?? "",
@@ -556,6 +581,46 @@ async function createserver(): Promise<Hono> {
       problems,
     }),
   );
+
+  // ── the sol data lanes (the honest-data law, the gateway port 2.0.184) ──
+  // the surface reads the live engine state over these seats: the sessions
+  // registry, the masked key pools, the chat log, the version catalog and
+  // the chat conversation store — real rows the engine and prisma lane
+  // write, never invented seeds.
+  app.get("/api/v1/gateway/versions", (c: Context) =>
+    c.json(
+      Object.values(gatewayViewConfig.versions).map((version) => ({
+        v: version.id,
+        provider: version.providername,
+        pattern: version.note,
+        badge: version.id === "v2" ? ("paused" as const) : ("live" as const),
+        models: String(version.models.length),
+        note: version.note,
+        routes: GATEWAYROUTES as readonly GatewayRoute[],
+      })),
+    ),
+  );
+  app.get("/api/v1/sessions", async (c: Context) => c.json(await sessioncontextrows()));
+  app.get("/api/v1/keys", async (c: Context) => c.json(await maskedkeyrows()));
+  app.get("/api/v1/messages", async (c: Context) => c.json(await recentmessagerows()));
+  app.get("/api/v1/conversations", async (c: Context) => c.json(await listconversationrows()));
+  app.post("/api/v1/conversations", async (c: Context) => {
+    try {
+      const body = await c.req.json();
+      if (!body || typeof body !== "object" || typeof body.id !== "string") {
+        return c.json({ error: "the conversation body needs its id" }, 400);
+      }
+      return c.json(await saveconversation(body));
+    } catch (error) {
+      return c.json({ error: error instanceof Error ? error.message : "the conversation body never parsed" }, 400);
+    }
+  });
+  app.delete("/api/v1/conversations", async (c: Context) => {
+    const id = c.req.query("id");
+    if (!id) return c.json({ error: "the conversation id query rides the delete" }, 400);
+    await deleteconversationrow(id);
+    return c.json({ deleted: id });
+  });
 
   // register routes for every configured version
   for (const [versionid, versionconfig] of Object.entries(definition.versions)) {
@@ -565,16 +630,23 @@ async function createserver(): Promise<Hono> {
     // carried, so the registered gateway base of the chat (same origin or a
     // deployed copy of the family) answers one contract everywhere
     for (const prefix of [`/api/${versionid}`, `/${versionid}`]) {
-      // info routes — get returns the version descriptor
+      // info routes — get returns the version descriptor (the videos
+      // lane answers the async poll instead when an id rides the query)
       for (const resource of resources) {
-        app.get(`${prefix}/${resource}`, (c) => handlers.handleinfo(c.req.raw));
+        app.get(`${prefix}/${resource}`, (c: Context) => {
+          if (resource === "videos/generations" && new URL(c.req.url).searchParams.get("id")) {
+            const poll = handlermap(handlers, resource);
+            if (poll) return poll(c.req.raw);
+          }
+          return handlers.handleinfo(c.req.raw);
+        });
       }
 
       // action routes — post dispatches to the resource handler
       for (const resource of resources) {
         const handler = handlermap(handlers, resource);
         if (handler) {
-          app.post(`${prefix}/${resource}`, (c) => handler(c.req.raw));
+          app.post(`${prefix}/${resource}`, (c: Context) => handler(c.req.raw));
         }
       }
     }
@@ -590,7 +662,7 @@ async function createserver(): Promise<Hono> {
   }
 
   // api 404 fallback
-  app.notFound((c) => {
+  app.notFound((c: Context) => {
     if (c.req.path.startsWith("/api/")) {
       return c.json({ error: "not found", path: c.req.path }, 404);
     }
@@ -676,11 +748,17 @@ export { createserver, main, main as runserver };
 /** loaded definition cache */
 let loaded: gatewaydefinition | null = null;
 
-/** builtin default — empty definition when no user config exists
- * the library is dry — user customization lives in config.mjs
- * the cli scaffolds a fresh config.mjs for new users */
+/** builtin default — the full five-version family catalog
+ *
+ * the serve-anywhere law (the gateway port, 2.0.184): a transport with no
+ * user config serves the whole v1–v5 catalog out of the box — the five
+ * provider gateways, the 70 registered route lanes (14 route kinds per version — the seven chat core kinds plus the seven media lanes), the 7-level
+ * thinking ladder and the smart-first rotation pools — so `bun cli.ts
+ * serve` (or any consumer importing main()) answers live routes the
+ * moment it boots. user customization still wins: a config.mjs the cli
+ * scaffolds overrides every seat. */
 async function builtindefault(): Promise<gatewaydefinition> {
-  return { versions: {} };
+  return gatewayViewConfig;
 }
 
 /** try import from a path — returns null when not found */
@@ -767,4 +845,3 @@ export async function listversions(): Promise<string[]> {
  * verbatim: one definition in, one problem list out, synchronous always. */
 import { validateconfig } from "./validate.js";
 export { validateconfig };
-

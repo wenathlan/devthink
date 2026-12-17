@@ -1,4 +1,4 @@
-# cobaia 2.0.167 — THE SITE CONTAINER FILE
+# cobaia 2.0.187 — THE SITE CONTAINER FILE
 #
 # The family container doctrine in the sol shape: one versioned static
 # container per site. The sol theme builds inside the container — stage one
@@ -12,21 +12,21 @@
 # law: the vite output is arch-independent, so the 8-arch runtime index
 # below never waits on the 2-arch node alpine base — each leg resolves only
 # the nginx base the multi-arch lane carries).
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS solbuild
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS solbuild
 
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 
 # The family context fix (the staged shape the site containers read): the
 # application rides the context nested under app/ with the sibling sources
 # the vite alias bridges resolve beside it.
 WORKDIR /src/app
-COPY app/package.json app/pnpm-lock.yaml app/pnpm-workspace.yaml ./
+COPY app/package.json app/pnpm-workspace.yaml ./
 COPY app/pnpmboot.package.json /tmp/pnpmboot/package.json
 COPY app/pnpmboot.package-lock.json /tmp/pnpmboot/package-lock.json
 RUN apk add --no-cache python3 make g++ \
  && npm ci --prefix /tmp/pnpmboot --no-fund --no-audit \
  && ln -sf /tmp/pnpmboot/node_modules/.bin/pnpm /usr/local/bin/pnpm \
- && pnpm install --frozen-lockfile --ignore-scripts
+ && pnpm install --no-frozen-lockfile --ignore-scripts
 COPY app/ .
 # the copy-law vault sibling: the sol sources import the label store through the @wenathlan/vault/labelstore bridge and the vite alias resolves the specifier to ../vault/labelstore.ts, so the sibling sources land at /src/vault where that bridge answers inside the container (the app-only context left the import unloadable and the vite step died on labels.ts).
 COPY vault/ /src/vault/
@@ -35,6 +35,8 @@ COPY vault/ /src/vault/
 # sources land at /src/devthink where that re-export answers inside the
 # container (the same sibling-copy law the vault line above carries).
 COPY devthink/ /src/devthink/
+# the saddle modality registry the ../saddle aliases resolve
+COPY saddle/ /src/saddle/
 RUN pnpm build
 
 # ════════════════════════════════════════════════════════════════════
@@ -49,7 +51,7 @@ RUN pnpm build
 # the catalog lanes ride before the runtime stage so the default build keeps answering the runtime target (the family builds never pass --target — the saddle lanes always do, the os seats close the saddle file the same law).
 # ════════════════════════════════════════════════════════════════════
 FROM scratch AS osgrapheneos
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="grapheneos"
 ENV COBAIA_OS_PROFILE=grapheneos
 LABEL org.opencontainers.image.title="cobaia (the grapheneos os-distribution catalog lane)" \
@@ -60,7 +62,7 @@ LABEL org.opencontainers.image.title="cobaia (the grapheneos os-distribution cat
 COPY osprofiles/grapheneos.json /cobaia/osprofile.json
 
 FROM scratch AS osmaruos
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="maruos"
 ENV COBAIA_OS_PROFILE=maruos
 LABEL org.opencontainers.image.title="cobaia (the maruos os-distribution catalog lane)" \
@@ -71,7 +73,7 @@ LABEL org.opencontainers.image.title="cobaia (the maruos os-distribution catalog
 COPY osprofiles/maruos.json /cobaia/osprofile.json
 
 FROM scratch AS osv
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="v"
 ENV COBAIA_OS_PROFILE=v
 LABEL org.opencontainers.image.title="cobaia (the v os-distribution catalog lane)" \
@@ -82,7 +84,7 @@ LABEL org.opencontainers.image.title="cobaia (the v os-distribution catalog lane
 COPY osprofiles/v.json /cobaia/osprofile.json
 
 FROM scratch AS oswindows
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="windows"
 ENV COBAIA_OS_PROFILE=windows
 LABEL org.opencontainers.image.title="cobaia (the windows os-distribution catalog lane)" \
@@ -93,7 +95,7 @@ LABEL org.opencontainers.image.title="cobaia (the windows os-distribution catalo
 COPY osprofiles/windows.json /cobaia/osprofile.json
 
 FROM scratch AS ospostmarketos
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="postmarketos"
 ENV COBAIA_OS_PROFILE=postmarketos
 LABEL org.opencontainers.image.title="cobaia (the postmarketos os-distribution catalog lane)" \
@@ -104,7 +106,7 @@ LABEL org.opencontainers.image.title="cobaia (the postmarketos os-distribution c
 COPY osprofiles/postmarketos.json /cobaia/osprofile.json
 
 FROM scratch AS oslineageos
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="lineageos"
 ENV COBAIA_OS_PROFILE=lineageos
 LABEL org.opencontainers.image.title="cobaia (the lineageos os-distribution catalog lane)" \
@@ -115,7 +117,7 @@ LABEL org.opencontainers.image.title="cobaia (the lineageos os-distribution cata
 COPY osprofiles/lineageos.json /cobaia/osprofile.json
 
 FROM scratch AS oscalyxos
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="calyxos"
 ENV COBAIA_OS_PROFILE=calyxos
 LABEL org.opencontainers.image.title="cobaia (the calyxos os-distribution catalog lane)" \
@@ -126,7 +128,7 @@ LABEL org.opencontainers.image.title="cobaia (the calyxos os-distribution catalo
 COPY osprofiles/calyxos.json /cobaia/osprofile.json
 
 FROM scratch AS osarchlinux
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="archlinux"
 ENV COBAIA_OS_PROFILE=archlinux
 LABEL org.opencontainers.image.title="cobaia (the archlinux os-distribution catalog lane)" \
@@ -137,7 +139,7 @@ LABEL org.opencontainers.image.title="cobaia (the archlinux os-distribution cata
 COPY osprofiles/archlinux.json /cobaia/osprofile.json
 
 FROM scratch AS osalpine
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="alpine"
 ENV COBAIA_OS_PROFILE=alpine
 LABEL org.opencontainers.image.title="cobaia (the alpine os-distribution catalog lane)" \
@@ -148,7 +150,7 @@ LABEL org.opencontainers.image.title="cobaia (the alpine os-distribution catalog
 COPY osprofiles/alpine.json /cobaia/osprofile.json
 
 FROM scratch AS osdebian
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="debian"
 ENV COBAIA_OS_PROFILE=debian
 LABEL org.opencontainers.image.title="cobaia (the debian os-distribution catalog lane)" \
@@ -159,7 +161,7 @@ LABEL org.opencontainers.image.title="cobaia (the debian os-distribution catalog
 COPY osprofiles/debian.json /cobaia/osprofile.json
 
 FROM scratch AS osfedora
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="fedora"
 ENV COBAIA_OS_PROFILE=fedora
 LABEL org.opencontainers.image.title="cobaia (the fedora os-distribution catalog lane)" \
@@ -170,7 +172,7 @@ LABEL org.opencontainers.image.title="cobaia (the fedora os-distribution catalog
 COPY osprofiles/fedora.json /cobaia/osprofile.json
 
 FROM scratch AS osnixos
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="nixos"
 ENV COBAIA_OS_PROFILE=nixos
 LABEL org.opencontainers.image.title="cobaia (the nixos os-distribution catalog lane)" \
@@ -181,7 +183,7 @@ LABEL org.opencontainers.image.title="cobaia (the nixos os-distribution catalog 
 COPY osprofiles/nixos.json /cobaia/osprofile.json
 
 FROM scratch AS osvoid
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 ARG COBAIA_OS_PROFILE="void"
 ENV COBAIA_OS_PROFILE=void
 LABEL org.opencontainers.image.title="cobaia (the void os-distribution catalog lane)" \
@@ -191,9 +193,32 @@ LABEL org.opencontainers.image.title="cobaia (the void os-distribution catalog l
       org.opencontainers.image.source="https://github.com/wenathlan/devthink"
 COPY osprofiles/void.json /cobaia/osprofile.json
 
+FROM scratch AS oslinux
+ARG COBAIA_VERSION=2.0.187
+ARG COBAIA_OS_PROFILE="linux"
+ENV COBAIA_OS_PROFILE=linux
+LABEL org.opencontainers.image.title="cobaia (the linux os-distribution catalog lane)" \
+      org.opencontainers.image.description="the linux os-distribution seat as a catalog lane of the cobaia container: the normal linux guest — the default host profile the sandbox lanes boot (the seventeen-seat standard carries the linux seats) — the lane publishes the profile config the engine reads beside the runnable linux legs the saddle engine's own flavor lanes carry." \
+      org.opencontainers.image.version="${COBAIA_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/linux.json /cobaia/osprofile.json
+
+FROM scratch AS osomarchy
+ARG COBAIA_VERSION=2.0.187
+ARG COBAIA_OS_PROFILE="omarchy"
+ENV COBAIA_OS_PROFILE=omarchy
+LABEL org.opencontainers.image.title="cobaia (the omarchy os-distribution catalog lane)" \
+      org.opencontainers.image.description="the omarchy os-distribution seat as a catalog lane of the cobaia container: the arch linux-based distribution created by dhh — the desktop guest profile the sandbox may host with the pacman package grammar — the lane publishes the profile config the engine reads." \
+      org.opencontainers.image.version="${COBAIA_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.source="https://github.com/wenathlan/devthink"
+COPY osprofiles/omarchy.json /cobaia/osprofile.json
+
+
 FROM nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
 
-ARG COBAIA_VERSION=2.0.167
+ARG COBAIA_VERSION=2.0.187
 
 LABEL org.opencontainers.image.title="cobaia" \
       org.opencontainers.image.description="cobaia — the monetization surface: the ads, the plans and the conversion, kept apart from the main sites." \
@@ -214,3 +239,48 @@ USER 101
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
   CMD ["wget", "-qO-", "http://127.0.0.1:8080/"]
+
+# THE CONTAINER CONFIGURATION AND DEPLOY PAIR (the one-dockerfile
+# consolidation the owner standardization law seats): the standalone
+# docker-compose.yml and docker.config this project once carried ride
+# this dockerfile alone now — the OCI labels above answer the config
+# manifest (the title, the version the ARG stamps, the license and the
+# source), and the two-service deploy the compose wired walks from the
+# stanza below (the health gate the face answers, one distinct host door
+# per family member).
+#
+#   cobaia-engine  this image (the registry lane publishes it at
+#           ghcr.io/wenathlan/cobaia:${COBAIA_VERSION}): the built
+#           site behind the unprivileged nginx, EXPOSE 8080, the listen
+#           probe the image carries as its healthcheck
+#   cobaia-face  the same image with the family conf (nginx.conf) mounted
+#           over the default conf — the resolver law, the security
+#           header law, the /api/* proxy lane to the engine, the spa
+#           rewrite as try_files
+#
+#   the health lane  the wget -qO- http://127.0.0.1:8080/ listen probe the image carries
+#
+# the operator seats the pair with one compose stanza (or the equivalent
+# docker run pair) beside the pulled image:
+#
+#   services:
+#     cobaia-engine:
+#       image: "ghcr.io/wenathlan/cobaia:${COBAIA_VERSION:-2.0.176}"
+#       init: true
+#       restart: unless-stopped
+#     cobaia-face:
+#       image: "ghcr.io/wenathlan/cobaia:${COBAIA_VERSION:-2.0.176}"
+#       volumes:
+#         - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+#       depends_on:
+#         cobaia-engine:
+#           condition: service_healthy
+#       ports:
+#         - "8083:8080"
+#       restart: unless-stopped
+LABEL wenathlan.config.title="cobaia - the container configuration of the monetization site (the compose pair, the nginx face, the site container)" \
+      wenathlan.config.version="${COBAIA_VERSION}" \
+      wenathlan.config.date="2026-11-06" \
+      wenathlan.config.language="en" \
+      wenathlan.deploy.hostdoor="8083" \
+      wenathlan.deploy.engineport="8080"

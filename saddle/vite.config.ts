@@ -8,7 +8,7 @@ import { defineConfig } from "vite";
 function pagesBasePath(value: string | undefined): string {
   const candidate = value?.trim() || "/";
   if (candidate === "." || candidate === "./") return "./";
-  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+|\/+$/g, "")}/`;
+  return candidate === "/" ? candidate : `/${candidate.replace(/^\/+/, "").replace(/\/+$/, "")}/`;
 }
 
 export default defineConfig({
@@ -16,6 +16,13 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      /** the label store bridge: the copy law reads the owner's label factory through the published specifier ("@wenathlan/vault/labelstore") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/vault/labelstore": path.resolve(import.meta.dirname, "../vault/labelstore.ts"),
+      /** the onboarding store bridge: the seen-flags law reads the owner's onboarding factory through the published specifier ("@wenathlan/vault/onboardingstore") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/vault/onboardingstore": path.resolve(import.meta.dirname, "../vault/onboardingstore.ts"),
+      /** the digest bridge of the ownership law (the sha collapse, mandate 0658): every sha-256 hex seat of the engine reads the vault digest owner through the published specifier ("@wenathlan/vault/sha") — the entry retires when the published envelope carries the surface. */
+      "@wenathlan/vault/sha": path.resolve(import.meta.dirname, "../vault/sha.ts"),
+
       // the theme sources live in the sol folder of this app root.
       "@": path.resolve(import.meta.dirname, "sol"),
       /** The label store bridge of the ownership law: the app's copy mechanism
@@ -51,10 +58,14 @@ export default defineConfig({
   /** the theme sources live in the sol folder of this app root: the pages import
    * the root engine logics (api, auth, db, mesh, sandbox) across the theme
    * boundary, and the playground consumes the root isolation module, so the
-   * dev server allows this single root. */
+   * dev server allows this single root — and the familyurl door law (the x10
+   * collapse wave) rides the devthink root beside it: the root familyurl.ts
+   * seat re-exports the family resolver from ../devthink/familyurl.ts (the
+   * same sibling-crossing grammar routerbase.ts already rides), so the dev
+   * server may serve the owner seat the theme graph reaches. */
   server: {
     fs: {
-      allow: [import.meta.dirname, path.resolve(import.meta.dirname, "../vault")],
+      allow: [import.meta.dirname, path.resolve(import.meta.dirname, "../vault"), path.resolve(import.meta.dirname, "../devthink")],
     },
     host: true,
     strictPort: false,

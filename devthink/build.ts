@@ -24,12 +24,12 @@ import {
   forminventoryplan,
   formsurveyworkflow,
   releasenotesplan,
-} from "./test/fixtureset.ts";
-import { bunshellexample, denoshellexample, mcpclientexample } from "./test/codefixtures.ts";
-import { importersamples } from "./test/importerfixtures.ts";
-import { fixturepages, umdexample } from "./test/pagefixtures.ts";
-import { gallery as gallerytext, recipeplans } from "./test/recipesfixtures.ts";
-import { frozenschemas } from "./test/schemafixtures.ts";
+} from "./tests/fixtureset.ts";
+import { bunshellexample, denoshellexample, mcpclientexample } from "./tests/codefixtures.ts";
+import { importersamples } from "./tests/importerfixtures.ts";
+import { fixturepages, umdexample } from "./tests/pagefixtures.ts";
+import { gallery as gallerytext, recipeplans } from "./tests/recipesfixtures.ts";
+import { frozenschemas } from "./tests/schemafixtures.ts";
 import { pxToCellX, pxToCellY } from "./dashboard.ts";
 import { umdwrap } from "./umdwrap.ts";
 import type { IrNode } from "./runtime.ts";
@@ -96,6 +96,11 @@ const bundlebudgets: Record<string, number> = {
   queue: 160_000,
   security: 700_000,
   pack: 600_000,
+  personalstore: 720_000, /* the theme seat inlines the security guard the suspend lane leans on */
+  reveal: 40_000, /* the reveal door rides react and wouter as externals */
+  acquisition: 400_000, /* the scrape-domain restore (wave-restore-8): the robots, cache, extract and crawl contracts beside the evidence seats */
+  webscrape: 1_500_000, /* the legacy toolkit generation — the schemas and serializers of the scrape formats stay one seat */
+  operations: 120_000, /* the orchestration face leans on the acquisition engine beside it */
 };
 
 /** Every build bundle the build emits: the accounting, the naming check, the checksums file and the minified parity expectations read this one list. */
@@ -179,8 +184,15 @@ await build({
 });
 
 /** The per module bundles of the exports map: policy, protocol, memory and progress ship as their own tree shakable entries with the types the declaration emit provides, the 1.1.95 hardening family ships its own entry beside them so the security gates stay importable without touching the frozen index surface, and the 1.1.96 dashdone family ships its own entry the same way so the multi agent dashboard view stays importable outside the frozen surface — the seat answers the dashboard keyword file since the wave consolidation folded dashdone.ts, desktopstate.ts, alttab.ts and density.ts into dashboard.ts (the security keyword file the security-tooling consolidation folded five scanner seats into rides the node-platform module family loop below, where the node builtins its CLI seats import answer as externals — the neutral tree-shakable lanes stay browser-pure), and the lazy storage.ts preference lane the desktopstate section carries stays external exactly as lazy as it rode in its standalone era (the flat package answers the account store through its own ./storage seam; a lane that cannot resolve answers the honest floating default the pure layer always kept). */
-for (const modulename of ["policy", "protocol", "memory", "progress", "hardening", "dashboard"]) {
-  const modulexternals = modulename === "dashboard" ? ["./storage.ts"] : [];
+for (const modulename of ["policy", "protocol", "memory", "progress", "hardening", "dashboard", "personalstore", "reveal"]) {
+  /* the doors the family law charges: personalstore carries the theme
+   * seat the six sibling doors re-export (the security guard it leans on
+   * inlines into the bundle the way the policy seat inlines the scanner
+   * family), reveal carries the reveal door react and wouter answer as
+   * externals — both ship the same tree-shakable module-bundle grammar
+   * the family's per-module entries always rode. */
+  const modulexternals =
+    modulename === "dashboard" ? ["./storage.ts"] : modulename === "reveal" ? ["react", "wouter"] : [];
   await build({
     entryPoints: [`${modulename}.ts`],
     outfile: record(`${modulename}.js`),
@@ -338,7 +350,26 @@ const familybridges = {
    * alias answers the saddle root exactly like the getry siblings (never a
    * copy inside devthink: the owner source answers at build time; the
    * typecheck programs keep answering the saddlefaces typed face). */
-  "@wenathlan/saddle/modalityregistry": join(root, "..", "saddle", "modalityregistry.ts"),
+  "@wenathlan/saddle/modalityregistry": join(root, "..", "saddle", "modalities.ts"),
+  /** the saddle foundation/integration/browser seats of the scrape-domain
+   * restore (wave-restore-8): the acquisition and operations engines the
+   * devthink root now owns import the sha256 hash seat, the fetch
+   * transport seat and the browser agent contract through the published
+   * library specifiers with the .js suffix the saddle sources speak — the
+   * entries resolve each specifier to the monorepo source the sibling
+   * engine carries (the installed envelope carries no
+   * foundation/integration/browser export surfaces), the same bridge the
+   * vite, vitest and tsconfig resolutions ride. */
+  "@wenathlan/saddle/foundation.js": join(root, "..", "saddle", "foundation.ts"),
+  "@wenathlan/saddle/integration.js": join(root, "..", "saddle", "integration.ts"),
+  "@wenathlan/saddle/browser.js": join(root, "..", "saddle", "browser.ts"),
+  /** the getry intelligence seat of the scrape-domain restore: the
+   * operations face imports the token and chunk contracts through the
+   * .js-suffixed specifier the esbuild alias table never prefix-matches —
+   * without this bridge the resolution falls through to the installed
+   * envelope's bundled artifact and the reviewed vocabulary law reddens on
+   * the envelope's renamed internals. */
+  "@wenathlan/getry/intelligence.js": join(root, "..", "getry", "intelligence.ts"),
   "@wenathlan/getry/thinking": join(root, "..", "getry", "thinking.ts"),
   /** the getry engine module bridges of the ownership wave
    * (wave/ownership.getry): the gateway pipeline sources (engine, llm,
@@ -373,7 +404,7 @@ const familybridges = {
   "@wenathlan/getry/gatewayconfig": join(root, "..", "getry", "gateway.ts"),
   "@wenathlan/getry/gatewayviewconfig": join(root, "..", "getry", "gateway.ts"),
   "@wenathlan/getry/gatewaycheck": join(root, "..", "getry", "gatewaycheck.ts"),
-  "@wenathlan/getry/nodeshim": join(root, "..", "getry", "nodeshim.ts"),
+  "@wenathlan/getry/nodeshim": join(root, "..", "getry", "shims.ts"),
   "@wenathlan/getry/types": join(root, "..", "getry", "types.ts"),
   "@wenathlan/getry/constants": join(root, "..", "getry", "constants.ts"),
   /** the getry owner faces of the gateway ownership wave
@@ -430,10 +461,36 @@ const familybridges = {
    * declared). retires when the published envelope carries the built label
    * store. */
   "@wenathlan/vault/labelstore": join(root, "..", "vault", "labelstore.ts"),
+  /** the ui store engine bridge of the ownership law (the wave 14 uistore
+   * consolidation): the os seat rides the vault factory through the
+   * published library specifier ("@wenathlan/vault/uistore"), and the
+   * server bundle inlines the owner's mechanism the same way the label
+   * store rides above — the uicopy mechanism is never duplicated inside
+   * devthink and the lockfile stays untouched (no registry dependency is
+   * declared). retires when the published envelope carries the built ui
+   * store. */
+  "@wenathlan/vault/uistore": join(root, "..", "vault", "uistore.ts"),
+  /** the digest bridge of the ownership law (the sha collapse, mandate
+   * 0658): the account lane hex seats the server entry pulls in ride the
+   * vault digest owner through the published library specifier
+   * ("@wenathlan/vault/sha"), and the server bundles inline the owner's
+   * digest the same way the label store rides above — the sha-256 hex call
+   * is never duplicated inside devthink and the lockfile stays untouched
+   * (no registry dependency is declared; the companion plain-node recipe
+   * stays on node:crypto directly, it ships without bridges). retires when
+   * the published envelope carries the sha seat. */
+  "@wenathlan/vault/sha": join(root, "..", "vault", "sha.ts"),
 };
 const libraryexternals = [
   "hono",
   "@hono/node-server",
+  /* the fluent icon seat rides external the family library law answers:
+   * the os seam bundles the repository sources alone, so the icon
+   * package's published helpers never walk into the reviewed vocabulary
+   * (the naming gate reddened on the dependency tree the full install
+   * resolves; the consumer's dependency tree answers the icons exactly
+   * the way react rides above). */
+  "@fluentui/react-icons",
   /* the babel engine seat the saddle modalities own: the compile lane
    * reads the runtime through a guarded dynamic import (the
    * HOST_RUNTIME_ABSENT degradation the engine law designs), so the
@@ -448,6 +505,15 @@ const libraryexternals = [
   "ink",
   "react",
   "z-ai-web-dev-sdk",
+  /* the scrape-domain optional peers (wave-restore-8): the acquisition
+   * and operations entries lean on the saddle browser seat whose
+   * playwright adapter and the legacy webscrape toolkit's jsdom stay
+   * optional peer runtimes — the same law the @babel/core seat above
+   * answers, the bundles keep the imports dynamic and the consumer's
+   * dependency tree answers them when the lanes walk. */
+  "playwright",
+  "playwright-core",
+  "jsdom",
 ];
 await build({
   entryPoints: ["server.ts"],
@@ -484,7 +550,16 @@ await build({
     the prisma stack), keep the runtime dependencies external exactly the way the server entry
     does, and inline the gateway owner modules through the family bridges the same way — the
     bundle stays the reviewed repository sources alone. */
-for (const modulename of ["config", "constants", "core", "data", "os", "graph", "hono", "commands", "engines", "storage", "security", "tools", "types"]) {
+for (const modulename of ["config", "constants", "core", "data", "os", "graph", "hono", "commands", "engines", "storage", "security", "tools", "types", "acquisition", "webscrape", "operations"]) {
+  /* the webscrape seat of the scrape-domain restore leans on lazy runtime
+   * lanes the toolkit guards (commander, cheerio, the p-retry and p-limit
+   * family, emittery — the manifest carries every one) beside the optional
+   * peers the library externals already answer (jsdom, playwright): the
+   * bundle keeps every one of them dynamic-external exactly the way the
+   * toolkit's own guarded imports declare them, so the reviewed vocabulary
+   * of the emitted bundle stays the repository sources alone. */
+  const scrapemodulexternals =
+    modulename === "webscrape" ? [...libraryexternals, "commander", "cheerio", "p-retry", "p-limit", "emittery", "zod"] : libraryexternals;
   await build({
     entryPoints: [`${modulename}.ts`],
     outfile: record(`${modulename}.js`),
@@ -494,7 +569,7 @@ for (const modulename of ["config", "constants", "core", "data", "os", "graph", 
     target: "node22",
     sourcemap: true,
     banner: { js: banner },
-    external: libraryexternals,
+    external: scrapemodulexternals,
     alias: familybridges,
   });
   await build({
@@ -507,7 +582,7 @@ for (const modulename of ["config", "constants", "core", "data", "os", "graph", 
     sourcemap: true,
     minify: true,
     banner: { js: banner },
-    external: libraryexternals,
+    external: scrapemodulexternals,
     alias: familybridges,
   });
 }
@@ -750,6 +825,8 @@ for (const [target, file] of [
   ["pack", "pack.js"],
   ["http", "http.js"],
   ["queue", "queue.js"],
+  ["personalstore", "personalstore.js"],
+  ["reveal", "reveal.js"],
 ]) {
   const bytes = (await stat(join(root, "build", file))).size;
   bundleaccounting.push({ target, bytes, budget: bundlebudgets[target] });
@@ -1024,6 +1101,8 @@ for (const entry of [
   "hardening",
   "dashboard",
   "queue",
+  "personalstore",
+  "reveal",
   "types",
   "runtime",
   "umd",
@@ -1389,9 +1468,22 @@ const stagerootfiles = [
   "server.js",
   "gallery.json",
   "umd-example.html",
+  /* the doors the family law charges: the theme seat and the reveal door
+   * ship beside their bundles the same flat-root grammar every module
+   * entry rides. */
+  "personalstore.js",
+  "reveal.js",
+  /* the scrape-domain seats of the restore (wave-restore-8): the flat
+   * package answers the published ./acquisition, ./webscrape and
+   * ./operations specifiers with their bundles at the package root. */
+  "acquisition.js",
+  "webscrape.js",
+  "operations.js",
 ];
 const stagedeclarations = [
   "index",
+  "personalstore",
+  "reveal",
   "policy",
   "protocol",
   "memory",
@@ -1429,8 +1521,23 @@ const stagedeclarations = [
   "bun",
   "deno",
   "companion",
+  /* the scrape-domain seats of the restore (wave-restore-8): the published
+     ./acquisition, ./webscrape and ./operations specifiers stage their
+     declarations beside their bundles the same grammar every module entry
+     above rides. */
+  "acquisition",
+  "webscrape",
+  "operations",
 ];
 for (const file of stagerootfiles) await writeFile(join(stage, file), await readFile(join(root, "build", file)));
+/** the source-is-library seat of the reveal door (the tsroot law's family
+    door): the client-safe reveal observer ships as its reviewed .ts source
+    — the module documents itself as the canonical static-bundle import for
+    every family app (react and wouter stay the only imports), so the flat
+    package answers the ./reveal specifier with the source the vite and
+    vitest bridges already resolve, and the staged exports walk stays
+    honest (the target ./reveal.ts resolves to a staged file). */
+await writeFile(join(stage, "reveal.ts"), await readFile(join(root, "reveal.ts")));
 for (const name of stagedeclarations) {
   await writeFile(join(stage, `${name}.d.ts`), await readFile(join(root, "build", `${name}.d.ts`)));
   await writeFile(join(stage, `${name}.d.ts.map`), await readFile(join(root, "build", `${name}.d.ts.map`)));
@@ -1466,6 +1573,34 @@ const remappaths = (node: unknown): unknown => {
   }
   return node;
 };
+/** The runtime dependency set of the staged manifest: the bundles mark every registry seat they need at runtime as external (the server entry, the library modules and the webscrape toolkit), so the published tarball declares exactly those seats — the repository manifest's family mirror set (the thousands of seats the locksync law answers) never rides the tarball: a first-time embedder's `npm install` must resolve a lean runtime tree, not the whole family union, and the seats a plain npm consumer cannot resolve (the workspace-protocol stubs the registry carries, the @vue/runtime-vapor@0.0.0 placeholder whose own dependencies speak `workspace:*`) stay out by construction. The list derives from the externals the build declares below — hono, the node adapter, the fluent icons, the babel engine, the prisma stack with the libsql adapter, the ink and react of the console seats, the z-ai sdk, the playwright and jsdom optional peers, the webscrape toolkit's commander, cheerio, p-retry, p-limit, emittery and zod, and the wouter the reveal entry rides. */
+const runtimedependencies: Record<string, string> = {};
+for (const name of [
+  "hono",
+  "@hono/node-server",
+  "@fluentui/react-icons",
+  "@babel/core",
+  "@libsql/client",
+  "@prisma/client",
+  "@prisma/adapter-libsql",
+  "ink",
+  "react",
+  "z-ai-web-dev-sdk",
+  "playwright",
+  "playwright-core",
+  "jsdom",
+  "commander",
+  "cheerio",
+  "p-retry",
+  "p-limit",
+  "emittery",
+  "zod",
+  "wouter",
+]) {
+  const seat = packagejson.dependencies?.[name] ?? packagejson.devDependencies?.[name];
+  if (typeof seat === "string") runtimedependencies[name] = seat;
+  else throw new Error(`The runtime seat ${name} carries no version range in the repository manifest; the staged package cannot declare it.`);
+}
 const stagedpackage = {
   name: packagejson.name,
   version: packagejson.version,
@@ -1477,8 +1612,8 @@ const stagedpackage = {
   repository: packagejson.repository,
   bugs: packagejson.bugs,
   keywords: packagejson.keywords,
-  /** the runtime dependency set rides the staged manifest verbatim: the server subpath resolves @prisma/client and the libsql adapter at the first database touch, so a consumer that exercises the persistence path finds every runtime dependency installed with the package — the repository machinery (scripts, devDependencies, the packageManager pin) drops out, the runtime contract never does */
-  dependencies: packagejson.dependencies,
+  /** the runtime dependency set rides the staged manifest: the server subpath resolves @prisma/client and the libsql adapter at the first database touch, so a consumer that exercises the persistence path finds every runtime dependency installed with the package — the repository machinery (scripts, devDependencies, the packageManager pin) drops out, the family mirror union (the thousands of locksync seats) drops out with it, the runtime contract never does */
+  dependencies: runtimedependencies,
   engines: packagejson.engines,
   sideEffects: false,
   publishConfig: packagejson.publishConfig,
@@ -1668,7 +1803,7 @@ if (buildlane === "researchcatalog") {
  * matrix) land back inside the researchfixtures module the corpus ships.
  * The ownership wave (wave/ownership.getry) moved the corpus fixtures to the
  * gateway owner: the import rides the library specifier
- * @wenathlan/getry/test/researchfixtures (bridged to the monorepo source) and
+ * @wenathlan/getry/tests/researchfixtures (bridged to the monorepo source) and
  * the in-place rewrite targets the getry copy — the corpus is never duplicated
  * inside devthink.
  */
@@ -1676,8 +1811,8 @@ if (buildlane === "researchcatalog") {
    fixtures rides a dynamic import inside the lane so the root build entry
    (`node build.ts`) never loads the corpus module — the lane loads it at
    exactly the moment the standalone script loaded it. */
-const { reposources } = await import("@wenathlan/getry/test/researchfixtures");
-const modulepath = join(process.cwd(), "..", "getry", "test", "researchfixtures.ts");
+const { reposources } = await import("@wenathlan/getry/tests/researchfixtures");
+const modulepath = join(process.cwd(), "..", "getry", "tests", "researchfixtures.ts");
 const sourcefiles = Object.keys(reposources)
   .filter((name) => /^repos.*\.json$/i.test(name))
   .sort();
@@ -2018,7 +2153,7 @@ export function parseJsxRoot(source: string): JsxElement | undefined {
 }
 
 /* ---------------------------------------------------------------------------
- * the style contracts (the exported CSSProperties objects of the wingets)
+ * the style contracts (the exported CSSProperties objects of the widgets)
  * ------------------------------------------------------------------------- */
 
 /** scans one value until the next comma/brace at depth zero */
@@ -2113,7 +2248,7 @@ export function collectStyleContracts(source: string): Record<string, StyleDict>
  * the conversion (jsx + styles + tokens → the terminal IR)
  * ------------------------------------------------------------------------- */
 
-/** the conversion context: the contracts of the imported wingets, the css
+/** the conversion context: the contracts of the imported widgets, the css
  * tokens, the discovered prop slots and the item binding of a map scope */
 export type ConvertContext = {
   contracts: Record<string, StyleDict>;
@@ -2125,9 +2260,9 @@ export type ConvertContext = {
 /** the widgets the pipeline converts today (the shell + the two proof
  * widgets — the map generalizes to every winget) */
 export const TERMINAL_WIDGETS: ReadonlyArray<{ source: string; output: string; exportName: string }> = [
-  { source: "sol/wingets/Controlshell.tsx", output: "shellterminal.ts", exportName: "ControlShellTerminal" },
-  { source: "sol/wingets/ShellChip.tsx", output: "chipterminal.ts", exportName: "ChipTerminal" },
-  { source: "sol/wingets/ShellKbd.tsx", output: "kbdterminal.ts", exportName: "KbdTerminal" },
+  { source: "sol/widgets/Controlshell.tsx", output: "shellterminal.ts", exportName: "ControlShellTerminal" },
+  { source: "sol/widgets/ShellChip.tsx", output: "chipterminal.ts", exportName: "ChipTerminal" },
+  { source: "sol/widgets/ShellKbd.tsx", output: "kbdterminal.ts", exportName: "KbdTerminal" },
 ];
 
 function attrValue(element: JsxElement, name: string): JsxAttr | undefined {
@@ -2316,7 +2451,7 @@ export function convertElement(element: JsxElement, ctx: ConvertContext): IrNode
 export function convertWidget(source: string, cssTokens: Map<string, string>): { ir: IrNode; slots: string[] } {
   const contracts: Record<string, StyleDict> = {};
   for (const match of source.matchAll(/from\s+"\.\/([\w]+)\.tsx"/g)) {
-    const sibling = path.resolve(import.meta.dirname ?? ".", "sol", "wingets", `${match[1]}.tsx`);
+    const sibling = path.resolve(import.meta.dirname ?? ".", "sol", "widgets", `${match[1]}.tsx`);
     if (existsSync(sibling)) Object.assign(contracts, collectStyleContracts(readFileSync(sibling, "utf8")));
   }
   const root = parseJsxRoot(source);

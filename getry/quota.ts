@@ -40,7 +40,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import * as crypto from "node:crypto";
-import { createHash } from "node:crypto";
+import { sha256Hex } from "@wenathlan/vault/sha";
 
 // Deduplicated against the frozen owners (constants.ts / models.ts) and the
 // canonical in-set file (project.ts): symbols whose local definitions were
@@ -985,7 +985,7 @@ export async function retrieveUserQuotaSummary(
 
       // Timeout / network - retry while attempts remain
       if (attempt < retries) {
-        const backoff = 200 * Math.pow(2, attempt) + Math.random() * 200;
+        const backoff = 200 * 2 ** attempt + Math.random() * 200;
         await new Promise((r) => setTimeout(r, backoff));
         continue;
       }
@@ -1098,7 +1098,7 @@ function saveFileCacheSync(entries: Record<string, QuotaCacheEntry>): void {
 }
 
 let _memoryFileCache: Record<string, QuotaCacheEntry> | null = null;
-let _inflightFetches: Map<string, Promise<QuotaSummaryParsed>> = new Map();
+const _inflightFetches: Map<string, Promise<QuotaSummaryParsed>> = new Map();
 
 function getFileCache(): Record<string, QuotaCacheEntry> {
   if (_memoryFileCache) return _memoryFileCache;
@@ -1824,7 +1824,7 @@ export const QUOTA_METHOD = QUOTA_ENDPOINT;
  */
 export function hashToken(token: string): string {
   try {
-    return createHash("sha256").update(token).digest("hex").slice(0, 32);
+    return sha256Hex(token).slice(0, 32);
   } catch {
     return String(fnv1a32(token)).padStart(8, "0");
   }

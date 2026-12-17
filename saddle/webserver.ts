@@ -96,7 +96,7 @@ import {
 import type { SessionUser } from './auth.ts';
 import { forwardauth, mainurl, meshsecret, role, startheartbeat, verifymesh } from './mesh.ts';
 import type { MainResponse } from './mesh.ts';
-import { MODALITIES, MODALITYPLANCOUNT, planreport } from './modalityregistry.ts';
+import { MODALITIES, MODALITYPLANCOUNT, planreport } from './modalities.ts';
 import { edgelandesreport, runonedge } from './edgeplane.ts';
 import type { EdgeStorageAdapter } from './edgeplane.ts';
 import { CATALOGAPPS, familyjoin, workloadreport } from './workloadlaw.ts';
@@ -236,7 +236,7 @@ const webdir = moduledir;
  * greps this exact literal out of the source with a regular expression,
  * so the declaration below stays a plain single-quoted string with no
  * type annotation in typescript. */
-const version = '2.0.167';
+const version = '2.0.187';
 
 /** sandbox ttl in milliseconds (15 minutes) and sweep interval (60 s). */
 const ttlms = 15 * 60 * 1000;
