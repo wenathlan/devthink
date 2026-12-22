@@ -648,7 +648,7 @@ dependencies = [
   "pyopenssl ==26.3.0",
   "pyOpenSSL >=21.0.0",
   "pyparsing ==3.3.2",
-  "pypdf ==6.21.4",
+  "pypdf ==7.2.0",
   "pyperclip ==1.9.0",
   "pypinyin ==0.53.0",
   "pyproject-hooks ==1.2.0",
