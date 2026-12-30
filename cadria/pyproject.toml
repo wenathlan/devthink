@@ -269,7 +269,7 @@ dependencies = [
   "gitpython ==3.2.1",
   "gixy-ng ==0.2.50",
   "gnews ==0.4.1",
-  "google-adk ==2.4.0",
+  "google-adk ==2.5.0",
   "google-ai-generativelanguage ==0.12.0",
   "google-api-core ==2.31.0",
   "google-api-python-client ==2.198.0",
